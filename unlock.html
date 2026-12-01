@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unlock · GymGrow — your little gymbro</title>
 <meta name="description" content="Unlock GymGrow on your Garmin watch: one payment, offline unlock code, yours forever on that watch.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
 .unlock-form { display: grid; gap: 14px; max-width: 420px; margin: 18px 0 8px; }
 .unlock-form label { font-weight: 700; }
-.unlock-form input, .unlock-form select { font: 700 24px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
-.unlock-form select { font: 500 16px/1.3 inherit; letter-spacing: 0; text-transform: none; }
+.unlock-form input, .unlock-form select { width: 100%; min-width: 0; box-sizing: border-box; font: 700 24px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.unlock-form select { font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 .unlock-form input:focus { outline: none; border-color: #f26a1b; }
 .unlock-form .btn { justify-self: start; border: 0; cursor: pointer; font-size: 17px; }
 .unlock-form .btn[disabled] { opacity: .5; cursor: not-allowed; }
@@ -35,7 +34,7 @@
 <main class="prose">
 <h1>Unlock GymGrow</h1>
 <p class="meta">One payment, no subscription. Your code works offline and stays valid on that watch, also after reinstalling.</p>
-<p class="price">€4.99 <span class="meta" style="font-size:15px;font-weight:500">in the EU · $4.99 elsewhere · one time, tax included</span></p>
+<p class="price">€4.99 <span class="meta" style="display:block;font-size:15px;font-weight:500">in the EU · $4.99 elsewhere · one time, tax included</span></p>
 
 <h2>1. Find your watch code</h2>
 <p>Open GymGrow on your watch and go to <b>Settings → Unlock GymGrow</b>. After the 48-hour trial the code also appears when you tap Start. It looks like <b>ABCD-EFGH</b>.</p>
@@ -53,16 +52,16 @@
   <p class="err" id="err" role="alert"></p>
   <button class="btn primary" type="submit" id="go">Continue to payment</button>
 </form>
-<p class="note">Payments are handled securely by Stripe. Customers outside the EU buy through Stripe as reseller (merchant of record), who also handles local sales tax.</p>
+<p class="note">By paying you agree to the <a href="terms.html">terms</a> and to immediate delivery of your code; you then lose your 14-day right of withdrawal. Payments are handled securely by Stripe. Customers outside the EU buy through Stripe as reseller (merchant of record), who also handles local sales tax.</p>
 
 <h2>3. Enter your unlock code</h2>
-<p>After paying you see your unlock code right away. On your watch, tap <b>Enter code</b> and type it. Done.</p>
+<p>After paying you see your unlock code right away, and we also email it to you. On your watch, tap <b>Enter code</b> and type it. Done.</p>
 <p>Questions? Mail <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a> with your watch code.</p>
 </main>
 <footer>
   <div class="wrap">
     <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
-    <nav><a href="howto.html">How to</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <nav><a href="howto.html">How to</a><a href="support.html">Support</a><a href="unlock.html">Unlock</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
   </div>
 </footer>
 <script>
