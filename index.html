@@ -27,7 +27,10 @@
 </header>
 
 <main>
-<a class="banner" href="#overload">Progressive Overload theory, <span style="white-space:nowrap">built in <span aria-hidden="true">→</span></span></a>
+<div class="banner">
+  <a href="#overload"><span class="ov-on-i">Progressive Overload theory, <span class="nw">built in <span aria-hidden="true">→</span></span></span><span class="ov-off-i">Choose your own <span class="nw">strategy <span aria-hidden="true">→</span></span></span></a>
+  <button type="button" class="po-switch" role="switch" aria-checked="true" aria-label="Progressive overload"><span></span></button>
+</div>
 <section class="hero">
   <div class="wrap">
     <div>
@@ -61,8 +64,14 @@
 
 <section id="overload" class="overload">
   <div class="wrap">
-    <span class="eyebrow">The GymGrow perk</span>
-    <h2>Progressive overload, built in.</h2>
+    <div class="ov-top">
+      <div>
+        <span class="eyebrow"><span class="ov-on-i">The GymGrow perk</span><span class="ov-off-i">Your plan, your rules</span></span>
+        <h2><span class="ov-on-i">Progressive overload, built in.</span><span class="ov-off-i">Choose your own strategy.</span></h2>
+      </div>
+      <label class="po-label">Progressive overload <button type="button" class="po-switch" role="switch" aria-checked="true" aria-label="Progressive overload"><span></span></button></label>
+    </div>
+    <div class="ov-on">
     <div class="ov-grid">
       <div>
         <p class="lead-s"><b>Progressive overload</b> is the oldest rule in strength training: your muscles only keep adapting when you ask a little more of them over time. More reps, then more weight, step by step.</p>
@@ -88,6 +97,34 @@
         </ol>
         <p class="ladder-f">After every ✓ you see the new target right on your watch. You just lift.</p>
       </div>
+    </div>
+    </div>
+    <div class="ov-off">
+    <div class="ov-grid">
+      <div>
+        <p class="lead-s">Following a coach's plan, 5/3/1, pyramids or just your own feeling? Switch <b>progressive overload off</b> and GymGrow keeps your sets, reps and weight exactly as you set them.</p>
+        <p>You still get everything else: your workouts on your wrist, one tap for done or DNF, the rest countdown, your history and a Strength activity in Garmin Connect.</p>
+        <ol class="ov-rules">
+          <li><b>Set it up</b> per exercise: sets, reps and weight.</li>
+          <li><b>Change it any time</b> with ± during your workout. The new numbers stick.</li>
+          <li><b>Tap ✓ or DNF.</b> GymGrow logs it, but does not change your targets.</li>
+          <li><b>Mix and match.</b> Overload on for your main lifts, off for the rest. It is a switch per exercise.</li>
+        </ol>
+        <p class="note">Turn it back on in the exercise settings whenever you want GymGrow to do the bookkeeping again.</p>
+      </div>
+      <div class="ladder" aria-label="Example: bench press with progressive overload off">
+        <div class="ladder-h">Example · Bench press · overload off</div>
+        <ol>
+          <li><span class="d">Mon</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
+          <li><span class="d">Thu</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
+          <li><span class="d">Mon</span><span class="v">5×5 · 60 kg</span><span class="r no">DNF</span></li>
+          <li><span class="d">Thu</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
+          <li class="up"><span class="d">Mon</span><span class="v">5×5 · <b>62.5 kg</b></span><span class="r">± you</span></li>
+          <li><span class="d">Thu</span><span class="v">5×5 · 62.5 kg</span><span class="r ok">✓</span></li>
+        </ol>
+        <p class="ladder-f">Nothing changes until you change it.</p>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -179,6 +216,14 @@
 </section>
 </main>
 <script>
+(function () {
+  var sw = document.querySelectorAll('.po-switch');
+  function set(on) {
+    document.body.classList.toggle('po-off', !on);
+    sw.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  }
+  sw.forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); set(b.getAttribute('aria-checked') !== 'true'); }); });
+})();
 (function () {
   var t = document.getElementById('track'), dots = document.querySelectorAll('#sdots button'), names = ['Start', 'Train', 'Finish'];
   if (!t) return;
