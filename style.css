@@ -177,3 +177,5 @@ h2[id] { scroll-margin-top: 100px; }
 .sdots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--muted); opacity: .35; cursor: pointer; }
 .sdots button[aria-current] { background: #f26a1b; opacity: 1; }
 .swipe-hint { margin: 0; font-size: 14px; color: var(--muted); }
+.handsfree { margin: -4px 0 14px; font-size: 20px; font-weight: 600; color: var(--accent-ink); }
+.handsfree b { font-weight: 800; }
