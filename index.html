@@ -19,8 +19,7 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="">GymGrow<span class="tag">your little gymbro</span></a>
     <nav class="links">
-      <a href="#overload">Progressive Overload</a>
-      <a class="hide-s" href="#features">Features</a>
+      <a href="#features">Features</a>
       <a href="howto.html">How to</a>
       <a href="support.html">Support</a>
     </nav>
@@ -32,7 +31,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Your little gymbro · for Garmin watches</span>
+      <span class="eyebrow">For Garmin watches</span>
       <h1>Lift. Tap. Grow.</h1>
       <p class="lead">GymGrow puts your workouts on your wrist and does the bookkeeping of getting stronger. Tap <b>✓</b> or <b>DNF</b> after each exercise, and GymGrow raises the reps or the weight for next time. No phone, no account, no spreadsheet.</p>
       <div class="cta">
@@ -41,7 +40,21 @@
       </div>
       <p class="note">Free during launch. Works on 45+ Garmin touchscreen watches.</p>
     </div>
-    <div class="watch"><img src="img/workout.png" alt="GymGrow workout screen: Hip thrust, 3×4 reps, 80 kg, with heart rate, rest timer and done / DNF buttons"></div>
+    <div class="hero-watch">
+      <div class="watch swipe">
+        <div class="track" id="track" tabindex="0" aria-label="GymGrow screens, swipe left or right">
+          <img src="img/home.png" alt="Start screen: clock, logo, start button and shortcuts to workouts, progress and settings" draggable="false">
+          <img src="img/workout.png" alt="Workout screen: Hip thrust, 3×4 reps, 80 kg, with heart rate, rest timer and done / DNF buttons" draggable="false">
+          <img src="img/finish.png" alt="Finish screen: activity time, Finish and Menu buttons and where your music is" draggable="false">
+        </div>
+      </div>
+      <div class="sdots" id="sdots">
+        <button type="button" aria-label="Start screen"></button>
+        <button type="button" aria-label="Workout screen" aria-current="true"></button>
+        <button type="button" aria-label="Finish screen"></button>
+      </div>
+      <p class="swipe-hint" id="shint">Swipe: start · train · finish</p>
+    </div>
   </div>
 </section>
 
@@ -164,6 +177,32 @@
   </div>
 </section>
 </main>
+<script>
+(function () {
+  var t = document.getElementById('track'), dots = document.querySelectorAll('#sdots button'), names = ['Start', 'Train', 'Finish'];
+  if (!t) return;
+  function go(i, smooth) { t.scrollTo({ left: i * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); }
+  function cur() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function mark() { var c = cur(); dots.forEach(function (d, i) { d.toggleAttribute('aria-current', i === c); }); }
+  go(1, false);
+  window.addEventListener('load', function () { go(1, false); mark(); });
+  window.addEventListener('resize', function () { go(cur(), false); });
+  t.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i, true); }); });
+  t.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(Math.max(0, cur() - 1), true); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(Math.min(2, cur() + 1), true); e.preventDefault(); }
+  });
+  // drag with the mouse on desktop (touch scrolls natively)
+  var x0 = null, s0 = 0;
+  t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = cur(); t.setPointerCapture(e.pointerId); });
+  t.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) go(Math.min(2, Math.max(0, s0 + (dx < 0 ? 1 : -1))), true);
+  });
+})();
+</script>
 
 <footer>
   <div class="wrap">

@@ -165,3 +165,15 @@ section[id] { scroll-margin-top: 100px; }
 h2[id] { scroll-margin-top: 100px; }
 @media (max-width: 400px) { .brand .tag { display: inline; } }
 @media (max-width: 560px) { .banner { font-size: 16px; padding: 10px 16px; } }
+
+/* swipeable watch in the hero */
+.hero-watch { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.watch.swipe { justify-self: auto; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 50%; scrollbar-width: none; cursor: grab; outline: none; touch-action: pan-x pan-y; }
+.track::-webkit-scrollbar { display: none; }
+.track img { flex: 0 0 100%; width: 100%; scroll-snap-align: center; user-select: none; -webkit-user-drag: none; }
+.track:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.sdots { display: flex; gap: 10px; margin-top: 10px; }
+.sdots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--muted); opacity: .35; cursor: pointer; }
+.sdots button[aria-current] { background: #f26a1b; opacity: 1; }
+.swipe-hint { margin: 0; font-size: 14px; color: var(--muted); }
