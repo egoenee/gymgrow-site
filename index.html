@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GymGrow — your little gymbro</title>
-<meta name="description" content="GymGrow is a strength-training app for Garmin watches: your plan on your wrist, one-tap done or DNF, automatic progressive overload and a heart-rate rest alarm. No phone needed.">
+<meta name="description" content="GymGrow is a strength-training app for Garmin watches with progressive overload built in: your workouts on your wrist, one-tap done or DNF, a rest countdown and a heart-rate alarm. No phone needed.">
 <meta property="og:title" content="GymGrow — your little gymbro">
-<meta property="og:description" content="Your plan on your wrist, one-tap done or DNF, automatic progressive overload and a heart-rate rest alarm.">
+<meta property="og:description" content="Progressive overload on your Garmin: GymGrow adds reps, then weight, every time you nail a set.">
 <meta property="og:image" content="https://gymgrow.eu/img/workout.png">
 <meta property="og:url" content="https://gymgrow.eu/">
 <meta name="theme-color" content="#f26a1b">
@@ -19,9 +19,9 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="">GymGrow<span class="tag">your little gymbro</span></a>
     <nav class="links">
-      <a href="#features">Features</a>
-      <a class="hide-s" href="#how">How it works</a>
-      <a class="hide-s" href="#devices">Devices</a>
+      <a href="#overload">Overload</a>
+      <a class="hide-s" href="#features">Features</a>
+      <a href="howto.html">How to</a>
       <a href="support.html">Support</a>
     </nav>
   </div>
@@ -33,14 +33,47 @@
     <div>
       <span class="eyebrow">Your little gymbro · for Garmin watches</span>
       <h1>Lift. Tap. Grow.</h1>
-      <p class="lead">GymGrow puts your strength plan on your wrist. See the exercise, sets, reps and weight at a glance, tap <b>✓</b> or <b>DNF</b>, and let GymGrow raise the reps or the weight for next time. No phone, no account, no fuss.</p>
+      <p class="lead">GymGrow puts your workouts on your wrist and does the bookkeeping of getting stronger. Tap <b>✓</b> or <b>DNF</b> after each exercise, and GymGrow raises the reps or the weight for next time. No phone, no account, no spreadsheet.</p>
       <div class="cta">
         <a class="btn primary" href="#download">Get GymGrow</a>
-        <a class="btn ghost" href="#features">See features</a>
+        <a class="btn ghost" href="#overload">How it makes you stronger</a>
       </div>
       <p class="note">Free during launch. Works on 45+ Garmin touchscreen watches.</p>
     </div>
     <div class="watch"><img src="img/workout.png" alt="GymGrow workout screen: Hip thrust, 3×4 reps, 80 kg, with heart rate, rest timer and done / DNF buttons"></div>
+  </div>
+</section>
+
+<section id="overload" class="overload">
+  <div class="wrap">
+    <span class="eyebrow">The GymGrow perk</span>
+    <h2>Progressive overload, built in.</h2>
+    <div class="ov-grid">
+      <div>
+        <p class="lead-s"><b>Progressive overload</b> is the oldest rule in strength training: your muscles only keep adapting when you ask a little more of them over time. More reps, then more weight, step by step.</p>
+        <p>Most people know this, and most people still repeat the same numbers for months, because keeping track is a chore. GymGrow does it for you, using <b>double progression</b>: first you earn the reps, then you earn the weight.</p>
+        <ol class="ov-rules">
+          <li><b>Pick a rep range</b> per exercise, for example 6–8 reps.</li>
+          <li><b>Nail it, tap ✓.</b> Next time you get one more rep.</li>
+          <li><b>Top of the range?</b> The weight goes up by your step (say 2.5 kg) and the reps drop back to the bottom of the range.</li>
+          <li><b>Missed it twice?</b> Two DNFs in a row and GymGrow steps back one level, so you never get stuck.</li>
+        </ol>
+        <p class="note">On by default for every exercise; turn it off per exercise if you prefer to set everything yourself. Assisted exercises (like an assisted pull-up) count the other way round: less assist is progress.</p>
+      </div>
+      <div class="ladder" aria-label="Example: bench press with a 6–8 rep range and a 2.5 kg step">
+        <div class="ladder-h">Example · Bench press · range 6–8 · step 2.5 kg</div>
+        <ol>
+          <li><span class="d">Mon</span><span class="v">3×6 · 60 kg</span><span class="r ok">✓</span></li>
+          <li><span class="d">Thu</span><span class="v">3×7 · 60 kg</span><span class="r ok">✓</span></li>
+          <li><span class="d">Mon</span><span class="v">3×8 · 60 kg</span><span class="r ok">✓</span></li>
+          <li class="up"><span class="d">Thu</span><span class="v">3×6 · <b>62.5 kg</b></span><span class="r ok">✓</span></li>
+          <li><span class="d">Mon</span><span class="v">3×7 · 62.5 kg</span><span class="r no">DNF</span></li>
+          <li><span class="d">Thu</span><span class="v">3×7 · 62.5 kg</span><span class="r no">DNF</span></li>
+          <li class="down"><span class="d">Mon</span><span class="v">3×6 · 62.5 kg</span><span class="r ok">✓</span></li>
+        </ol>
+        <p class="ladder-f">After every ✓ you see the new target right on your watch. You just lift.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -49,13 +82,13 @@
     <h2>Everything you need between sets. Nothing you don't.</h2>
     <p class="sub">GymGrow does not count your reps or guess your sets. You decide; the watch remembers.</p>
     <div class="grid">
-      <div class="card"><div class="ico">A</div><h3>Your plan, A/B/C</h3><p>Build workouts A, B, C… on the watch from a list of 44 popular compound and accessory exercises. Sets, reps and weight per exercise.</p></div>
-      <div class="card"><div class="ico">✓</div><h3>One tap: done or DNF</h3><p>Big buttons you can hit with chalky fingers. GymGrow jumps to the next open exercise automatically.</p></div>
-      <div class="card"><div class="ico">↑</div><h3>Progressive overload</h3><p>Turn it on per exercise: every ✓ adds a rep until the top of your range, then adds weight and resets the reps. Two misses in a row? It steps back.</p></div>
-      <div class="card"><div class="ico">♥</div><h3>Heart-rate rest alarm</h3><p>Start the rest timer and GymGrow beeps and vibrates when your heart rate drops below your limit. Ready for the next set.</p></div>
-      <div class="card"><div class="ico">kg</div><h3>Remembers last time</h3><p>“last time: 80 kg” in green, or “last time: failed” in orange, right below the buttons.</p></div>
+      <div class="card"><div class="ico">A</div><h3>Your workouts, your names</h3><p>Starts with Workout A and B. Rename them (“Legs”, “Push”), add more, and choose from 44 popular exercises. Your activity is saved as “GymGrow Legs”.</p></div>
+      <div class="card"><div class="ico">✓</div><h3>One tap: done or DNF</h3><p>Big buttons you can hit with chalky fingers. GymGrow jumps to the next open exercise and shows what you did last time.</p></div>
+      <div class="card"><div class="ico">+</div><h3>Your own exercises</h3><p>Missing one? Choose Custom and type the name on the watch. It keeps its own level, just like the built-in ones.</p></div>
+      <div class="card"><div class="ico">1:30</div><h3>Rest countdown</h3><p>Tap the timer: it counts down from 1:30, then beeps and vibrates. Hold it to set your own rest time. Over time? It counts on in green.</p></div>
+      <div class="card"><div class="ico">♥</div><h3>Heart-rate alarm</h3><p>Optionally also beep when your heart rate drops below your limit, so you know you have recovered.</p></div>
       <div class="card"><div class="ico">±</div><h3>Adjust on the fly</h3><p>Feeling strong? Tap ± next to reps or weight. The change sticks for next time.</p></div>
-      <div class="card"><div class="ico">▶</div><h3>Saved as Strength activity</h3><p>Press START to record. Your workout lands in Garmin Connect as a Strength Training activity, with heart rate and calories.</p></div>
+      <div class="card"><div class="ico">▶</div><h3>Saved as Strength activity</h3><p>Press START to record. Your workout lands in Garmin Connect as Strength Training, with heart rate, calories and a lap per exercise.</p></div>
       <div class="card"><div class="ico">▲</div><h3>Progress per exercise</h3><p>A simple chart of your working weight over time, with done and missed workouts and your best.</p></div>
       <div class="card"><div class="ico">Ø</div><h3>Phone stays in your bag</h3><p>Everything runs and is stored on the watch. No account, no cloud, no internet connection needed.</p></div>
     </div>
@@ -64,29 +97,29 @@
 
 <section id="screens">
   <div class="wrap">
-    <h2>A look at the watch</h2>
-    <p class="sub">Screens from a Venu 4. Layout scales to every supported watch.</p>
+    <h2>Three screens, one swipe apart</h2>
+    <p class="sub">GymGrow opens on its start screen. Swipe left to train, swipe left again to finish. Screens from a Venu 4; the layout adapts to every supported watch.</p>
     <div class="screens">
-      <div class="screen"><div class="dial"><img src="img/list.png" alt="GymGrow in the activity list between Run, Walk and Ride" loading="lazy"></div><b>Right next to Run</b><span>In your activity list*</span></div>
-      <div class="screen"><div class="dial"><img src="img/workout.png" alt="Workout screen" loading="lazy"></div><b>Workout</b><span>Exercise, reps and weight</span></div>
-      <div class="screen"><div class="dial"><img src="img/rest.png" alt="Rest timer running" loading="lazy"></div><b>Rest timer</b><span>Live heart rate</span></div>
-      <div class="screen"><div class="dial"><img src="img/alarm.png" alt="Rest alarm settings" loading="lazy"></div><b>Rest alarm</b><span>Beep below your limit</span></div>
+      <div class="screen"><div class="dial"><img src="img/home.png" alt="Start screen with clock, logo, start button and shortcuts" loading="lazy"></div><b>Start</b><span>Clock, start, workouts, progress, settings</span></div>
+      <div class="screen"><div class="dial"><img src="img/workout.png" alt="Workout screen" loading="lazy"></div><b>Train</b><span>Exercise, reps and weight</span></div>
+      <div class="screen"><div class="dial"><img src="img/finish.png" alt="Finish screen with activity time, Finish and Menu buttons and a music hint" loading="lazy"></div><b>Finish</b><span>Time, save, and where your music is</span></div>
+      <div class="screen"><div class="dial"><img src="img/rest.png" alt="Rest countdown running" loading="lazy"></div><b>Rest countdown</b><span>1:30 by default</span></div>
+      <div class="screen"><div class="dial"><img src="img/timer.png" alt="Setting the rest time" loading="lazy"></div><b>Your rest time</b><span>Hold the timer to change it</span></div>
       <div class="screen"><div class="dial"><img src="img/progress.png" alt="Progress chart" loading="lazy"></div><b>Progress</b><span>Weight over time</span></div>
     </div>
-    <p class="note">* Illustration. The exact look of the activity list depends on your watch and its settings.</p>
   </div>
 </section>
 
 <section id="how" class="alt">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Up and running in a few minutes.</p>
+    <h2>Up and running in a few minutes</h2>
+    <p class="sub">The short version. The full guide is on the <a href="howto.html">How to</a> page.</p>
     <ol class="steps">
       <li><b>Install GymGrow</b><span>from the Garmin Connect IQ Store and open it from your apps list.</span></li>
-      <li><b>Set up your schemes</b><span>GymGrow starts with two simple full-body workouts. Change exercises, sets and rep ranges in Menu → Schemes, or add a workout C.</span></li>
+      <li><b>Set up your workouts</b><span>on the start screen tap the list icon. Rename Workout A and B, change exercises, sets and rep ranges, or add a workout.</span></li>
       <li><b>Enter your starting weights</b><span>tap “set weight” or ± on the first workout. GymGrow remembers them from then on.</span></li>
-      <li><b>Press START and train</b><span>tap ✓ or DNF after each exercise. Use the rest timer between sets.</span></li>
-      <li><b>Finish</b><span>GymGrow saves the Strength activity to Garmin Connect, updates your levels and picks the next workout.</span></li>
+      <li><b>Tap Start and train</b><span>tap ✓ or DNF after each exercise. Use the rest countdown between sets.</span></li>
+      <li><b>Swipe left and Finish</b><span>GymGrow saves the Strength activity to Garmin Connect, applies progressive overload and picks the next workout.</span></li>
     </ol>
   </div>
 </section>
@@ -125,7 +158,7 @@
     <p class="sub">GymGrow is coming to the Garmin Connect IQ Store. It is free during the launch period; a paid version may follow later, and we will always say so clearly in the store before anything changes.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:info@gymgrow.eu?subject=GymGrow%20launch">Tell me when it's live</a>
-      <a class="btn ghost" href="support.html">Questions? Support</a>
+      <a class="btn ghost" href="howto.html">Read the guide</a>
     </div>
   </div>
 </section>
@@ -134,7 +167,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
-    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <nav><a href="howto.html">How to</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
     <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. GymGrow is an independent app and is not affiliated with or endorsed by Garmin.</p>
   </div>
 </footer>
