@@ -7,7 +7,7 @@
 <meta name="description" content="Help and frequently asked questions about GymGrow for Garmin watches.">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -18,7 +18,7 @@
       <a href="howto.html">How to</a>
       <a href="builder.html">Builder</a>
       <a href="support.html" aria-current="page">Support</a>
-      <img class="hcompat" src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12">
+      <picture class="hcompat"><source srcset="img/strava-compatible-white.svg" media="(prefers-color-scheme: dark)"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12"></picture>
     </nav>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <details><summary>How do I get my exercises on Strava?</summary><p>On the watch, go to <b>Settings → Strava → Connect with Strava</b>. Then open Garmin Connect on your phone, tap <b>Sign In</b>, log in to Strava and tap <b>Authorize</b>. After each saved workout, GymGrow names the Strava activity (“GymGrow · Workout A”) and adds your exercises as the description. See <a href="howto.html#strava">How to → Strava</a>.</p></details>
 <details><summary>My workout is on Strava, but without the GymGrow name</summary><p>GymGrow updates the activity a few minutes after Garmin Connect has sent it to Strava; give it up to an hour. Your watch needs a Bluetooth connection with your phone. GymGrow does not change an activity whose description you already edited yourself, and gives up after 24 hours.</p></details>
 <details><summary>Does GymGrow store my Strava data?</summary><p>No. The Strava login stays on your watch. GymGrow only finds the activity of your workout and sets its name and description. See the <a href="privacy.html#strava">privacy policy</a>. Disconnect in <b>Settings → Strava → Disconnect</b> or on strava.com under Settings → My Apps.</p></details>
-<p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
+<p class="compat"><picture><source srcset="img/strava-compatible-white.svg" media="(prefers-color-scheme: dark)"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></picture></p>
 
 <h2>Garmin Connect</h2>
 <details><summary>Why don't my exercises show up in the “Exercises” list in Garmin Connect?</summary><p>Garmin does not allow Connect IQ apps to write the native strength sets that fill that list. GymGrow records a Strength Training activity (time, heart rate, calories) plus, under <b>Stats → Connect IQ</b>, your volume and a line per exercise such as “Squat 3x8 80kg” (with “DNF” if you did not finish it). Garmin Connect shows those fields for apps installed from the Connect IQ Store. Your full history is also on the watch, in the Logbook and under Progress.</p></details>
