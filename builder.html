@@ -124,7 +124,7 @@
 
   function encode() {
     return "GG1 " + st.unit + "|" + st.w.filter(w => w.x.length).map(w =>
-      (clean(w.n, 9) || "Workout") + ":" + w.x.map(e => {
+      (clean(w.n, 20) || "Workout") + ":" + w.x.map(e => {
         const po = e.po !== false, reps = !po || e.lo === e.hi ? e.lo : e.lo + "-" + e.hi;
         const wt = okW(e.w);
         return (e.id || "~" + clean(e.cn, 24)) + "/" + e.s + "/" + reps + "/" + (wt === null ? "" : wt) + "/" + (po ? 1 : 0);
@@ -160,7 +160,7 @@
     document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.unit === st.unit)));
     const u = st.unit === "lb" ? "lbs" : "kg";
     $("wks").innerHTML = st.w.map((w, wi) => '<section class="wk" data-w="' + wi + '">' +
-      '<div class="wk-head"><input maxlength="9" value="' + esc(w.n) + '" data-f="n" aria-label="Workout name">' +
+      '<div class="wk-head"><input maxlength="20" value="' + esc(w.n) + '" data-f="n" aria-label="Workout name">' +
       '<button type="button" class="ib" data-a="delwk" title="Delete workout" aria-label="Delete workout">✕</button></div>' +
       (w.x.length ? "" : '<p class="note" style="margin:0">No exercises yet.</p>') +
       w.x.map((e, xi) => {
@@ -208,7 +208,7 @@
   $("wks").addEventListener("input", ev => {
     const t = ev.target, wi = +t.closest("[data-w]").dataset.w, f = t.dataset.f, row = t.closest("[data-x]");
     if (!f) return;
-    if (f === "n") { st.w[wi].n = clean(t.value, 9); return out(); }
+    if (f === "n") { st.w[wi].n = clean(t.value, 20); return out(); }
     const e = st.w[wi].x[+row.dataset.x];
     if (f === "po") { e.po = t.checked; return render(); }
     if (f === "w") { e.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
