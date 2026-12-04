@@ -7,7 +7,7 @@
 <meta name="description" content="Build your GymGrow workouts in the browser and load them on your Garmin watch with one code.">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <style>
 .builder { display: grid; gap: 18px; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -30,6 +30,7 @@
 .ib { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
 .ib:disabled { opacity: .35; cursor: default; }
 .add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.note.tip { margin: 6px 0 0; font-size: 13px; }
 .add select, .add input { flex: 1 1 180px; min-width: 0; }
 .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -46,7 +47,8 @@
       <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
       <a href="builder.html" aria-current="page">Builder</a>
-      <a href="support.html" aria-current="page">Support</a>
+      <a href="support.html">Support</a>
+      <img class="hcompat" src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12">
     </nav>
   </div>
 </header>
@@ -60,7 +62,6 @@
     <div class="seg" role="group" aria-label="Unit"><button type="button" data-unit="kg">kg</button><button type="button" data-unit="lb">lbs</button></div>
   </div>
   <div id="wks" class="builder"></div>
-  <p class="note" style="margin:0"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p>
   <div class="bar"><button type="button" class="pill" id="addWk">+ Add workout</button><button type="button" class="pill" id="reset">Start over</button></div>
 
   <div class="wk">
@@ -161,7 +162,8 @@
           '<label title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
       }).join("") +
       '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options() + '</select>' +
-      '<input placeholder="or type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div></section>').join("");
+      '<input placeholder="or type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
+      '<p class="note tip"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p></section>').join("");
     $("addWk").disabled = st.w.length >= 10;
     out();
   }

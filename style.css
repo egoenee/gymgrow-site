@@ -200,3 +200,7 @@ h2[id] { scroll-margin-top: 100px; }
 .po-off .ov-off-i { display: inline; }
 .ladder .r:not(.ok):not(.no) { color: var(--muted); font-weight: 700; }
 .compat { margin: 22px 0 0; text-align: center; } .compat img { height: 19px; width: auto; }
+/* "Compatible with Strava" small at the end of the menu row (wraps below it on phones) */
+nav.links { align-items: center; }
+nav.links .hcompat { height: 12px; width: auto; margin-left: auto; opacity: .85; }
+@media (min-width: 720px) { header.top .wrap { position: relative; } nav.links .hcompat { position: absolute; right: 20px; top: 20px; } }
