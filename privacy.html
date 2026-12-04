@@ -22,14 +22,14 @@
 </header>
 <main class="prose">
 <h1>Privacy policy</h1>
-<p class="meta">Last updated: 2 December 2026</p>
-<p><b>Short version:</b> GymGrow keeps your training data on your watch. The app has no internet access, no analytics, no ads and no accounts. We only receive personal data when you buy an unlock code or email us, and we never sell it.</p>
+<p class="meta">Last updated: 4 December 2026</p>
+<p><b>Short version:</b> GymGrow keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online if you choose to connect Strava. We only receive personal data when you buy an unlock code or email us, and we never sell it.</p>
 
 <h2>Who we are</h2>
 <p>GymGrow is an independent app from the Netherlands. Contact: <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a>.</p>
 
 <h2>Data stored on your watch</h2>
-<p>GymGrow stores your workouts (names and exercises), your own custom exercise names, exercise settings (sets, reps, weight, rep range, weight step), your workout history and your rest timer and alarm settings in the app storage on your watch. This data is not sent to us or to anyone else by GymGrow. It is deleted when you uninstall the app.</p>
+<p>GymGrow stores your workouts (names and exercises), your own custom exercise names, exercise settings (sets, reps, weight, rep range, weight step), your workout history and your rest timer and alarm settings in the app storage on your watch. This data is not sent to us or to anyone else by GymGrow, except the workout summary that goes to Strava if you connect it (see below). It is deleted when you uninstall the app.</p>
 
 <h2>Heart rate</h2>
 <p>While GymGrow is open, it reads your heart rate from the watch sensor to show it on screen and to trigger the rest alarm. GymGrow does not store your heart rate itself.</p>
@@ -37,12 +37,22 @@
 <h2>Activities in Garmin Connect</h2>
 <p>When you press START, your watch records a Strength Training activity using Garmin's standard activity recording. GymGrow adds a few fields to that activity (exercise name, sets, reps, weight, done/DNF, total volume and number of exercises). Your watch syncs the activity to Garmin Connect like any other activity. That processing is done by Garmin under <a href="https://www.garmin.com/privacy/">Garmin's privacy policy</a>; we have no access to your Garmin Connect account.</p>
 
+<h2 id="strava">Strava (optional)</h2>
+<p>If you connect Strava on your watch (Settings → Strava), you log in on strava.com and allow GymGrow to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name and your exercises with sets, reps, weight and DNF.</p>
+<ul>
+  <li>The Strava access tokens are stored only on your watch. Our service passes them on to Strava for each request and does not store or log them, nor any activity data.</li>
+  <li>From Strava we only use the start time, name and description of activities close to your workout's start time, only to update that one activity. We do not keep, show or share any Strava data.</li>
+  <li>If you already wrote your own description on Strava, GymGrow leaves the activity alone.</li>
+  <li>Disconnect any time in Settings → Strava → Disconnect (this also revokes GymGrow's access at Strava), or on strava.com under Settings → My Apps.</li>
+</ul>
+<p>Strava processes your data under the <a href="https://www.strava.com/legal/privacy">Strava Privacy Policy</a>.</p>
+
 <h2>Unlock codes and purchases</h2>
 <p>To unlock GymGrow after the 48-hour trial you buy an unlock code on <a href="unlock.html">gymgrow.eu/unlock</a>. The watch code that GymGrow shows is calculated from your watch's device ID in a way that cannot be reversed; it does not contain your name or other details. The app itself still sends nothing: you type the watch code on the website yourself, and the unlock code on your watch.</p>
 <p>When you buy, these data are processed: your watch code, your email address, your country, the amount and the payment. We use them to deliver your unlock code, to help you if something goes wrong, and for our bookkeeping and tax returns. We keep the purchase records for 7 years, as Dutch tax law requires. The legal basis is the performance of our contract with you and our legal obligations.</p>
 <ul>
   <li><b>Stripe</b> processes the payment. We never see your full card details. Buyers outside the European Union buy through Stripe as reseller (merchant of record), so Stripe is responsible for that purchase. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.</li>
-  <li><b>Cloudflare</b> runs the small service that sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
+  <li><b>Cloudflare</b> runs the small service that passes Strava requests on (if you connected Strava) and sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
   <li><b>Resend</b> sends the email with your unlock code, from servers in the European Union. See the <a href="https://resend.com/legal/privacy-policy">Resend Privacy Policy</a>.</li>
 </ul>
 <p>Some of these companies are based in the United States. Where your data leaves the European Union, they use the safeguards required by the GDPR, such as the EU Standard Contractual Clauses.</p>
