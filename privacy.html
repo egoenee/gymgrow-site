@@ -31,7 +31,7 @@
 <p>GymGrow is an independent app from the Netherlands. Contact: <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a>.</p>
 
 <h2>Data stored on your watch</h2>
-<p>GymGrow stores your workouts (names and exercises), your own custom exercise names, exercise settings (sets, reps, weight, rep range, weight step), your workout history and your rest timer and alarm settings in the app storage on your watch. This data is not sent to us or to anyone else by GymGrow, except the workout summary that goes to Strava if you connect it (see below). It is deleted when you uninstall the app.</p>
+<p>GymGrow stores your workouts (names and exercises), your own custom exercise names, exercise settings (sets, reps, weight, rep range, weight step), your workout history and your rest timer and alarm settings in the app storage on your watch. This data is not sent to us or to anyone else by GymGrow, except the workout summary that goes to Strava if you connect it, and workouts you send from the builder (see below). It is deleted when you uninstall the app.</p>
 
 <h2>Heart rate</h2>
 <p>While GymGrow is open, it reads your heart rate from the watch sensor to show it on screen and to trigger the rest alarm. GymGrow does not store your heart rate itself.</p>
@@ -54,7 +54,7 @@
 <p>When you buy, these data are processed: your watch code, your email address, your country, the amount and the payment. We use them to deliver your unlock code, to help you if something goes wrong, and for our bookkeeping and tax returns. We keep the purchase records for 7 years, as Dutch tax law requires. The legal basis is the performance of our contract with you and our legal obligations.</p>
 <ul>
   <li><b>Stripe</b> processes the payment. We never see your full card details. Buyers outside the European Union buy through Stripe as reseller (merchant of record), so Stripe is responsible for that purchase. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.</li>
-  <li><b>Cloudflare</b> runs the small service that passes Strava requests on (if you connected Strava) and sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
+  <li><b>Cloudflare</b> runs the small services that pass Strava requests on (if you connected Strava), hold workouts you send from the builder until your watch picks them up, and sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
   <li><b>Resend</b> sends the email with your unlock code, from servers in the European Union. See the <a href="https://resend.com/legal/privacy-policy">Resend Privacy Policy</a>.</li>
 </ul>
 <p>Some of these companies are based in the United States. Where your data leaves the European Union, they use the safeguards required by the GDPR, such as the EU Standard Contractual Clauses.</p>
@@ -63,7 +63,7 @@
 <p>If you email us, we use your email address and message only to reply and help you, and we delete them when they are no longer needed.</p>
 
 <h2>This website</h2>
-<p>This website is a static site hosted on GitHub Pages. It uses no cookies, no analytics and no trackers. The <a href="builder.html">workout builder</a> keeps your draft in your own browser (local storage) so it is still there next time; it is never sent to us or anyone else, and you can remove it by clearing this site's data in your browser. GitHub may process technical data such as IP addresses to deliver the site and keep it secure; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<p>This website is a static site hosted on GitHub Pages. It uses no cookies, no analytics and no trackers. The <a href="builder.html">workout builder</a> keeps your draft and your watch's load code in your own browser (local storage) so they are still there next time; you can remove them by clearing this site's data in your browser. Only when you tap <b>Send to watch</b> are your workouts (workout names, exercises, sets, reps and weights) sent to our Cloudflare service. They are stored under a hash of your load code, with no name, email or IP address, until your watch picks them up, and are then deleted; workouts that are never picked up are deleted after 7 days. GitHub may process technical data such as IP addresses to deliver the site and keep it secure; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
 <h2>Your rights</h2>
 <p>Under the GDPR you have the right to access, correct and delete your personal data and to object to its use. We only hold personal data about you if you bought an unlock code or emailed us; contact <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a>. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
