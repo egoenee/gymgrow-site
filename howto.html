@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
 <link rel="canonical" href="https://gymgrow.eu/howto.html">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -34,6 +34,7 @@
   <a href="#rest">Rest countdown and heart-rate alarm</a>
   <a href="#overload">Progressive overload</a>
   <a href="#finish">Finish and Garmin Connect</a>
+  <a href="#strava">Strava</a>
   <a href="#progress">Progress</a>
   <a href="#music">Music</a>
   <a href="#buttons">Buttons and gestures</a>
@@ -112,6 +113,17 @@
 </ol>
 <p>In Garmin Connect your workout appears as a <b>Strength Training</b> activity called “GymGrow” plus the workout name, with time, heart rate and calories. Under <b>Stats → Connect IQ</b> you see the total volume and one line per exercise (up to 8), for example “Squat 3x8 80kg”, with “DNF” after an exercise you did not finish. Garmin Connect shows these GymGrow fields for apps installed from the Connect IQ Store. The “Exercises” list in Garmin Connect is filled only by Garmin's own Strength activity; apps cannot write to it.</p>
 
+<h2 id="strava">Strava (optional)</h2>
+<p>Garmin Connect already sends your workout to Strava, where it shows up as something like “Evening Weight Training”. Connect GymGrow to Strava and that activity gets your workout name and exercises:</p>
+<ol>
+  <li>On the watch: <b>Settings → Strava → Connect with Strava</b>. The watch shows the steps.</li>
+  <li>On your phone: open <b>Garmin Connect</b>, tap <b>Sign In</b> in the GymGrow message, log in to Strava and tap <b>Authorize</b>.</li>
+  <li>The watch shows <b>Strava connected</b>. Done.</li>
+</ol>
+<p>After each workout you save, GymGrow renames the Strava activity to “GymGrow · Workout A” and adds one line per exercise (sets × reps, weight, DNF) and your volume as the description. This happens a few minutes after Garmin Connect has sent the activity to Strava, also when GymGrow is closed. If you already wrote your own description on Strava, GymGrow leaves it alone.</p>
+<p>Make sure Garmin Connect sends activities to Strava (in Garmin Connect under Connected Apps). Disconnect any time in <b>Settings → Strava → Disconnect</b>.</p>
+<p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
+
 <h2 id="progress">Progress</h2>
 <p>Tap the <b>chart icon</b> on the start screen. Pick an exercise to see your working weight over time, with done and missed workouts and your best so far.</p>
 <p>Want to look back at a whole workout? Swipe to the finish screen and tap <b>Logbook</b>: your past workouts, newest first. Tap one to see every exercise with sets × reps, weight and DNF.</p>
@@ -136,7 +148,7 @@
   <div class="wrap">
     <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
     <nav><a href="howto.html">How to</a><a href="support.html">Support</a><a href="unlock.html">Unlock</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
-    <p class="tm">Garmin, Connect IQ and the names of Garmin devices are trademarks of Garmin Ltd. or its subsidiaries. GymGrow is an independent app and is not affiliated with or endorsed by Garmin.</p>
+    <p class="tm">Garmin, Connect IQ and the names of Garmin devices are trademarks of Garmin Ltd. or its subsidiaries. GymGrow is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; GymGrow is not developed or sponsored by Strava.</p>
   </div>
 </footer>
 </body>
