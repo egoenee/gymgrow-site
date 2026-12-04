@@ -27,6 +27,7 @@
 .builder input[type=number] { width: 4.2em; }
 .builder input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; padding: 0; }
 .builder input.w { width: 5.2em; }
+.builder input.bad { border-color: #c2410c; outline: 1px solid #c2410c; }
 .ib { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
 .ib:disabled { opacity: .35; cursor: default; }
 .add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -67,6 +68,7 @@
   <div class="wk">
     <h2 style="margin-top:0">Your code</h2>
     <textarea class="code" id="code" readonly aria-label="Workouts code"></textarea>
+    <p class="err" id="warn" role="status"></p>
     <div class="bar" style="margin-top:10px"><button type="button" class="pill primary" id="copy">Copy code</button><span id="copied" class="note" style="margin:0"></span></div>
     <h3>Load it on your watch</h3>
     <ol>
@@ -107,12 +109,15 @@
   const $ = id => document.getElementById(id);
   const num = (v, lo, hi, d) => { const n = parseInt(v, 10); return isNaN(n) ? d : Math.min(hi, Math.max(lo, n)); };
 
+  // weight as typed → number, "" (empty: keep the watch's weight) or null (not valid: left out of the code)
+  const okW = v => { const t = String(v == null ? "" : v).replace(",", ".").trim(); if (!t) return ""; const n = +t; return isNaN(n) || n < 0 || n > 1100 ? null : n; };
+
   function encode() {
     return "GG1 " + st.unit + "|" + st.w.filter(w => w.x.length).map(w =>
       (clean(w.n, 9) || "Workout") + ":" + w.x.map(e => {
         const po = e.po !== false, reps = !po || e.lo === e.hi ? e.lo : e.lo + "-" + e.hi;
-        const wt = String(e.w).replace(",", ".").trim();
-        return (e.id || "~" + clean(e.cn, 24)) + "/" + e.s + "/" + reps + "/" + (wt && !isNaN(+wt) ? +wt : "") + "/" + (po ? 1 : 0);
+        const wt = okW(e.w);
+        return (e.id || "~" + clean(e.cn, 24)) + "/" + e.s + "/" + reps + "/" + (wt === null ? "" : wt) + "/" + (po ? 1 : 0);
       }).join(",")).join("|");
   }
 
@@ -158,7 +163,7 @@
           (e.po !== false
             ? '<label>Reps <input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"> to <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi"></label>'
             : '<label>Reps <input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></label>') +
-          '<label>Weight <input class="w" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"> ' + u + KIND[k] + "</label>" +
+          '<label>Weight <input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"> ' + u + KIND[k] + "</label>" +
           '<label title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
       }).join("") +
       '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options() + '</select>' +
@@ -168,8 +173,25 @@
     out();
   }
 
+  // the watch keeps one level per exercise: the same exercise with other settings in another workout is overwritten
+  function warnings() {
+    const seen = {}, dup = [], msgs = [];
+    let bad = 0;
+    for (const w of st.w) for (const e of w.x) {
+      if (okW(e.w) === null) bad++;
+      const key = e.id || "~" + clean(e.cn, 24).toLowerCase(), set = [e.s, e.lo, e.po !== false ? e.hi : e.lo, okW(e.w), e.po !== false].join("/");
+      if (seen[key] !== undefined && seen[key] !== set && !dup.includes(key)) dup.push(key);
+      if (seen[key] === undefined) seen[key] = set;
+    }
+    if (bad) msgs.push("A weight is not a number from 0 to 1100: it is left out of the code (the watch keeps its own weight).");
+    if (dup.length) msgs.push(dup.map(k => k[0] === "~" ? k.slice(1) : BY[k].n).join(", ") + (dup.length > 1 ? " are" : " is") +
+      " in more than one workout with different settings. The watch keeps one level per exercise, so the last workout's settings count.");
+    return msgs.join(" ");
+  }
+
   function out() {
     $("code").value = encode();
+    $("warn").textContent = warnings();
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   }
 
@@ -179,7 +201,7 @@
     if (f === "n") { st.w[wi].n = clean(t.value, 9); return out(); }
     const e = st.w[wi].x[+row.dataset.x];
     if (f === "po") { e.po = t.checked; return render(); }
-    if (f === "w") e.w = t.value; else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
+    if (f === "w") { e.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
     if (f === "lo" && e.hi < e.lo) e.hi = e.lo;
     if (f === "hi" && e.hi < e.lo) e.lo = e.hi;
     out();
