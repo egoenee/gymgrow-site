@@ -106,7 +106,7 @@
   const CAT = window.GG_CATALOG, BY = {}, KIND = ["", " each", " extra", " assist"];
   CAT.ex.forEach(e => BY[e.id] = e);
   const byName = n => CAT.ex.find(e => e.n === n).id;
-  const clean = (t, max) => String(t || "").replace(/[|:,\/~]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  const clean = (t, max) => String(t || "").replace(/[|:,\/~^]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
   const KEY = "gg-builder-v1";
   const ex = (id, s, lo, hi) => ({ id, s, lo, hi, w: "", po: true });
   const starter = () => ({ unit: "kg", w: [
