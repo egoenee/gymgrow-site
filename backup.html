@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore a backup · GymGrow — your little gymbro</title>
+<meta name="description" content="Put your GymGrow backup (workouts, PRs, logbook) on a new Garmin watch.">
+<meta name="theme-color" content="#f26a1b">
+<link rel="icon" href="img/icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.unlock-form { display: grid; gap: 14px; max-width: 420px; margin: 18px 0 8px; }
+.unlock-form label { font-weight: 700; }
+.unlock-form input, .unlock-form select { width: 100%; min-width: 0; box-sizing: border-box; font: 700 24px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.unlock-form select { font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+.unlock-form input:focus { outline: none; border-color: #f26a1b; }
+.unlock-form .btn { justify-self: start; border: 0; cursor: pointer; font-size: 17px; }
+.unlock-form .btn[disabled] { opacity: .5; cursor: not-allowed; }
+.ok { color: #15803d; font-weight: 700; min-height: 1.4em; margin: 0; }
+.err { color: #c2410c; font-weight: 600; min-height: 1.4em; margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png?v=2" alt="">GymGrow<span class="tag">your little gymbro</span></a>
+    <nav class="links">
+      <a href="./#features">Features</a>
+      <a href="howto.html">How to</a>
+      <a href="builder.html">Builder</a>
+      <a href="support.html">Support</a>
+      <picture class="hcompat"><source srcset="img/strava-compatible-white.svg" media="(prefers-color-scheme: dark)"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12"></picture>
+    </nav>
+  </div>
+</header>
+<main class="prose">
+<h1>Restore a backup</h1>
+<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. You need the backup code from your old watch.</p>
+
+<h2>1. Your backup code</h2>
+<p>You saw it when you switched on <b>Settings → Backup → Weekly backup</b>, and it stays under <b>Settings → Backup → Backup code</b> on your old watch. It looks like <b>ABCD-EFGH-JKLM</b>.</p>
+
+<h2>2. The load code of your new watch</h2>
+<p>Install GymGrow on the new watch and open <b>Settings → Load workouts</b>. It shows the load code, like <b>ABCD-EFGH</b>.</p>
+
+<h2>3. Send</h2>
+<form class="unlock-form" id="f" data-api="https://api.reptoire.app" data-old="https://gymgrow-backup.gymgrow.workers.dev">
+  <label for="c">Backup code</label>
+  <input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKLM" required>
+  <label for="k">Load code of the new watch</label>
+  <input id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="ABCD-EFGH" required>
+  <p class="err" id="err" role="alert"></p>
+  <p class="ok" id="ok" role="status"></p>
+  <button class="btn primary" type="submit" id="go">Send to my watch</button>
+</form>
+<p>Then open GymGrow on the new watch, with your phone nearby. It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. The new watch keeps the same backup code; switch on <b>Weekly backup</b> there to go on with it.</p>
+<p class="note">Your backup is stored encrypted and only your backup code opens it: without the code nobody can restore it, not even us. It is deleted after a year without a new backup, or right away with <b>Settings → Backup → Delete backup</b>. The unlock is not part of the backup. See the <a href="privacy.html#backup">privacy policy</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
+    <nav><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Unlock</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var f = document.getElementById('f'), c = document.getElementById('c'), k = document.getElementById('k'), err = document.getElementById('err'), ok = document.getElementById('ok'), go = document.getElementById('go');
+  var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  function norm(t) { return t.toUpperCase().split('').filter(function (x) { return ABC.indexOf(x) >= 0; }).join(''); }
+  function bad(t) { return /[01IO]/i.test(t.replace(/[-\s]/g, '')); }
+  // the shared API address first, the old Worker address while that is not live yet
+  function post(body) {
+    var opt = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    return fetch(f.getAttribute('data-api') + '/backup/send', opt).then(function (r) { if (r.status === 404 || r.status >= 520) throw 0; return r; })
+      .catch(function () { return fetch(f.getAttribute('data-old') + '/backup/send', opt); });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = ''; ok.textContent = '';
+    var cc = norm(c.value), kk = norm(k.value);
+    if (bad(c.value) || bad(k.value)) { err.textContent = 'Codes never contain 0, 1, I or O. Check them on your watch.'; return; }
+    if (cc.length !== 12) { err.textContent = 'A backup code has 12 characters, like ABCD-EFGH-JKLM.'; return; }
+    if (kk.length !== 8) { err.textContent = 'A load code has 8 characters, like ABCD-EFGH.'; return; }
+    go.disabled = true;
+    post({ c: cc, k: kk }).then(function (r) { return r.json().then(function (b) { return [r.status, b]; }); }).then(function (x) {
+      var b = x[1];
+      if (b.s === 'ok') { ok.textContent = 'Sent: the backup of ' + new Date(b.t * 1000).toLocaleDateString() + ' (' + b.w + ' workouts). Now open GymGrow on your new watch.'; }
+      else if (b.s === 'none') { err.textContent = 'No backup found for this backup code.'; }
+      else if (b.s === 'slow') { err.textContent = 'Too many tries. Wait a minute.'; }
+      else { err.textContent = 'Check both codes and try again.'; }
+    }).catch(function () { err.textContent = 'Could not reach the server. Try again later.'; })
+      .then(function () { go.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
