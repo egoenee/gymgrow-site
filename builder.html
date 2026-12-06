@@ -114,8 +114,10 @@
   const KEY = "gg-builder-v1";
   const ex = (id, s, lo, hi) => ({ id, s, lo, hi, w: "", po: true });
   const starter = () => ({ unit: "kg", w: [
-    { n: "Workout A", x: [ex(byName("Back squat"), 3, 6, 8), ex(byName("Bench press"), 3, 6, 8), ex(byName("Barbell row"), 3, 6, 8), ex(byName("Romanian deadlift"), 3, 10, 12), ex(byName("Lateral raise"), 3, 10, 12)] },
-    { n: "Workout B", x: [ex(byName("Deadlift"), 3, 6, 8), ex(byName("Overhead press"), 3, 6, 8), ex(byName("Lat pulldown"), 3, 6, 8), ex(byName("Leg press"), 3, 10, 12), ex(byName("Biceps curl"), 3, 10, 12)] }] });
+    // the same start as the watch: Legs, Pull, Push
+    { n: "Legs", x: [ex(byName("Back squat"), 3, 6, 8), ex(byName("Romanian deadlift"), 3, 8, 10), ex(byName("Hip thrust"), 3, 8, 12), ex(byName("Leg press"), 3, 10, 12), ex(byName("Seated leg curl"), 3, 10, 15)] },
+    { n: "Pull", x: [ex(byName("Lat pulldown"), 3, 8, 12), ex(byName("Seated cable row"), 3, 8, 12), ex(byName("Dumbbell row"), 3, 8, 12), ex(byName("Face pull"), 3, 12, 15), ex(byName("Biceps curl"), 3, 10, 12)] },
+    { n: "Push", x: [ex(byName("Bench press"), 3, 6, 8), ex(byName("Overhead press"), 3, 6, 8), ex(byName("Incline dumbbell press"), 3, 8, 12), ex(byName("Lateral raise"), 3, 12, 15), ex(byName("Triceps pushdown"), 3, 10, 15)] }] });
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   if (!st || !Array.isArray(st.w)) st = starter();
