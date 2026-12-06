@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restore a backup · GymGrow — your little gymbro</title>
-<meta name="description" content="Put your GymGrow backup (workouts, PRs, logbook) on a new Garmin watch.">
+<title>Move to a new watch · GymGrow — your little gymbro</title>
+<meta name="description" content="Move your GymGrow data (workouts, PRs, logbook) to a new Garmin watch.">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
 <link rel="stylesheet" href="style.css?v=6">
@@ -34,18 +34,19 @@
   </div>
 </header>
 <main class="prose">
-<h1>Restore a backup</h1>
-<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. You need the backup code from your old watch.</p>
+<h1>Move to a new watch</h1>
+<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. Part of GymGrow Plus.</p>
 
-<h2>1. Your backup code</h2>
-<p>You saw it when you switched on <b>Settings → Backup → Weekly backup</b>, and it stays under <b>Settings → Backup → Backup code</b> on your old watch. It looks like <b>ABCD-EFGH-JKLM</b>.</p>
+<h2>1. The code of your old watch</h2>
+<p>On your old watch, open <b>Settings → Move to new watch</b> and tap <b>Move to new watch</b>. After you agree, your watch sends your data and shows a move code. It stays in that menu for 14 days.</p>
+<p>The move code looks like <b>ABCD-EFGH-JKLM</b>.</p>
 
 <h2>2. The load code of your new watch</h2>
 <p>Install GymGrow on the new watch and open <b>Settings → Load workouts</b>. It shows the load code, like <b>ABCD-EFGH</b>.</p>
 
 <h2>3. Send</h2>
 <form class="unlock-form" id="f" data-api="https://api.reptoire.app" data-old="https://gymgrow-backup.gymgrow.workers.dev">
-  <label for="c">Backup code</label>
+  <label for="c">Move code</label>
   <input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKLM" required>
   <label for="k">Load code of the new watch</label>
   <input id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="ABCD-EFGH" required>
@@ -53,10 +54,10 @@
   <p class="ok" id="ok" role="status"></p>
   <button class="btn primary" type="submit" id="go">Send to my watch</button>
 </form>
-<p>Then open GymGrow on the new watch, with your phone nearby. It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. The new watch keeps the same backup code; switch on <b>Weekly backup</b> there to go on with it.</p>
-<p class="note">Your backup is stored encrypted and only your backup code opens it: without the code nobody can restore it, not even us. It is deleted after a year without a new backup, or right away with <b>Settings → Backup → Delete backup</b>. See the <a href="privacy.html#backup">privacy policy</a>.</p>
+<p>Then open GymGrow on the new watch, with your phone nearby. It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. You can also type the code on the new watch, under <b>Settings → Move to new watch → Restore backup</b>.</p>
+<p class="note">Your data is stored encrypted and only the code opens it: without the code nobody can restore it, not even us. A move is deleted once it is on your new watch, and after 14 days at the latest. You can move once a month. See the <a href="privacy.html#backup">privacy policy</a>.</p>
 <h2>Your unlock</h2>
-<p>The unlock belongs to the watch it was bought for and does not move with the backup. Bought GymGrow and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
+<p>The unlock belongs to the watch it was bought for and does not move with your data. Bought GymGrow and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
 </main>
 <footer>
   <div class="wrap">
@@ -81,13 +82,13 @@
     err.textContent = ''; ok.textContent = '';
     var cc = norm(c.value), kk = norm(k.value);
     if (bad(c.value) || bad(k.value)) { err.textContent = 'Codes never contain 0, 1, I or O. Check them on your watch.'; return; }
-    if (cc.length !== 12) { err.textContent = 'A backup code has 12 characters, like ABCD-EFGH-JKLM.'; return; }
+    if (cc.length !== 12) { err.textContent = 'The code has 12 characters, like ABCD-EFGH-JKLM.'; return; }
     if (kk.length !== 8) { err.textContent = 'A load code has 8 characters, like ABCD-EFGH.'; return; }
     go.disabled = true;
     post({ c: cc, k: kk }).then(function (r) { return r.json().then(function (b) { return [r.status, b]; }); }).then(function (x) {
       var b = x[1];
       if (b.s === 'ok') { ok.textContent = 'Sent: the backup of ' + new Date(b.t * 1000).toLocaleDateString() + ' (' + b.w + ' workouts). Now open GymGrow on your new watch.'; }
-      else if (b.s === 'none') { err.textContent = 'No backup found for this backup code.'; }
+      else if (b.s === 'none') { err.textContent = 'Nothing found for this code. A move is kept for 14 days.'; }
       else if (b.s === 'slow') { err.textContent = 'Too many tries. Wait a minute.'; }
       else { err.textContent = 'Check both codes and try again.'; }
     }).catch(function () { err.textContent = 'Could not reach the server. Try again later.'; })

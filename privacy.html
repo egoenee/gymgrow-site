@@ -25,7 +25,7 @@
 <main class="prose">
 <h1>Privacy policy</h1>
 <p class="meta">Last updated: 6 December 2026</p>
-<p><b>Short version:</b> GymGrow keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder, for Strava if you choose to connect it, and for a weekly backup if you switch that on. We only receive personal data when you buy an unlock code or email us, and we never sell it.</p>
+<p><b>Short version:</b> GymGrow keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder, for Strava if you choose to connect it, to check a purchase, and to move your data to a new watch if you ask it to. We only receive personal data when you buy an unlock code or email us, and we never sell it.</p>
 
 <h2>Who we are</h2>
 <p>GymGrow is an independent app from the Netherlands. Contact: <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a>.</p>
@@ -49,23 +49,23 @@
 </ul>
 <p>Strava processes your data under the <a href="https://www.strava.com/legal/privacy">Strava Privacy Policy</a>.</p>
 
-<h2 id="backup">Backup (optional, off by default)</h2>
-<p>If you switch on Settings → Backup → Weekly backup and agree, your watch sends a copy of your workouts, exercise settings and levels, personal records, workout history and app settings (rest timer, alarms, units) to our Cloudflare service after a workout, at most once a week. Your watch makes a backup code of 12 characters and shows it to you; you need it to restore the backup on another watch.</p>
+<h2 id="backup">Move to a new watch (optional)</h2>
+<p>If you tap Settings → Move to new watch and agree, your watch sends a copy of your workouts, exercise settings and levels, personal records, workout history and app settings (rest timer, alarms, units) to our Cloudflare service, together with a move code of 12 characters that your watch makes and shows you. You then enter that code on your new watch, or on <a href="move.html">gymgrow.eu/move</a> together with the load code of the new watch.</p>
 <ul>
-  <li>The backup is compressed and encrypted (AES-256) with a key derived from your backup code. We do not store the code or the key, so the stored backup cannot be read without your code. Our service sees the data only for the moment a backup is made or restored, and does not log it.</li>
-  <li>Not in the backup: your heart rate, your name, your unlock, the Strava connection.</li>
-  <li>The backup is linked only to your backup code, not to your name or email address.</li>
-  <li>Only the latest backup is kept. It is deleted after a year without a new backup, or right away with Settings → Backup → Delete backup. Switching the backup off stops new backups.</li>
-  <li>To restore you enter the backup code on your new watch, or on <a href="backup.html">gymgrow.eu/backup</a> together with the load code of the new watch; that request is kept for at most 2 days, encrypted.</li>
-  <li>The legal basis is your consent, which you can withdraw any time by switching the backup off and deleting it.</li>
+  <li>The copy is compressed and encrypted (AES-256) with a key derived from the move code. We do not store the code or the key, so the stored copy cannot be read without the code. Our service sees the data only for the moment it is sent or restored, and does not log it.</li>
+  <li>Not in the copy: your heart rate, your name, your unlock, the Strava connection.</li>
+  <li>The copy is linked only to the move code, not to your name or email address.</li>
+  <li>It is deleted as soon as your new watch has restored it, and after 14 days at the latest.</li>
+  <li>To allow one move a month, your watch also sends its load code; we keep a one-way fingerprint of it for 30 days. A request from gymgrow.eu/move to your new watch is kept for at most 2 days, encrypted.</li>
+  <li>The legal basis is your consent, given on the watch before anything is sent.</li>
 </ul>
 
 <h2>Unlock codes and purchases</h2>
-<p>To unlock GymGrow after the 48-hour trial you buy an unlock code on <a href="unlock.html">gymgrow.eu/unlock</a>. The watch code that GymGrow shows is calculated from your watch's device ID in a way that cannot be reversed; it does not contain your name or other details. The app itself still sends nothing: you type the watch code on the website yourself, and the unlock code on your watch.</p>
+<p>To get GymGrow Plus you buy an unlock code on <a href="unlock.html">gymgrow.eu/unlock</a>. The watch code that GymGrow shows is calculated from your watch's device ID in a way that cannot be reversed; it does not contain your name or other details. The app itself still sends nothing: you type the watch code on the website yourself, and the unlock code on your watch.</p>
 <p>When you buy, these data are processed: your watch code, your email address, your country, the amount and the payment. We use them to deliver your unlock code, to help you if something goes wrong, and for our bookkeeping and tax returns. We keep the purchase records for 7 years, as Dutch tax law requires. The legal basis is the performance of our contract with you and our legal obligations.</p>
 <ul>
   <li><b>Stripe</b> processes the payment. We never see your full card details. Buyers outside the European Union buy through Stripe as reseller (merchant of record), so Stripe is responsible for that purchase. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.</li>
-  <li><b>Cloudflare</b> runs the small services that pass Strava requests on (if you connected Strava), hold workouts you send from the builder until your watch picks them up, keep your encrypted backup if you switch it on, and sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
+  <li><b>Cloudflare</b> runs the small services that pass Strava requests on (if you connected Strava), hold workouts you send from the builder until your watch picks them up, keep your encrypted data for at most 14 days when you move to a new watch, and sends you to the right payment page and shows your unlock code. It uses the country of your IP address to choose the EU or non-EU payment page. We do not store your IP address. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
   <li><b>Resend</b> sends the email with your unlock code, from servers in the European Union. See the <a href="https://resend.com/legal/privacy-policy">Resend Privacy Policy</a>.</li>
 </ul>
 <p>Some of these companies are based in the United States. Where your data leaves the European Union, they use the safeguards required by the GDPR, such as the EU Standard Contractual Clauses.</p>
