@@ -4,130 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RepToire – Gym Tracker for Garmin</title>
-<meta name="description" content="RepToire is a strength-training app for Garmin watches with progressive overload built in: your workouts on your wrist, one-tap done or DNF, a rest countdown and a heart-rate alarm. No phone needed.">
+<meta name="description" content="Gym days deserve kudos too. RepToire is a gym tracker for Garmin watches: your workouts on your wrist, Done or DNF in one tap, progressive overload, and every session shared with your Strava network.">
 <meta property="og:title" content="RepToire – Gym Tracker for Garmin">
-<meta property="og:description" content="Progressive overload on your Garmin: RepToire adds reps, then weight, every time you nail a set.">
-<meta property="og:image" content="https://reptoire.app/img/workout.png">
+<meta property="og:description" content="Gym days deserve kudos too. Share every session with your Strava network. Sets, reps and weights, straight from your wrist.">
+<meta property="og:image" content="https://reptoire.app/img/w-train.png">
 <meta property="og:url" content="https://reptoire.app/">
 <meta name="theme-color" content="#fcfbf8">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="img/icon.png?v=3">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png?v=4" type="image/png">
 <link rel="canonical" href="https://reptoire.app/">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png?v=3" alt=""><span class="name">Rep<span class="t">T</span>oire</span><span class="tag">Gym days deserve kudos too.</span></a>
-    <nav class="links">
-      <a href="#features">Features</a>
+    <a class="brand" href="./"><img src="img/lockup.svg" alt="RepToire" width="167" height="36"></a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
       <a href="builder.html">Builder</a>
       <a href="support.html">Support</a>
-      <picture class="hcompat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12"></picture>
+      <a class="get" href="unlock.html">Get Plus</a>
     </nav>
   </div>
 </header>
 
 <main>
-<div class="banner">
-  <a href="#overload"><span class="ov-on-i">Progressive Overload theory, <span class="nw">built in <span aria-hidden="true">→</span></span></span><span class="ov-off-i">Choose your own <span class="nw">strategy <span aria-hidden="true">→</span></span></span></a>
-  <button type="button" class="po-switch" role="switch" aria-checked="true" aria-label="Progressive overload"><span></span></button>
-</div>
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap split">
     <div>
+      <div class="plates" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <span class="eyebrow">Gym Tracker for Garmin</span>
       <h1>Gym days deserve kudos too.</h1>
-      <p class="handsfree">Share every session with your Strava network. Sets, reps and weights, straight from your wrist.</p>
-      <p class="lead">RepToire puts your workouts on your wrist and does the bookkeeping of getting stronger. Tap <b>✓</b> or <b>DNF</b> after each exercise (or skip it for later), and RepToire raises the reps or the weight for next time. No phone, no account, no spreadsheet.</p>
+      <p class="subline">Share every session with your Strava network. Sets, reps and weights, straight from your wrist.</p>
+      <p class="lead">RepToire puts your workouts on your Garmin. Tap <b>Done</b> or <b>DNF</b> after each exercise and RepToire keeps the log, plans your next step and saves the session to Garmin Connect. Your phone can stay in your bag.</p>
       <div class="cta">
         <a class="btn primary" href="#download">Get RepToire</a>
-        <a class="btn ghost" href="#overload">How it makes you stronger</a>
+        <a class="btn ghost" href="#how">How it works</a>
       </div>
-      <p class="note">Free Basic version. Plus: 3 weeks free, then €4.99 once. Works on 40+ Garmin touchscreen watches.</p>
+      <p class="note">Free to start. €4.99 once for everything on your wrist, with 3 weeks of Plus free. For 40+ Garmin touchscreen watches.</p>
     </div>
     <div class="hero-watch">
-      <div class="watch swipe">
+      <div class="watch">
         <div class="track" id="track" tabindex="0" aria-label="RepToire screens, swipe left or right">
-          <img src="img/home.png" alt="Start screen: clock, logo, buttons for Workout A, Workout B and more, and shortcuts to workouts, progress and settings" draggable="false">
-          <img src="img/workout.png" alt="Workout screen: Hip thrust, 3×4 reps, 80 kg, with heart rate, rest timer and DNF, done and skip buttons" draggable="false">
-          <img src="img/finish.png?v=2" alt="Finish screen: activity time, Finish, Menu and Logbook buttons, link to the workouts creator and instructions" draggable="false">
+          <img src="img/w-home.png" alt="Start screen: the time, the RepToire logo, buttons for the next two workouts and shortcuts to workouts, progress and settings" draggable="false">
+          <img src="img/w-train.png" alt="Train screen: Hip thrust, 3×4 reps, 80 kg, with heart rate, rest timer and the DNF, Done? and skip buttons" draggable="false">
+          <img src="img/w-finish.png" alt="Finish screen: the activity time, the workout with 1 of 6 exercises done, and the Finish and Menu buttons" draggable="false">
         </div>
       </div>
       <div class="sdots" id="sdots">
         <button type="button" aria-label="Start screen"></button>
-        <button type="button" aria-label="Workout screen" aria-current="true"></button>
+        <button type="button" aria-label="Train screen" aria-current="true"></button>
         <button type="button" aria-label="Finish screen"></button>
       </div>
-      <p class="swipe-hint" id="shint">Swipe: start · train · finish</p>
+      <p class="swipe-hint">Swipe: start · train · finish</p>
     </div>
   </div>
 </section>
 
-<section id="overload" class="overload">
-  <div class="wrap">
-    <div class="ov-top">
-      <div>
-        <span class="eyebrow"><span class="ov-on-i">The RepToire perk</span><span class="ov-off-i">Your plan, your rules</span></span>
-        <h2><span class="ov-on-i">Progressive overload, built in.</span><span class="ov-off-i">Choose your own strategy.</span></h2>
-      </div>
-      <label class="po-label">Progressive overload <button type="button" class="po-switch" role="switch" aria-checked="true" aria-label="Progressive overload"><span></span></button></label>
+<section id="strava" class="alt">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Share every session</span>
+      <h2>Your lifts, in your friends' feed.</h2>
+      <p class="sub">Runs and rides get kudos all day. Connect Strava once, and every gym session you save shows up there too: with your workout name, your exercises and your new records.</p>
+      <ul class="checks">
+        <li>The title is your workout name. With Plus, a new record adds 🏆.</li>
+        <li>With Plus, every exercise with sets, reps and weight, and which ones went up.</li>
+        <li>Your session count and the total weight you moved.</li>
+        <li>It happens by itself, a few minutes after Garmin Connect sends the activity to Strava.</li>
+      </ul>
+      <p class="note">Sharing is your choice: connect Strava on the watch, or don't. Wrote your own description on Strava? RepToire adds its lines below it and never overwrites yours.</p>
+      <p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
     </div>
-    <div class="ov-on">
-    <div class="ov-grid">
+    <div>
+      <article class="act" aria-label="Example of a shared session">
+        <div class="act-head"><span class="act-av" aria-hidden="true">SV</span><div class="act-who">Sam V.<small>Today at 18:42 · Garmin Venu 4</small></div></div>
+        <div class="act-title">Leg day · New PR 🏆</div>
+        <div class="act-stats"><div>Time<b>52:14</b></div><div>Avg HR<b>118 bpm</b></div><div>Calories<b>412</b></div></div>
+        <p class="act-desc">🏋️ RepToire.app workout
+🏆 New PR: Back squat 130 kg × 3 (+5 kg)
+Back squat 3×3 @ 130 kg ↑ +5 kg (progressive overload)
+Romanian deadlift 3×8 @ 100 kg (progressive overload)
+Leg press 3×10 @ 180 kg (static)
+Calf raise 3×12 @ 60 kg · stopped early
+📈 Progress
+Session #24 · Locked in 🔒
+Moved: 8,970 kg
+🔗 https://strava.com/clubs/reptoire</p>
+        <div class="act-foot"><span>14 kudos</span><span>2 comments</span></div>
+      </article>
+      <p class="note" style="text-align:center">Example with Plus. Basic shares the workout name, your session count and the weight you moved.</p>
+    </div>
+  </div>
+</section>
+
+<section id="wrist">
+  <div class="wrap split rev">
+    <div>
+      <span class="eyebrow">On your wrist</span>
+      <h2>Your training log, right on your wrist.</h2>
+      <p class="sub">No need to drag your phone around the gym. Everything runs and saves on the watch, also without a connection. With you every session, phone or no phone.</p>
+      <ul class="checks">
+        <li>One exercise per screen: sets, reps and weight in big type.</li>
+        <li>Done, DNF or skip with one tap; tap again to undo.</li>
+        <li>Change reps or weight on the fly with ±. It sticks for next time.</li>
+        <li>Heart rate and a rest countdown at the top. Hold the timer to set your rest.</li>
+        <li>Below the buttons: what you lifted last time.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><div class="watch sm"><img src="img/w-train.png" alt="Train screen with the Done? button" loading="lazy"></div><figcaption>Tap <b>Done?</b> when all sets are in. DNF if not.</figcaption></figure>
+      <figure><div class="watch sm"><img src="img/w-rest.png" alt="Rest countdown running at 1:29 during a recorded activity" loading="lazy"></div><figcaption>Rest countdown: beeps and vibrates at 0:00.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="adapts" class="alt">
+  <div class="wrap">
+    <div class="split">
       <div>
-        <p class="lead-s"><b>Progressive overload</b> is the oldest rule in strength training: your muscles only keep adapting when you ask a little more of them over time. More reps, then more weight, step by step.</p>
-        <p>Most people know this, and most people still repeat the same numbers for months, because keeping track is a chore. RepToire does it for you, using <b>double progression</b>: first you earn the reps, then you earn the weight.</p>
-        <ol class="ov-rules">
+        <span class="eyebrow">Adapts to you · Plus</span>
+        <h2>Tracks your sets. Asks how they felt. Adapts your next session.</h2>
+        <p class="sub">After every exercise RepToire asks one quick question: <b>Reps left?</b> Your answer decides how fast you move up next time.</p>
+        <div class="rir">
+          <div><b>Easy</b><span>3+ left · +2 steps</span></div>
+          <div><b>Good</b><span>1–2 left · +1 step</span></div>
+          <div><b>Max</b><span>0 left · same again</span></div>
+        </div>
+        <p>No answer within 7 seconds counts as Good. Right after, the top of the screen tells you what changes: <b>+2.5 kg next time</b> or <b>+1 rep next time</b>.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="watch sm"><img src="img/w-rir.png" alt="Reps left? with the buttons Easy 3+, Good 1-2 and Max 0" loading="lazy"></div><figcaption>One tap, then on to the next exercise.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:56px; align-items:start">
+      <div>
+        <h3 style="font:800 26px/1.2 var(--font-display)">Progressive overload, built in.</h3>
+        <p>Your muscles keep adapting when you ask a little more of them over time. RepToire does the bookkeeping with <b>double progression</b>: first you earn the reps, then you earn the weight.</p>
+        <ol>
           <li><b>Pick a rep range</b> per exercise, for example 6–8 reps.</li>
-          <li><b>Nail it, tap ✓.</b> Next time you get one more rep.</li>
-          <li><b>Top of the range?</b> The weight goes up by your step (say 2.5 kg) and the reps drop back to the bottom of the range.</li>
-          <li><b>Missed it twice?</b> Two DNFs in a row and RepToire steps back one level, so you never get stuck.</li>
+          <li><b>Done?</b> Next time one more rep.</li>
+          <li><b>Top of the range?</b> The weight goes up by your step (say 2.5 kg) and the reps drop back to the bottom.</li>
+          <li><b>Two DNFs in a row?</b> One step back, so you never get stuck.</li>
         </ol>
-        <p class="note">On by default for every exercise; turn it off per exercise if you prefer to set everything yourself. Assisted exercises (like an assisted pull-up) count the other way round: less assist is progress.</p>
+        <p class="note">Progressive overload is part of Plus and can be switched off per exercise, for 5/3/1, pyramids or a coach's plan. In Basic you set the numbers yourself and they stay as they are.</p>
       </div>
       <div class="ladder" aria-label="Example: bench press with a 6–8 rep range and a 2.5 kg step">
         <div class="ladder-h">Example · Bench press · range 6–8 · step 2.5 kg</div>
         <ol>
-          <li><span class="d">Mon</span><span class="v">3×6 · 60 kg</span><span class="r ok">✓</span></li>
-          <li><span class="d">Thu</span><span class="v">3×7 · 60 kg</span><span class="r ok">✓</span></li>
-          <li><span class="d">Mon</span><span class="v">3×8 · 60 kg</span><span class="r ok">✓</span></li>
-          <li class="up"><span class="d">Thu</span><span class="v">3×6 · <b>62.5 kg</b></span><span class="r ok">✓</span></li>
+          <li><span class="d">Mon</span><span class="v">3×6 · 60 kg</span><span class="r ok">✓ Done</span></li>
+          <li><span class="d">Thu</span><span class="v">3×7 · 60 kg</span><span class="r ok">✓ Done</span></li>
+          <li><span class="d">Mon</span><span class="v">3×8 · 60 kg</span><span class="r ok">✓ Done</span></li>
+          <li class="up"><span class="d">Thu</span><span class="v">3×6 · <b>62.5 kg</b> ↑</span><span class="r ok">✓ Done</span></li>
           <li><span class="d">Mon</span><span class="v">3×7 · 62.5 kg</span><span class="r no">DNF</span></li>
           <li><span class="d">Thu</span><span class="v">3×7 · 62.5 kg</span><span class="r no">DNF</span></li>
-          <li class="down"><span class="d">Mon</span><span class="v">3×6 · 62.5 kg</span><span class="r ok">✓</span></li>
+          <li class="down"><span class="d">Mon</span><span class="v">3×6 · 62.5 kg</span><span class="r ok">✓ Done</span></li>
         </ol>
-        <p class="ladder-f">After every ✓ you see the new target right on your watch. You just lift.</p>
+        <p class="ladder-f">You just lift. The watch shows the new target.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="counts">
+  <div class="wrap split rev">
+    <div>
+      <span class="eyebrow">Consistency, locked in</span>
+      <h2>Showed up? That counts.</h2>
+      <p class="sub">Every session gets its moment, a rough one too. A new record is the bonus.</p>
+      <p>When you start, the watch says <b>"Locked in"</b>. When you save, <b>Showed up.</b> or <b>Added to your RepToire.</b>, with your session number. Lift heavier than ever and the gold cup comes out.</p>
+      <p>RepToire keeps four records per exercise: your best <b>1RM, 3RM, 5RM and 10+RM</b>, the heaviest weight for at least that many reps. That's for everyone, Basic included.</p>
     </div>
-    <div class="ov-off">
-    <div class="ov-grid">
-      <div>
-        <p class="lead-s">Following a coach's plan, 5/3/1, pyramids or just your own feeling? Switch <b>progressive overload off</b> and RepToire keeps your sets, reps and weight exactly as you set them.</p>
-        <p>You still get everything else: your workouts on your wrist, one tap for done or DNF, the rest countdown, your history and a Strength activity in Garmin Connect.</p>
-        <ol class="ov-rules">
-          <li><b>Set it up</b> per exercise: sets, reps and weight.</li>
-          <li><b>Change it any time</b> with ± during your workout. The new numbers stick.</li>
-          <li><b>Tap ✓ or DNF.</b> RepToire logs it, but does not change your targets.</li>
-          <li><b>Mix and match.</b> Overload on for your main lifts, off for the rest. It is a switch per exercise.</li>
-        </ol>
-        <p class="note">Turn it back on in the exercise settings whenever you want RepToire to do the bookkeeping again.</p>
-      </div>
-      <div class="ladder" aria-label="Example: bench press with progressive overload off">
-        <div class="ladder-h">Example · Bench press · overload off</div>
-        <ol>
-          <li><span class="d">Mon</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
-          <li><span class="d">Thu</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
-          <li><span class="d">Mon</span><span class="v">5×5 · 60 kg</span><span class="r no">DNF</span></li>
-          <li><span class="d">Thu</span><span class="v">5×5 · 60 kg</span><span class="r ok">✓</span></li>
-          <li class="up"><span class="d">Mon</span><span class="v">5×5 · <b>62.5 kg</b></span><span class="r">± you</span></li>
-          <li><span class="d">Thu</span><span class="v">5×5 · 62.5 kg</span><span class="r ok">✓</span></li>
-        </ol>
-        <p class="ladder-f">Nothing changes until you change it.</p>
-      </div>
-    </div>
+    <div class="pair">
+      <figure><div class="watch sm"><img src="img/w-saved.png" alt="After saving: Added to your RepToire. Session #12" loading="lazy"></div><figcaption>Every saved session.</figcaption></figure>
+      <figure><div class="watch sm"><img src="img/w-pr.png" alt="New record: gold cup, Your RepToire just got heavier, Hip thrust 80 kg × 4" loading="lazy"></div><figcaption>The bonus: a new record.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -135,54 +191,98 @@
 <section id="features" class="alt">
   <div class="wrap">
     <h2>Everything you need between sets. Nothing you don't.</h2>
-    <p class="sub">RepToire does not count your reps or guess your sets. You decide; the watch remembers.</p>
+    <p class="sub">RepToire doesn't count your reps or guess your sets. You decide; the watch remembers.</p>
     <div class="grid">
-      <div class="card"><div class="ico">A</div><h3>Your workouts, your names</h3><p>Starts with Workout A and B. Rename them (“Legs”, “Push”), add more with Plus, and choose from 73 popular exercises, Olympic lifts included. Your activity is saved as “RepToire Legs”.</p></div>
-      <div class="card"><div class="ico">✓</div><h3>One tap: done or DNF</h3><p>A big ✓ you can hit with chalky fingers, DNF on the left and skip on the right. RepToire jumps to the next open exercise and shows what you did last time.</p></div>
-      <div class="card"><div class="ico">+</div><h3>Your own exercises</h3><p>Missing one? Choose Custom and type the name on the watch. It keeps its own level, just like the built-in ones.</p></div>
-      <div class="card"><div class="ico">1:30</div><h3>Rest countdown</h3><p>Tap the timer: it counts down from 1:30, then beeps and vibrates. Hold it to set your own rest time. Over time? It counts on in green.</p></div>
-      <div class="card"><div class="ico">♥</div><h3>Heart-rate alarm</h3><p>With Plus, optionally also beep when your heart rate drops below your limit, so you know you have recovered.</p></div>
-      <div class="card"><div class="ico">±</div><h3>Adjust on the fly</h3><p>Feeling strong? Tap ± next to reps or weight. The change sticks for next time.</p></div>
-      <div class="card"><div class="ico">▶</div><h3>Saved as Strength activity</h3><p>Press START to record. Your workout lands in Garmin Connect as Strength Training, with heart rate, calories, your volume and a line per exercise under Connect IQ. Connect Strava and it gets your workout name and a summary there too; with Plus, every exercise.</p></div>
-      <div class="card"><div class="ico">▲</div><h3>Progress per exercise</h3><p>With Plus, a simple chart of your working weight over time, with done and missed workouts and your best. The logbook shows your past workouts (Basic: the last 10).</p></div>
-      <div class="card"><div class="ico">Ø</div><h3>Phone stays in your bag</h3><p>Everything runs and is stored on the watch. No account, no cloud. The watch only goes online, through your phone, for Strava, workouts from the builder, checking a purchase or moving to a new watch.</p></div>
+      <div class="card"><span class="dot g"></span><h3>Your workouts, your names</h3><p>Start with Workout A and B, rename them, add exercises from 70+ (Olympic lifts included) or type your own. RepToire rotates through your list and has the next one ready.</p></div>
+      <div class="card"><span class="dot y"></span><h3>Build on your phone</h3><p>Typing on a watch is slow. Put your workouts together in the <a href="builder.html">builder</a> and send them to your watch with its load code.</p></div>
+      <div class="card"><span class="dot b"></span><h3>One tap: Done or DNF</h3><p>A big button you can hit with chalky fingers, DNF on the left, skip on the right. The top line counts the exercises you've finished.</p></div>
+      <div class="card"><span class="dot r"></span><h3>Rest countdown</h3><p>Tap the timer: it counts down from 1:30, then beeps and vibrates. Hold it to set your own rest. Over time? It counts on in green.</p></div>
+      <div class="card"><span class="dot g"></span><h3>Heart-rate alarm<span class="tag">Plus</span></h3><p>Also beep when your heart rate drops below your limit during rest, so you know you've recovered.</p></div>
+      <div class="card"><span class="dot y"></span><h3>Records</h3><p>1RM, 3RM, 5RM and 10+RM per exercise, kept by themselves. Enter your bests from before RepToire if you like.</p></div>
+      <div class="card"><span class="dot b"></span><h3>Progress and logbook</h3><p>A chart of your working weight per exercise (Plus) and a logbook of past workouts on the watch (Basic: the last 10).</p></div>
+      <div class="card"><span class="dot r"></span><h3>Saved to Garmin Connect</h3><p>Press START or tap your first Done: your session is a Strength Training activity, with heart rate, calories, volume and a line per exercise.</p></div>
+      <div class="card"><span class="dot g"></span><h3>Move to a new watch<span class="tag">Plus</span></h3><p>New Garmin? Take your workouts, levels, records and logbook with you, encrypted, with a one-time code.</p></div>
     </div>
-    <p class="compat"><picture><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></picture></p>
   </div>
 </section>
 
-<section id="screens">
+<section id="pricing">
   <div class="wrap">
-    <h2>Three screens, one swipe apart</h2>
-    <p class="sub">RepToire opens on its start screen. Swipe left to train, swipe left again to finish. Screens from a Venu 4; the layout adapts to every supported watch.</p>
+    <h2>Free to start. Yours for €4.99.</h2>
+    <p class="sub">Basic is the complete tracker, free. Plus unlocks everything on your wrist, for good: one payment, no subscription, no account.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Basic</h3>
+        <div class="price">Free</div>
+        <p class="when">For as long as you like.</p>
+        <ul>
+          <li>2 workouts with up to 8 exercises each</li>
+          <li>Done or DNF, rest countdown, heart rate</li>
+          <li>Your own sets, reps and weights</li>
+          <li>Records and the PR moment</li>
+          <li>Logbook: the last 10 workouts</li>
+          <li>Saved to Garmin Connect with your exercises</li>
+          <li>Strava: workout name, session count, weight moved</li>
+          <li>The workout builder</li>
+        </ul>
+      </div>
+      <div class="tier plus">
+        <h3>Plus</h3>
+        <div class="price">€4.99<small>once · $4.99 outside the EU</small></div>
+        <p class="when">3 weeks free after installing.</p>
+        <ul>
+          <li>Everything in Basic, plus:</li>
+          <li>Unlimited workouts and exercises</li>
+          <li>Progressive overload</li>
+          <li>Reps left? after every exercise</li>
+          <li>Heart-rate alarm</li>
+          <li>Progress charts and the full logbook</li>
+          <li>Strava: every exercise, your records and 🏆</li>
+          <li>Move to a new watch</li>
+        </ul>
+        <div class="cta"><a class="btn primary" href="unlock.html">Get Plus</a></div>
+      </div>
+    </div>
+    <p class="note">Nothing is lost when the free weeks end: workouts and exercises beyond Basic stay on your watch, locked until you get Plus, and your progression settings wait for you.</p>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <p class="sub">Screens from a Venu 4. The layout adapts to every supported watch.</p>
     <div class="screens">
-      <div class="screen"><div class="dial"><img src="img/home.png" alt="Start screen with clock, logo, workout buttons and shortcuts" loading="lazy"></div><b>Start</b><span>Pick a workout; workouts, progress, settings</span></div>
-      <div class="screen"><div class="dial"><img src="img/workout.png" alt="Workout screen" loading="lazy"></div><b>Train</b><span>Done, DNF or skip; dots show where you are</span></div>
-      <div class="screen"><div class="dial"><img src="img/finish.png?v=2" alt="Finish screen with activity time, Finish, Menu and Logbook buttons and the workouts creator link" loading="lazy"></div><b>Finish</b><span>Time, save, logbook; swipe up for instructions</span></div>
-      <div class="screen"><div class="dial"><img src="img/rest.png" alt="Rest countdown running" loading="lazy"></div><b>Rest countdown</b><span>1:30 by default</span></div>
-      <div class="screen"><div class="dial"><img src="img/timer.png" alt="Setting the rest time" loading="lazy"></div><b>Your rest time</b><span>Hold the timer to change it</span></div>
-      <div class="screen"><div class="dial"><img src="img/progress.png" alt="Progress chart" loading="lazy"></div><b>Progress</b><span>Weight over time</span></div>
-      <div class="screen"><div class="dial"><img src="img/logbook.png" alt="Logbook with past workouts" loading="lazy"></div><b>Logbook</b><span>Your past workouts</span></div>
-      <div class="screen"><div class="dial"><img src="img/help.png" alt="Instructions page on the watch" loading="lazy"></div><b>Instructions</b><span>Short help on the watch</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-home.png" alt="Start screen" loading="lazy"></div><b>Start</b><span>Your next two workouts, ready to go</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-train.png" alt="Train screen" loading="lazy"></div><b>Train</b><span>Done, DNF or skip; dots show where you are</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-locked.png" alt="Train screen with Locked in at the top" loading="lazy"></div><b>"Locked in"</b><span>The activity is recording</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-rir.png" alt="Reps left question" loading="lazy"></div><b>Reps left?</b><span>Easy, Good or Max (Plus)</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-rest.png" alt="Rest countdown running" loading="lazy"></div><b>Rest countdown</b><span>1:30 by default</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-timer.png" alt="Setting the rest time" loading="lazy"></div><b>Your rest time</b><span>Hold the timer to change it</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-finish.png" alt="Finish screen" loading="lazy"></div><b>Finish</b><span>Save, resume or discard</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-saved.png" alt="Added to your RepToire, session 12" loading="lazy"></div><b>Saved</b><span>Every session counts</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-pr.png" alt="New record screen with a gold cup" loading="lazy"></div><b>New record</b><span>Your RepToire just got heavier</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-progress.png" alt="Progress chart of front squat" loading="lazy"></div><b>Progress</b><span>Working weight over time (Plus)</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-logbook.png" alt="Logbook with past workouts" loading="lazy"></div><b>Logbook</b><span>Your past workouts</span></div>
+      <div class="screen"><div class="dial"><img src="img/w-load.png" alt="Load workouts screen with the load code, phone connected and the Check button" loading="lazy"></div><b>Load workouts</b><span>From the builder, with your load code</span></div>
     </div>
   </div>
 </section>
 
-<section id="how" class="alt">
+<section id="how">
   <div class="wrap">
     <h2>Up and running in a few minutes</h2>
-    <p class="sub">The short version. The full guide is on the <a href="howto.html">How to</a> page.</p>
+    <p class="sub">The short version. Everything else is on the <a href="howto.html">How to</a> page.</p>
     <ol class="steps">
       <li><b>Install RepToire</b><span>from the Garmin Connect IQ Store and open it from your apps list.</span></li>
-      <li><b>Set up your workouts</b><span>on the start screen tap the list icon. Rename Workout A and B, change exercises, sets and rep ranges, or add a workout.</span></li>
-      <li><b>Enter your starting weights</b><span>tap “set weight” or ± on the first workout. RepToire remembers them from then on.</span></li>
-      <li><b>Pick your workout and train</b><span>tap Workout A, B or …, then ✓ or DNF after each exercise. Use the rest countdown between sets.</span></li>
-      <li><b>Swipe left and Finish</b><span>RepToire saves the Strength activity to Garmin Connect, applies progressive overload and picks the next workout.</span></li>
+      <li><b>Set up your workouts</b><span>on the watch (the list icon on the start screen), or in the <a href="builder.html">builder</a> on your phone: send them with the code from Menu → Load workouts.</span></li>
+      <li><b>Pick a workout</b><span>on the start screen. It's ready on Train; press START or tap your first Done to start recording.</span></li>
+      <li><b>Enter your weights</b><span>the first time: tap ± or “set weight”. RepToire remembers them from then on.</span></li>
+      <li><b>Swipe left, tap Finish, Save</b><span>Your session goes to Garmin Connect (and Strava, if you connected it), and the next workout is ready.</span></li>
     </ol>
   </div>
 </section>
 
-<section id="devices">
+<section id="devices" class="alt">
   <div class="wrap">
     <h2>Supported watches</h2>
     <p class="sub">RepToire needs a round touchscreen. Supported at launch:</p>
@@ -190,7 +290,6 @@
       <li>Venu, Venu 2, Venu 2 Plus, Venu 2S</li>
       <li>Venu 3, Venu 3S</li>
       <li>Venu 4 41mm, Venu 4 45mm</li>
-      <li>Venu Mercedes-Benz Collection</li>
       <li>vívoactive 5, vívoactive 6</li>
       <li>Forerunner 70, 165, 165 Music</li>
       <li>Forerunner 170, 170 Music</li>
@@ -210,10 +309,10 @@
   </div>
 </section>
 
-<section id="download" class="alt">
+<section id="download">
   <div class="wrap">
     <h2>Get RepToire</h2>
-    <p class="sub">RepToire is coming to the Garmin Connect IQ Store. Basic is free: 2 workouts with up to 8 exercises each. You get 3 weeks of Plus for free, with unlimited workouts and all extras; keep it with one payment of €4.99 ($4.99 outside the EU). No subscription, no account. <a href="unlock.html">How to get Plus</a>.</p>
+    <p class="sub">RepToire is coming to the Garmin Connect IQ Store. Basic is free; Plus is free for the first 3 weeks, then €4.99 once ($4.99 outside the EU). <a href="unlock.html">How to get Plus</a>.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:support@reptoire.app?subject=RepToire%20launch">Tell me when it's live</a>
       <a class="btn ghost" href="howto.html">Read the guide</a>
@@ -221,17 +320,17 @@
   </div>
 </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><img src="img/icon.svg" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
+    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
+  </div>
+</footer>
 <script>
 (function () {
-  var sw = document.querySelectorAll('.po-switch');
-  function set(on) {
-    document.body.classList.toggle('po-off', !on);
-    sw.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-  }
-  sw.forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); set(b.getAttribute('aria-checked') !== 'true'); }); });
-})();
-(function () {
-  var t = document.getElementById('track'), dots = document.querySelectorAll('#sdots button'), names = ['Start', 'Train', 'Finish'];
+  var t = document.getElementById('track'), dots = document.querySelectorAll('#sdots button');
   if (!t) return;
   function go(i, smooth) { t.scrollTo({ left: i * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); }
   function cur() { return Math.round(t.scrollLeft / t.clientWidth); }
@@ -245,8 +344,7 @@
     if (e.key === 'ArrowLeft') { go(Math.max(0, cur() - 1), true); e.preventDefault(); }
     if (e.key === 'ArrowRight') { go(Math.min(2, cur() + 1), true); e.preventDefault(); }
   });
-  // drag with the mouse on desktop (touch scrolls natively)
-  var x0 = null, s0 = 0;
+  var x0 = null, s0 = 0;   // drag with the mouse on desktop (touch scrolls natively)
   t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = cur(); t.setPointerCapture(e.pointerId); });
   t.addEventListener('pointerup', function (e) {
     if (x0 === null) return;
@@ -255,13 +353,5 @@
   });
 })();
 </script>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span>
-    <nav><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
-    <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
-  </div>
-</footer>
 </body>
 </html>

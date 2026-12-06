@@ -7,19 +7,23 @@
 <meta name="description" content="Help and frequently asked questions about RepToire for Garmin watches.">
 <meta name="theme-color" content="#fcfbf8">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="img/icon.png?v=3">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png?v=4" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png?v=3" alt=""><span class="name">Rep<span class="t">T</span>oire</span><span class="tag">Gym days deserve kudos too.</span></a>
-    <nav class="links">
+    <a class="brand" href="./"><img src="img/lockup.svg" alt="RepToire" width="167" height="36"></a>
+    <nav class="links" aria-label="Main">
       <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
       <a href="builder.html">Builder</a>
       <a href="support.html" aria-current="page">Support</a>
-      <picture class="hcompat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="146" height="12"></picture>
+      <a class="get" href="unlock.html">Get Plus</a>
     </nav>
   </div>
 </header>
@@ -28,43 +32,46 @@
 <p class="meta">Questions, bugs or ideas? Email <a href="mailto:support@reptoire.app">support@reptoire.app</a>. Please include your watch model and what you were doing. We usually reply within a few days.</p>
 
 <h2>Getting started</h2>
-<details><summary>How do I set up my own workouts?</summary><p>On the start screen, tap the list icon to open <b>Workouts</b>. Pick a workout to rename it (up to 20 characters), add, remove or reorder exercises, or add a new workout. Tap an exercise to change sets, rep range, weight and weight step. The <a href="howto.html#workouts">How to</a> page has the details.</p></details>
+<details><summary>How do I set up my own workouts?</summary><p>On the start screen, tap the list icon to open <b>Workouts</b>. Pick a workout to rename it (up to 20 characters), add, remove or reorder exercises, or move the workout up or down in your rotation. Tap an exercise to change sets, reps, weight and weight step. Faster: build them in the <a href="builder.html">builder</a> on your phone and send them with Menu → Load workouts. The <a href="howto.html#workouts">How to</a> page has the details.</p></details>
+<details><summary>Which workout comes next?</summary><p>RepToire goes through your workouts in list order: after you save one, the next one in the list is ready, and the start screen shows it first. Change the order under Workouts → a workout → Move up / Move down. Want something else today? Tap … on the start screen.</p></details>
 <details><summary>Can I add an exercise that is not in the list?</summary><p>Yes. In <b>+ Add exercise</b>, choose <b>Custom → + New exercise</b> and type the name on the watch.</p></details>
 <details><summary>Why does it say “set weight”?</summary><p>RepToire starts without weights, because only you know your numbers. Tap ± next to the weight (or tap the exercise) and enter your working weight. From then on it is remembered.</p></details>
-<details><summary>How does progressive overload work?</summary><p>Each exercise has a rep range, for example 6–8. With progressive overload on, every ✓ adds one rep. At the top of the range the weight goes up by your step (for example 2.5 kg) and the reps go back to the bottom of the range. If you tap DNF twice in a row for the same exercise, RepToire steps back one level. Turn it off per exercise if you prefer to set everything yourself. See the <a href="./#overload">example</a>.</p></details>
+<details><summary>How does progressive overload work?</summary><p>Progressive overload is part of Plus. Each exercise has a rep range, for example 6–8. Every Done adds one rep (with Reps left?: Easy two steps, Max none). At the top of the range the weight goes up by your step (for example 2.5 kg) and the reps go back to the bottom. Two DNFs in a row and RepToire steps back one level. Turn it off per exercise to set everything yourself. In Basic every exercise keeps the numbers you set. See the <a href="./#adapts">example</a>.</p></details>
+<details><summary>What are 1RM, 3RM, 5RM and 10+RM?</summary><p>Your records per exercise: the heaviest weight you finished for at least 1, 3, 5 or 10 reps. RepToire keeps them by itself and shows a gold cup when you beat one, in Basic too. You can enter bests from before RepToire under the exercise → Records.</p></details>
 <details><summary>What does DNF mean?</summary><p>“Did not finish”: you did not complete all sets and reps. RepToire keeps your level and shows “last time: failed” next time.</p></details>
 
 <h2>During a workout</h2>
-<details><summary>How do I record the workout in Garmin Connect?</summary><p>Tap a workout on the start screen or press the <b>START</b> button on your watch. A red running time appears at the top. Press START again to pause, then choose Resume, Save or Discard. Swipe left to the finish screen and tap <b>Finish</b> to save the activity and your results.</p></details>
-<details><summary>How does the rest timer and heart-rate alarm work?</summary><p>Tap the timer to start it: it counts down from 1:30 and beeps and vibrates at 0:00, then counts on in green. Hold the timer to set your own rest time (0:15 to 10:00). With Plus, RepToire can also beep as soon as your heart rate drops below your limit (after at least 20 seconds of rest); tap the bell to change the limit or switch that beep off.</p></details>
+<details><summary>How do I record the workout in Garmin Connect?</summary><p>Tapping a workout on the start screen only gets it ready. Press the <b>START</b> button, or tap your first Done or DNF: recording starts and the watch says “Locked in”. Press START again to pause, then choose Resume, Save or Discard. Or swipe left to the Finish screen and tap <b>Finish</b>: you get the same choice.</p></details>
+<details><summary>How does the rest timer and heart-rate alarm work?</summary><p>Tap the timer to start it: it counts down from 1:30 and beeps and vibrates at 0:00, then counts on in green. Hold the timer to set your own rest time (0:15 to 10:00). With Plus, RepToire can also beep as soon as your heart rate drops below your limit (after at least 20 seconds of rest); tap the heart rate to change the limit, or the bell to switch that beep off.</p></details>
 <details><summary>How do I control my music?</summary><p>Hold the <b>START</b> button and tap the music icon in your watch's controls menu. This works while RepToire is open.</p></details>
 <details><summary>Can I change reps or weight for today only?</summary><p>Use ± next to the reps or weight. Changes are kept for next time, so if you could do more today, that becomes your new starting point.</p></details>
 
 <h2>Strava</h2>
-<details><summary>How do I get my exercises on Strava?</summary><p>On the watch, go to <b>Settings → Strava → Connect with Strava</b>. Then open Garmin Connect on your phone, tap the RepToire message, tap <b>Sign In</b>, log in to Strava and tap <b>Authorize</b>. After each saved workout, RepToire names the Strava activity (“RepToire · Workout A”) and adds a description: a short summary, or with Plus every exercise, your volume and new PRs. See <a href="howto.html#strava">How to → Strava</a>.</p></details>
-<details><summary>My workout is on Strava, but without the RepToire name</summary><p>RepToire updates the activity a few minutes after Garmin Connect has sent it to Strava; give it up to an hour. Your watch needs a Bluetooth connection with your phone. RepToire does not change an activity whose description you already edited yourself, and gives up after 24 hours.</p></details>
+<details><summary>How do I get my exercises on Strava?</summary><p>On the watch, go to <b>Settings → Strava → Connect with Strava</b> and tap Agree. Open Garmin Connect on your phone and tap <b>Send</b> on the watch; then tap <b>Sign In</b> on your phone, log in to Strava and tap <b>Authorize</b>. After each saved workout, the Strava activity gets your workout name as its title and a “🏋️ RepToire.app workout” description: your session number and the weight you moved, and with Plus every exercise and your new records. See <a href="howto.html#strava">How to → Strava</a>.</p></details>
+<details><summary>Nothing happens when I tap Connect with Strava</summary><p>Garmin Connect only shows the sign-in request while the app is open on your phone. Open Garmin Connect first, then tap <b>Send</b> on the watch. Nothing on your phone? Tap Send again.</p></details>
+<details><summary>My workout is on Strava, but without the RepToire description</summary><p>RepToire updates the activity a few minutes after Garmin Connect has sent it to Strava; give it up to an hour. Your watch needs a Bluetooth connection with your phone. If you wrote your own description, RepToire adds its lines below it. It gives up after 24 hours.</p></details>
 <details><summary>Does RepToire store my Strava data?</summary><p>No. The Strava login stays on your watch. RepToire only finds the activity of your workout and sets its name and description. See the <a href="privacy.html#strava">privacy policy</a>. Disconnect in <b>Settings → Strava → Disconnect</b> or on strava.com under Settings → My Apps.</p></details>
-<p class="compat"><picture><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></picture></p>
+<p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
 
 <h2>Buying and unlocking</h2>
-<details><summary>I paid. How do I unlock RepToire?</summary><p>On your watch, go to <b>Settings → RepToire Plus</b> (or tap Get Plus when RepToire offers Plus). Keep your phone with the Garmin Connect app nearby and tap <b>Check purchase</b>. Your watch asks our service whether its watch code is paid, and unlocks. See <a href="unlock.html">Get Plus</a>.</p></details>
-<details><summary>It says “Not found yet: try in a minute”</summary><p>Right after paying, wait a minute and tap Check purchase again. Still not? Check that the watch code on the website was the one on this watch (Settings → RepToire Plus). Still not working? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with your watch code and we will sort it out.</p></details>
-<details><summary>I reset my watch or reinstalled RepToire</summary><p>Open <b>Settings → RepToire Plus</b> and tap <b>Check purchase</b> again (phone nearby). Your purchase stays linked to your watch.</p></details>
+<details><summary>I paid. How do I unlock RepToire?</summary><p>On your watch, open the menu and tap <b>Get Plus+</b> at the top, or swipe left on the Finish screen. Keep your phone with the Garmin Connect app nearby and tap <b>Check purchase</b>. Your watch asks our service whether its watch code is paid, and unlocks. See <a href="unlock.html">Get Plus</a>.</p></details>
+<details><summary>It says “Not found yet: try in a minute”</summary><p>Right after paying, wait a minute and tap Check purchase again. Still not? Check that the watch code on the website was the one on this watch (Menu → Get Plus+). Still not working? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with your watch code and we will sort it out.</p></details>
+<details><summary>I reset my watch or reinstalled RepToire</summary><p>Open <b>Menu → Get Plus+</b> and tap <b>Check purchase</b> again (phone nearby). Your purchase stays linked to your watch.</p></details>
 
 <h2>Garmin Connect</h2>
 <details><summary>Why don't my exercises show up in the “Exercises” list in Garmin Connect?</summary><p>Garmin does not allow Connect IQ apps to write the native strength sets that fill that list. RepToire records a Strength Training activity (time, heart rate, calories) plus, under <b>Stats → Connect IQ</b>, your volume and a line per exercise such as “Squat 3x8 80kg” (with “DNF” if you did not finish it). Garmin Connect shows those fields for apps installed from the Connect IQ Store. Your full history is also on the watch, in the Logbook and under Progress.</p></details>
 <details><summary>Is my data backed up?</summary><p>Your RepToire data lives on your watch and survives app updates. Uninstalling RepToire deletes it. There is no automatic backup. With RepToire Plus you can move your data to a new watch (see below).</p></details>
 <details><summary>I have a new watch. How do I move my data?</summary><p>With RepToire Plus: on your old watch, open <b>Settings → Move to new watch</b>. You get a move code. Enter it with the new watch's load code on <a href="move.html">reptoire.app/move</a>, or type it on the new watch. The new watch asks before it replaces anything. Your old watch needs to work for this.</p></details>
-<details><summary>I have a new watch. Does my unlock move with it?</summary><p>Not automatically: the unlock belongs to the watch it was bought for and does not move with your data. Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p></details>
+<details id="newwatch"><summary>I have a new watch. Does my unlock move with it?</summary><p>Not automatically: the unlock belongs to the watch it was bought for and does not move with your data. Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p></details>
 
 <h2>Devices</h2>
 <details><summary>Which watches are supported?</summary><p>Round touchscreen watches such as Venu 2/3/4, vívoactive 5/6, Forerunner 165/265/570/965/970, fēnix 8/9, epix (Gen 2) and MARQ (Gen 2/3). See the <a href="./#devices">full list</a>. Button-only watches are not supported yet.</p></details>
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span>
-    <nav><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
-    <p class="tm">Garmin, Connect IQ and the names of Garmin devices are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
+    <div class="fbrand"><img src="img/icon.svg" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
+    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
   </div>
 </footer>
 </body>
