@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workout builder · GymGrow</title>
-<meta name="description" content="Build your GymGrow workouts in the browser and load them on your Garmin watch with one code.">
+<title>Workout builder · RepToire</title>
+<meta name="description" content="Build your RepToire workouts in the browser and load them on your Garmin watch with one code.">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
 <link rel="stylesheet" href="style.css?v=6">
@@ -44,7 +44,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png?v=2" alt="">GymGrow<span class="tag">your little gymbro</span></a>
+    <a class="brand" href="./"><img src="img/icon.png?v=2" alt="">RepToire<span class="tag">your little gymbro</span></a>
     <nav class="links">
       <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
@@ -69,9 +69,9 @@
   <div class="wk">
     <h2 style="margin-top:0">Send to your watch</h2>
     <ol>
-      <li>On your watch, open GymGrow → <b>Menu</b> → <b>Load workouts</b>. It shows your <b>load code</b>.</li>
+      <li>On your watch, open RepToire → <b>Menu</b> → <b>Load workouts</b>. It shows your <b>load code</b>.</li>
       <li>Enter it here (once: this browser remembers it) and tap <b>Send to watch</b>.</li>
-      <li>Open GymGrow on your watch with your phone nearby: your new workouts load by themselves. Your watch doesn't need to be on when you send.</li>
+      <li>Open RepToire on your watch with your phone nearby: your new workouts load by themselves. Your watch doesn't need to be on when you send.</li>
     </ol>
     <div class="bar"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="K7MP-29QX" aria-label="Load code"><button type="button" class="pill primary" id="send">Send to watch</button></div>
     <p class="note" id="sent" role="status"></p>
@@ -83,12 +83,12 @@
       <div class="bar" style="margin-top:10px"><button type="button" class="pill" id="copy">Copy code</button><span id="copied" class="note" style="margin:0"></span></div>
       <ol>
         <li>Tap <b>Copy code</b>.</li>
-        <li>Open the <b>Connect IQ</b> app on your phone → <b>My Device</b> → <b>GymGrow</b> → <b>Settings</b>.</li>
+        <li>Open the <b>Connect IQ</b> app on your phone → <b>My Device</b> → <b>RepToire</b> → <b>Settings</b>.</li>
         <li>Paste the code in <b>Workouts code</b> and save.</li>
       </ol>
     </details>
-    <p class="note"><b>Progressive overload</b> on: GymGrow adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time.</p>
-    <p class="note">New workouts replace the ones on your watch. Your levels, weights and history stay; an empty weight keeps the weight the watch already has. If a workout is in progress, GymGrow loads them after you finish it. Works with GymGrow from the Connect IQ Store.</p>
+    <p class="note"><b>Progressive overload</b> on: RepToire adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time.</p>
+    <p class="note">New workouts replace the ones on your watch. Your levels, weights and history stay; an empty weight keeps the weight the watch already has. If a workout is in progress, RepToire loads them after you finish it. Works with RepToire from the Connect IQ Store.</p>
   </div>
 
   <details class="wk">
@@ -133,7 +133,7 @@
 
   function decode(code) {
     const parts = code.trim().split("|"), head = parts.shift().split(" ");
-    if (head[0] !== "GG1" || !parts.length) throw new Error("This is not a GymGrow workouts code.");
+    if (head[0] !== "GG1" || !parts.length) throw new Error("This is not a RepToire workouts code.");
     const out = { unit: head[1] === "lb" ? "lb" : "kg", w: [] };
     for (const p of parts) {
       const c = p.indexOf(":");
@@ -261,7 +261,7 @@
     try {
       const r = await fetch("https://gymgrow-plan.gymgrow.workers.dev/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, p: encode() }) });
       if (!r.ok) throw new Error(r.status);
-      msg.textContent = "Sent. Open GymGrow on your watch (phone nearby) and your workouts load.";
+      msg.textContent = "Sent. Open RepToire on your watch (phone nearby) and your workouts load.";
     } catch (e) { msg.className = "err"; msg.textContent = "Could not send. Check your internet connection and try again, or paste the code yourself (below)."; }
     b.disabled = false;
   });
@@ -275,9 +275,9 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
+    <span>© 2026 RepToire · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span>
     <nav><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Unlock</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
-    <p class="tm">Garmin, Connect IQ and the names of Garmin devices are trademarks of Garmin Ltd. or its subsidiaries. GymGrow is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; GymGrow is not developed or sponsored by Strava.</p>
+    <p class="tm">Garmin, Connect IQ and the names of Garmin devices are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
   </div>
 </footer>
 </body>

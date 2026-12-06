@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Move to a new watch · GymGrow — your little gymbro</title>
-<meta name="description" content="Move your GymGrow data (workouts, PRs, logbook) to a new Garmin watch.">
+<title>Move to a new watch · RepToire — your little gymbro</title>
+<meta name="description" content="Move your RepToire data (workouts, PRs, logbook) to a new Garmin watch.">
 <meta name="theme-color" content="#f26a1b">
 <link rel="icon" href="img/icon.png?v=2">
 <link rel="stylesheet" href="style.css?v=6">
@@ -23,7 +23,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png?v=2" alt="">GymGrow<span class="tag">your little gymbro</span></a>
+    <a class="brand" href="./"><img src="img/icon.png?v=2" alt="">RepToire<span class="tag">your little gymbro</span></a>
     <nav class="links">
       <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
@@ -35,14 +35,14 @@
 </header>
 <main class="prose">
 <h1>Move to a new watch</h1>
-<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. Part of GymGrow Plus.</p>
+<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. Part of RepToire Plus.</p>
 
 <h2>1. The code of your old watch</h2>
 <p>On your old watch, open <b>Settings → Move to new watch</b> and tap <b>Move to new watch</b>. After you agree, your watch sends your data and shows a move code. It stays in that menu for 14 days.</p>
 <p>The move code looks like <b>ABCD-EFGH-JKLM</b>.</p>
 
 <h2>2. The load code of your new watch</h2>
-<p>Install GymGrow on the new watch and open <b>Settings → Load workouts</b>. It shows the load code, like <b>ABCD-EFGH</b>.</p>
+<p>Install RepToire on the new watch and open <b>Settings → Load workouts</b>. It shows the load code, like <b>ABCD-EFGH</b>.</p>
 
 <h2>3. Send</h2>
 <form class="unlock-form" id="f" data-api="https://api.reptoire.app" data-old="https://gymgrow-backup.gymgrow.workers.dev">
@@ -54,14 +54,14 @@
   <p class="ok" id="ok" role="status"></p>
   <button class="btn primary" type="submit" id="go">Send to my watch</button>
 </form>
-<p>Then open GymGrow on the new watch, with your phone nearby. It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. You can also type the code on the new watch, under <b>Settings → Move to new watch → Restore backup</b>.</p>
+<p>Then open RepToire on the new watch, with your phone nearby. It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. You can also type the code on the new watch, under <b>Settings → Move to new watch → Restore backup</b>.</p>
 <p class="note">Your data is stored encrypted and only the code opens it: without the code nobody can restore it, not even us. A move is deleted once it is on your new watch, and after 14 days at the latest. You can move once a month. See the <a href="privacy.html#backup">privacy policy</a>.</p>
 <h2>Your unlock</h2>
-<p>The unlock belongs to the watch it was bought for and does not move with your data. Bought GymGrow and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
+<p>The unlock belongs to the watch it was bought for and does not move with your data. Bought RepToire and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 GymGrow · <a href="mailto:info@gymgrow.eu">info@gymgrow.eu</a></span>
+    <span>© 2026 RepToire · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span>
     <nav><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Unlock</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
   </div>
 </footer>
@@ -87,7 +87,7 @@
     go.disabled = true;
     post({ c: cc, k: kk }).then(function (r) { return r.json().then(function (b) { return [r.status, b]; }); }).then(function (x) {
       var b = x[1];
-      if (b.s === 'ok') { ok.textContent = 'Sent: the backup of ' + new Date(b.t * 1000).toLocaleDateString() + ' (' + b.w + ' workouts). Now open GymGrow on your new watch.'; }
+      if (b.s === 'ok') { ok.textContent = 'Sent: the backup of ' + new Date(b.t * 1000).toLocaleDateString() + ' (' + b.w + ' workouts). Now open RepToire on your new watch.'; }
       else if (b.s === 'none') { err.textContent = 'Nothing found for this code. A move is kept for 14 days.'; }
       else if (b.s === 'slow') { err.textContent = 'Too many tries. Wait a minute.'; }
       else { err.textContent = 'Check both codes and try again.'; }
