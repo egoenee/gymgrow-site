@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   /* RepToire brand (design system): chalk ground, dark-grey ink, terracotta accent; always light */
   --bg: #fcfbf8;        /* chalk */
   --surface: #ffffff;
@@ -110,7 +111,7 @@ footer a { color: var(--muted); }
   .screens { grid-template-columns: 1fr 1fr; }
   body { font-size: 16px; }
 }
-.brand .tag { font-weight: 500; font-size: 14px; color: var(--muted); margin-left: 4px; font-style: italic; letter-spacing: 0; }
+.brand .tag { font-weight: 600; font-size: 14px; color: var(--ink); margin-left: 4px; letter-spacing: 0; }
 @media (max-width: 400px) { .brand .tag { display: none; } }
 
 /* progressive overload */
@@ -192,5 +193,5 @@ h2[id] { scroll-margin-top: 100px; }
 .compat { margin: 22px 0 0; text-align: center; } .compat img { height: 19px; width: auto; }
 /* "Compatible with Strava" small at the end of the menu row (wraps below it on phones) */
 nav.links { align-items: center; }
-nav.links .hcompat { margin-left: auto; opacity: .85; line-height: 0; } nav.links .hcompat img { height: 12px; width: auto; }
+nav.links .hcompat { margin-left: auto; line-height: 0; } nav.links .hcompat img { height: 12px; width: auto; }
 @media (min-width: 720px) { header.top .wrap { position: relative; } nav.links .hcompat { position: absolute; right: 20px; top: 20px; } }
