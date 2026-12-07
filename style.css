@@ -265,3 +265,9 @@ footer .tm { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 @media (max-width: 860px) { .stage { min-height: 0; padding-bottom: 150px; } }
 @media (max-width: 480px) { .st-chip { font-size: 14px; padding: 8px 13px; } .st-feed { width: 76%; } }
 @media (prefers-reduced-motion: reduce) { .st-screens img, .st-feed, .st-watch { transition: none; } }
+/* phones: the hero animation comes first, above the headline */
+@media (max-width: 860px) {
+  .hero { padding-top: 24px; }
+  .hero .split > .stage { order: -1; margin-bottom: 8px; }
+}
+@media (max-width: 860px) { .stage { padding-bottom: 64px; } }
