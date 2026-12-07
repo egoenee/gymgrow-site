@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -48,21 +48,32 @@
       </div>
       <p class="note">Free to start. €4.99 once for everything on your wrist, with 3 weeks of Plus free. For 40+ Garmin touchscreen watches.</p>
     </div>
-    <div class="hero-watch">
-      <div class="watch">
-        <div class="track" id="track" tabindex="0" aria-label="RepToire screens, swipe left or right">
-          <img src="img/w-home.png" alt="Start screen: the time, the RepToire logo, buttons for the next two workouts and shortcuts to workouts, progress and settings" draggable="false">
-          <img src="img/w-train.png" alt="Train screen: Legs, Back squat, 3×6 reps, 40 kg, with heart rate, rest timer and the DNF, Done? and skip buttons" draggable="false">
-          <img src="img/w-finish.png" alt="Finish screen: the activity time, Legs with 1 of 5 exercises done, a green Finish button and a blue Menu button" draggable="false">
+    <figure class="stage" id="stage">
+      <div class="st-watch">
+        <div class="st-screens">
+          <img class="on" src="img/w-home.png" alt="" draggable="false">
+          <img src="img/w-train.png" alt="" draggable="false">
+          <img src="img/w-rir.png" alt="" draggable="false">
+          <img src="img/w-pr.png" alt="" draggable="false">
+          <img src="img/w-locked.png" alt="" draggable="false">
+          <img src="img/w-saved.png" alt="" draggable="false">
+          <span class="st-tap" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="sdots" id="sdots">
-        <button type="button" aria-label="Start screen"></button>
-        <button type="button" aria-label="Train screen" aria-current="true"></button>
-        <button type="button" aria-label="Finish screen"></button>
-      </div>
-      <p class="swipe-hint">Swipe: start · train · finish</p>
-    </div>
+      <div class="st-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="st-chip" id="stChip" aria-hidden="true">Your next workout, ready</p>
+      <article class="act st-feed" aria-hidden="true">
+        <div class="act-head"><span class="act-av">SV</span><div class="act-who">Sam V.<small>Just now · Garmin Venu 4</small></div></div>
+        <div class="act-title">Leg day · New PR 🏆</div>
+        <p class="act-desc">🏋️ RepToire.app workout
+🏆 New PR: Back squat 40 kg × 6 (+5 kg)
+Back squat 3×6 @ 40 kg ↑ +5 kg (progressive overload)
+📈 Session #12 · Locked in 🔒</p>
+        <div class="act-foot"><span><b id="stKudos">0</b> kudos</span><span>Weight Training</span></div>
+      </article>
+      <figcaption class="vh">Animation of a RepToire session: the next workout is ready on the watch, you tap Done, answer Reps left?, get a gold cup for a new record, the watch says Locked in and then Added to your RepToire, and the session appears in a Strava feed where kudos come in.</figcaption>
+      <button type="button" class="st-pause" id="stPause" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true"></span></button>
+    </figure>
   </div>
 </section>
 
@@ -329,28 +340,47 @@ Moved: 8,970 kg
   </div>
 </footer>
 <script>
+// Hero animation: a session from the watch to the Strava feed. Pauses off screen and on request; reduced motion = still.
 (function () {
-  var t = document.getElementById('track'), dots = document.querySelectorAll('#sdots button');
-  if (!t) return;
-  function go(i, smooth) { t.scrollTo({ left: i * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); }
-  function cur() { return Math.round(t.scrollLeft / t.clientWidth); }
-  function mark() { var c = cur(); dots.forEach(function (d, i) { d.toggleAttribute('aria-current', i === c); }); }
-  go(1, false);
-  window.addEventListener('load', function () { go(1, false); mark(); });
-  window.addEventListener('resize', function () { go(cur(), false); });
-  t.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
-  dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i, true); }); });
-  t.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { go(Math.max(0, cur() - 1), true); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { go(Math.min(2, cur() + 1), true); e.preventDefault(); }
+  var st = document.getElementById('stage');
+  if (!st) return;
+  var imgs = st.querySelectorAll('.st-screens img'), chip = document.getElementById('stChip'), kud = document.getElementById('stKudos'), btn = document.getElementById('stPause');
+  // [screen, caption, ms, extra class]
+  var steps = [
+    [0, 'Your next workout, ready', 2300, ''],
+    [1, 'Lift. Then tap Done.', 2100, 'tap'],
+    [2, 'Reps left? How did it feel?', 2300, ''],
+    [3, 'New record. The bonus.', 2300, 'pr'],
+    [4, '"Locked in"', 1900, ''],
+    [5, 'Showed up. Session #12', 2100, ''],
+    [5, 'Kudos incoming', 4600, 'feed']
+  ];
+  var i = 0, timer = null, paused = false, visible = true, kt = null;
+  function show(n) {
+    var s = steps[n];
+    imgs.forEach(function (im, k) { im.classList.toggle('on', k === s[0]); });
+    chip.textContent = s[1];
+    st.classList.remove('tap', 'pr', 'feed');
+    void st.offsetWidth;   // restart the CSS animations
+    if (s[3]) st.classList.add(s[3]);
+    clearInterval(kt); kud.textContent = '0';
+    if (s[3] === 'feed') { var c = 0; kt = setInterval(function () { c++; kud.textContent = c; if (c >= 14) clearInterval(kt); }, 160); }
+  }
+  function next() { i = (i + 1) % steps.length; show(i); plan(); }
+  function plan() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, steps[i][2]); }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    i = 6; show(i); clearInterval(kt); kud.textContent = '14'; btn.hidden = true; return;
+  }
+  btn.addEventListener('click', function () {
+    paused = !paused;
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    st.classList.toggle('paused', paused);
+    plan();
   });
-  var x0 = null, s0 = 0;   // drag with the mouse on desktop (touch scrolls natively)
-  t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = cur(); t.setPointerCapture(e.pointerId); });
-  t.addEventListener('pointerup', function (e) {
-    if (x0 === null) return;
-    var dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 30) go(Math.min(2, Math.max(0, s0 + (dx < 0 ? 1 : -1))), true);
-  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; plan(); }).observe(st);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; plan(); });
+  show(0); plan();
 })();
 </script>
 </body>
