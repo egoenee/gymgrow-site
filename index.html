@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -48,31 +48,40 @@
       </div>
       <p class="note">Free to start. €4.99 once for everything on your wrist, with 3 weeks of Plus free. For 40+ Garmin touchscreen watches.</p>
     </div>
-    <figure class="stage" id="stage">
-      <div class="st-watch">
-        <div class="st-screens">
+    <figure class="film" id="film" data-s="intro">
+      <div class="f-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="f-watch" aria-hidden="true">
+        <div class="f-screens">
           <img class="on" src="img/w-home.png" alt="" draggable="false">
           <img src="img/w-train.png" alt="" draggable="false">
           <img src="img/w-rir.png" alt="" draggable="false">
           <img src="img/w-pr.png" alt="" draggable="false">
           <img src="img/w-locked.png" alt="" draggable="false">
           <img src="img/w-saved.png" alt="" draggable="false">
-          <span class="st-tap" aria-hidden="true"></span>
+          <span class="f-tap"></span>
         </div>
       </div>
-      <div class="st-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="st-chip" id="stChip" aria-hidden="true">Your next workout, ready</p>
-      <article class="act st-feed" aria-hidden="true">
+      <article class="act f-card" aria-hidden="true">
         <div class="act-head"><span class="act-av">SV</span><div class="act-who">Sam V.<small>Just now · Garmin Venu 4</small></div></div>
         <div class="act-title">Leg day · New PR 🏆</div>
         <p class="act-desc">🏋️ RepToire.app workout
 🏆 New PR: Back squat 40 kg × 6 (+5 kg)
 Back squat 3×6 @ 40 kg ↑ +5 kg (progressive overload)
 📈 Session #12 · Locked in 🔒</p>
-        <div class="act-foot"><span><b id="stKudos">0</b> kudos</span><span>Weight Training</span></div>
+        <div class="act-foot"><span><b id="fKudos">0</b> kudos</span><span>Weight Training</span></div>
       </article>
-      <figcaption class="vh">Animation of a RepToire session: the next workout is ready on the watch, you tap Done, answer Reps left?, get a gold cup for a new record, the watch says Locked in and then Added to your RepToire, and the session appears in a Strava feed where kudos come in.</figcaption>
-      <button type="button" class="st-pause" id="stPause" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true"></span></button>
+      <svg class="f-logo" viewBox="0 0 240 240" aria-hidden="true">
+        <rect class="f-sq" x="1" y="1" width="238" height="238" rx="53"/>
+        <rect class="pl pl1" x="70" y="58" width="9" height="124" rx="3"/>
+        <rect class="pl pl2" x="94" y="58" width="12" height="124" rx="3"/>
+        <rect class="pl pl3" x="121" y="58" width="15" height="124" rx="3"/>
+        <rect class="pl pl4" x="151" y="58" width="19" height="124" rx="3"/>
+        <g transform="rotate(-27 120 120)"><g class="bar"><rect x="23" y="115" width="194" height="10" rx="5"/><rect x="57.5" y="112.5" width="5" height="15" rx="2.5"/><rect x="177.5" y="112.5" width="5" height="15" rx="2.5"/></g></g>
+      </svg>
+      <div class="f-brand" aria-hidden="true"><b><span>Rep</span>Toire</b><span class="f-slogan">Gym days deserve kudos too.</span><span class="f-price">Free to start · €4.99 once</span></div>
+      <p class="f-t" id="fText" aria-hidden="true"></p>
+      <figcaption class="vh">Animation: runs get kudos, so should your squats. On a Garmin watch RepToire shows your next workout, you tap Done, answer how it felt, get a gold cup for a new record, the watch says Locked in and Showed up, and the session appears in your friends' Strava feed with kudos. Then the RepToire logo builds up with five features: on your wrist with no phone needed, progressive overload built in, Reps left adapts to how it felt, records from 1RM to 10+RM, and every session in your friends' feed. Gym days deserve kudos too. Free to start, €4.99 once.</figcaption>
+      <button type="button" class="f-pause" id="fPause" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true"></span></button>
     </figure>
   </div>
 </section>
@@ -340,45 +349,66 @@ Moved: 8,970 kg
   </div>
 </footer>
 <script>
-// Hero animation: a session from the watch to the Strava feed. Pauses off screen and on request; reduced motion = still.
+// Hero film: scenes set data-s on #film (CSS moves the watch, card and logo with transitions), the words fly in one by
+// one. Logo scenes add the plates one by one, the bar last. Pause button; pauses off screen; reduced motion = the end.
 (function () {
-  var st = document.getElementById('stage');
-  if (!st) return;
-  var imgs = st.querySelectorAll('.st-screens img'), chip = document.getElementById('stChip'), kud = document.getElementById('stKudos'), btn = document.getElementById('stPause');
-  // [screen, caption, ms, extra class]
-  var steps = [
-    [0, 'Your next workout, ready', 2300, ''],
-    [1, 'Lift. Then tap Done.', 2100, 'tap'],
-    [2, 'Reps left? How did it feel?', 2300, ''],
-    [3, 'New record. The bonus.', 2300, 'pr'],
-    [4, '"Locked in"', 1900, ''],
-    [5, 'Showed up. Session #12', 2100, ''],
-    [5, 'Kudos incoming', 4600, 'feed']
+  var f = document.getElementById('film');
+  if (!f) return;
+  var imgs = f.querySelectorAll('.f-screens img'), t = document.getElementById('fText'), kud = document.getElementById('fKudos'), btn = document.getElementById('fPause');
+  var logo = f.querySelector('.f-logo');
+  // [scene, screen (-1 = keep), ms, text, plates shown, extra]
+  var S = [
+    ['intro', -1, 1900, 'Runs get kudos.', 0],
+    ['intro', -1, 2300, 'So should your <b>squats.</b>', 0],
+    ['fly', 0, 2600, 'Your next workout, ready.', 0],
+    ['zoom', 1, 2700, 'Lift. Tap <b>Done.</b>', 0, 'tap'],
+    ['tilt', 2, 2500, 'How did it feel?', 0],
+    ['pr', 3, 2700, 'New record. <b>The bonus.</b>', 0, 'boom'],
+    ['locked', 4, 1900, '<b>"Locked in"</b>', 0],
+    ['saved', 5, 2300, 'Showed up. <b>That counts.</b>', 0],
+    ['feed', 5, 3700, 'Your lifts, in your <b>friends\' feed.</b>', 0, 'kudos'],
+    ['logo', -1, 1500, 'Five reasons to lift with it.', 0],
+    ['logo', -1, 1900, '<i class="d1"></i>On your wrist. No phone needed.', 1],
+    ['logo', -1, 1900, '<i class="d2"></i>Progressive overload, built in.', 2],
+    ['logo', -1, 1900, '<i class="d3"></i>Reps left? It adapts to how it felt.', 3],
+    ['logo', -1, 1900, '<i class="d4"></i>Records from 1RM to 10+RM.', 4],
+    ['logo', -1, 2300, '<i class="d5"></i>Every session in your <b>friends\' feed.</b>', 5],
+    ['brand', -1, 4200, '', 5]
   ];
   var i = 0, timer = null, paused = false, visible = true, kt = null;
+  function words(h) {   // each word flies in a little after the one before
+    var parts = h.split(/(<i[^>]*><\/i>|<b>|<\/b>| )/).filter(function (x) { return x && x !== ' '; }), out = '', n = 0, bold = false;
+    parts.forEach(function (p) {
+      if (p === '<b>') { bold = true; return; }
+      if (p === '</b>') { bold = false; return; }
+      if (p.indexOf('<i') === 0) { out += p; return; }
+      out += '<span style="--d:' + (n++ * 70) + 'ms">' + (bold ? '<b>' + p + '</b>' : p) + '</span> ';
+    });
+    return out;
+  }
   function show(n) {
-    var s = steps[n];
-    imgs.forEach(function (im, k) { im.classList.toggle('on', k === s[0]); });
-    chip.textContent = s[1];
-    st.classList.remove('tap', 'pr', 'feed');
-    void st.offsetWidth;   // restart the CSS animations
-    if (s[3]) st.classList.add(s[3]);
-    clearInterval(kt); kud.textContent = '0';
-    if (s[3] === 'feed') { var c = 0; kt = setInterval(function () { c++; kud.textContent = c; if (c >= 14) clearInterval(kt); }, 160); }
+    var s = S[n];
+    f.setAttribute('data-s', s[0]);
+    if (s[1] >= 0) imgs.forEach(function (im, k) { im.classList.toggle('on', k === s[1]); });
+    for (var p = 1; p <= 5; p++) logo.classList.toggle('n' + p, p <= s[4]);
+    f.classList.remove('tap', 'boom', 'kudos');
+    t.classList.remove('in'); void t.offsetWidth;
+    t.innerHTML = words(s[3]); t.classList.add('in');
+    if (s[5]) f.classList.add(s[5]);
+    clearInterval(kt);
+    if (s[5] === 'kudos') { var c = 0; kud.textContent = '0'; kt = setInterval(function () { c++; kud.textContent = c; if (c >= 14) clearInterval(kt); }, 130); }
   }
-  function next() { i = (i + 1) % steps.length; show(i); plan(); }
-  function plan() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, steps[i][2]); }
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    i = 6; show(i); clearInterval(kt); kud.textContent = '14'; btn.hidden = true; return;
-  }
+  function next() { i = (i + 1) % S.length; show(i); plan(); }
+  function plan() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, S[i][2]); }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { i = S.length - 1; show(i); btn.hidden = true; return; }
   btn.addEventListener('click', function () {
     paused = !paused;
     btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
     btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    st.classList.toggle('paused', paused);
+    f.classList.toggle('paused', paused);
     plan();
   });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; plan(); }).observe(st);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; plan(); }).observe(f);
   document.addEventListener('visibilitychange', function () { visible = !document.hidden; plan(); });
   show(0); plan();
 })();
