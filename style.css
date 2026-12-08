@@ -1,10 +1,11 @@
-/* RepToire site, from the RepToire design system: chalk ground, ink text, terracotta accent, plate colours for
-   the logo and celebration moments only. Always light (no dark mode). Type: Nunito ExtraBold (display), DM Sans. */
+/* RepToire site, from the RepToire design system (brand guide of 8 Dec 2026, the r·t tally logo): chalk ground, ink text,
+   terracotta accent; the plate colours (moss, mustard, dove blue, clay) for the logo and celebration moments only, their
+   -deep variants for text. Always light (no dark mode). Type: Geist ExtraBold (display), DM Sans. */
 /* Self-hosted fonts (SIL Open Font License 1.1, see fonts/README.md): no requests to Google */
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/dmsans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/dmsans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/nunito-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/nunito-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/geist-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/geist-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   color-scheme: light;
@@ -17,12 +18,18 @@
   --plate-blue: #3d5a8c;
   --plate-yellow: #b08424;
   --plate-green: #3e6b54;
-  --steel: #5f646e;
+  --steel: #4a453f;           /* graphite: the strike through the tally; never text */
+  --word: #2f2b27;            /* the wordmark */
+  /* the plate colours themselves: logo, fills, confetti (text on chalk uses the deep ones above) */
+  --moss: #86ae7c;
+  --mustard: #e8c062;
+  --dove: #7e9cc8;
+  --clay: #de7e62;
   --watch: #121314;           /* watch screens (the watch app is dark) */
   --radius-sm: 8px;
   --radius-lg: 20px;
   --radius-pill: 999px;
-  --font-display: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --max: 1100px;
   /* names the builder, unlock and move pages use */
@@ -92,10 +99,10 @@ section[id] { scroll-margin-top: 80px; }
 .hero .subline { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.45; font-weight: 500; color: var(--ink); margin: 0 0 16px; max-width: 30em; }
 .plates { display: flex; gap: 6px; margin: 0 0 22px; }
 .plates i { display: block; height: 6px; border-radius: 3px; }
-.plates i:nth-child(1) { width: 28px; background: var(--plate-green); }
-.plates i:nth-child(2) { width: 36px; background: var(--plate-yellow); }
-.plates i:nth-child(3) { width: 44px; background: var(--plate-blue); }
-.plates i:nth-child(4) { width: 52px; background: var(--plate-red); }
+.plates i:nth-child(1) { width: 28px; background: var(--moss); }
+.plates i:nth-child(2) { width: 36px; background: var(--mustard); }
+.plates i:nth-child(3) { width: 44px; background: var(--dove); }
+.plates i:nth-child(4) { width: 52px; background: var(--clay); }
 @media (max-width: 860px) { .hero { padding-top: 40px; } .hero .split { grid-template-columns: 1fr; } }
 
 /* watch frames */
@@ -139,7 +146,7 @@ section.alt .card { background: var(--chalk); }
 .card p { margin: 0; color: var(--ink-muted); font-size: 15.5px; }
 .card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--plate-red); margin-left: 6px; vertical-align: 2px; }
 .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-bottom: 12px; }
-.dot.g { background: var(--plate-green); } .dot.y { background: var(--plate-yellow); } .dot.b { background: var(--plate-blue); } .dot.r { background: var(--plate-red); }
+.dot.g { background: var(--moss); } .dot.y { background: var(--mustard); } .dot.b { background: var(--dove); } .dot.r { background: var(--clay); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } body { font-size: 16px; } section { padding: 56px 0; } }
 
@@ -283,32 +290,32 @@ footer .tm { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 .film[data-s="intro"] .f-t { top: 50%; transform: translate(-50%, -50%); font-size: 11cqw; line-height: 1.05; background: none; border: 0; box-shadow: none; padding: 0; width: 84cqw; }
 .film[data-s="logo"] .f-t { top: 62cqw; font-size: 5.4cqw; background: none; border: 0; box-shadow: none; padding: 0; width: 88cqw; }
 .f-t i { display: inline-block; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; margin-right: 2cqw; vertical-align: .1em; }
-.f-t .d1 { background: var(--plate-green); } .f-t .d2 { background: var(--plate-yellow); } .f-t .d3 { background: var(--plate-blue); } .f-t .d4 { background: var(--plate-red); }
-.f-t .d5 { width: 5cqw; height: 1.4cqw; border-radius: 1cqw; background: var(--steel); transform: rotate(-27deg); }
+.f-t .d1 { background: var(--moss); } .f-t .d2 { background: var(--mustard); } .f-t .d3 { background: var(--dove); } .f-t .d4 { background: var(--clay); }
+.f-t .d5 { width: 5cqw; height: 1.4cqw; border-radius: 1cqw; background: var(--steel); transform: rotate(-25deg); }
 
-/* the logo builds up: a plate per feature, the bar last */
+/* the logo builds up: a tally stroke per feature (r, two sets, t), the strike-through last */
 .f-logo { left: 27cqw; top: 9cqw; width: 46cqw; height: 46cqw; overflow: visible; opacity: 0; transform: scale(.7); transition: transform .8s cubic-bezier(.2, .9, .25, 1.05), opacity .5s ease; }
 .film[data-s="logo"] .f-logo { opacity: 1; transform: none; }
 .film[data-s="brand"] .f-logo { opacity: 1; transform: translateY(-3cqw) scale(.72); }
 .f-logo .f-sq { fill: var(--surface); stroke: var(--line); stroke-width: 2; opacity: 0; transition: opacity .6s ease .2s; }
 .film[data-s="brand"] .f-logo .f-sq { opacity: 1; }
-.f-logo .pl { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .65s cubic-bezier(.3, 1.6, .5, 1); }
-.f-logo .pl1 { fill: var(--plate-green); } .f-logo .pl2 { fill: var(--plate-yellow); } .f-logo .pl3 { fill: var(--plate-blue); } .f-logo .pl4 { fill: var(--plate-red); }
-.f-logo.n1 .pl1, .f-logo.n2 .pl2, .f-logo.n3 .pl3, .f-logo.n4 .pl4 { transform: scaleY(1); }
-.f-logo .bar { fill: var(--steel); transform-box: fill-box; transform-origin: 0% 50%; transform: scaleX(0); transition: transform .7s cubic-bezier(.6, 0, .2, 1); }
-.f-logo.n5 .bar { transform: scaleX(1); }
+.f-logo .f-sqbar { fill: #d8d3c9; stroke: none; }
+.f-logo .pl, .f-logo .bar, .f-logo .knock { fill: none; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5, 0, .2, 1); }
+.f-logo .pl1 { stroke: var(--moss); } .f-logo .pl2 { stroke: var(--mustard); } .f-logo .pl3 { stroke: var(--dove); } .f-logo .pl4 { stroke: var(--clay); }
+.f-logo .bar { stroke: var(--steel); transition-duration: .7s; }
+.f-logo .knock { stroke: #000; stroke-width: 72; transition-duration: .7s; }
+.f-logo.n1 .pl1, .f-logo.n2 .pl2, .f-logo.n3 .pl3, .f-logo.n4 .pl4, .f-logo.n5 .bar, .f-logo.n5 .knock { stroke-dashoffset: 0; }
 .f-brand { left: 0; right: 0; top: 55cqw; text-align: center; opacity: 0; transform: translateY(6cqw); transition: opacity .6s ease .35s, transform .8s cubic-bezier(.2, .9, .25, 1.05) .35s; }
 .film[data-s="brand"] .f-brand { opacity: 1; transform: none; }
-.f-brand b { display: block; font: 800 12cqw/1 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
-.f-brand b span { color: var(--plate-red); }
+.f-brand img { display: block; width: 44cqw; height: auto; margin: 0 auto; }
 .f-slogan { display: block; font: 700 5cqw/1.3 var(--font-sans); color: var(--ink); margin-top: 2.4cqw; }
 .f-price { display: inline-block; margin-top: 3cqw; font: 700 3.4cqw/1 var(--font-sans); color: var(--plate-red); border: 1px solid var(--line); background: var(--surface); padding: 1.8cqw 3.4cqw; border-radius: 999px; }
 
 /* plate confetti around the cup */
 .f-confetti { position: absolute; left: 50%; top: 59cqw; width: 0; height: 0; z-index: 5; pointer-events: none; }
 .f-confetti i { position: absolute; left: 0; top: 0; width: 2.4cqw; height: 6.4cqw; border-radius: .8cqw; opacity: 0; }
-.f-confetti i:nth-child(4n+1) { background: var(--plate-green); } .f-confetti i:nth-child(4n+2) { background: var(--plate-yellow); }
-.f-confetti i:nth-child(4n+3) { background: var(--plate-blue); } .f-confetti i:nth-child(4n) { background: var(--plate-red); }
+.f-confetti i:nth-child(4n+1) { background: var(--moss); } .f-confetti i:nth-child(4n+2) { background: var(--mustard); }
+.f-confetti i:nth-child(4n+3) { background: var(--dove); } .f-confetti i:nth-child(4n) { background: var(--clay); }
 .film.boom .f-confetti i { animation: f-pop 1.4s cubic-bezier(.15, .7, .3, 1) .25s both; }
 .f-confetti i:nth-child(1) { --x: -40cqw; --y: -30cqw; --r: -40deg; } .f-confetti i:nth-child(2) { --x: 38cqw; --y: -34cqw; --r: 30deg; }
 .f-confetti i:nth-child(3) { --x: -44cqw; --y: 6cqw; --r: 70deg; } .f-confetti i:nth-child(4) { --x: 43cqw; --y: 4cqw; --r: -60deg; }

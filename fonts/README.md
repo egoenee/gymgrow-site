@@ -2,7 +2,7 @@
 
 Served from reptoire.app itself, so visitors' browsers make no requests to Google.
 
-- **Nunito** (weight 800), © The Nunito Project Authors, https://github.com/googlefonts/nunito
+- **Geist** (weight 800, ExtraBold), © The Geist Project Authors (Vercel), https://github.com/vercel/geist-font
 - **DM Sans** (variable, 400 to 700), © The DM Sans Project Authors, https://github.com/googlefonts/dm-fonts
 
 Both under the SIL Open Font License 1.1: https://openfontlicense.org. Files: the latin and latin-ext subsets

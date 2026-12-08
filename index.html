@@ -18,17 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fcfbf8">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="icon" href="img/icon.png?v=4" type="image/png">
+<link rel="icon" href="img/icon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="img/icon.png?v=5" type="image/png">
 <link rel="canonical" href="https://reptoire.app/">
-<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/lockup.svg" alt="RepToire" width="167" height="36"></a>
+    <a class="brand" href="./"><img src="img/lockup.svg?v=5" alt="RepToire" width="109" height="36"></a>
     <nav class="links" aria-label="Main">
       <a href="./#features">Features</a>
       <a href="howto.html">How to</a>
@@ -77,16 +77,22 @@ Back squat 3×6 @ 40 kg ↑ +5 kg (progressive overload)
         <div class="act-foot"><span><b id="fKudos">0</b> kudos</span><span>Weight Training</span></div>
       </article>
       <svg class="f-logo" viewBox="0 0 240 240" aria-hidden="true">
-        <rect class="f-sq" x="1" y="1" width="238" height="238" rx="53"/>
-        <rect class="pl pl1" x="70" y="58" width="9" height="124" rx="3"/>
-        <rect class="pl pl2" x="94" y="58" width="12" height="124" rx="3"/>
-        <rect class="pl pl3" x="121" y="58" width="15" height="124" rx="3"/>
-        <rect class="pl pl4" x="151" y="58" width="19" height="124" rx="3"/>
-        <g transform="rotate(-27 120 120)"><g class="bar"><rect x="23" y="115" width="194" height="10" rx="5"/><rect x="57.5" y="112.5" width="5" height="15" rx="2.5"/><rect x="177.5" y="112.5" width="5" height="15" rx="2.5"/></g></g>
+        <rect class="f-sq" x="1" y="1" width="238" height="238" rx="52.8"/>
+        <rect class="f-sq f-sqbar" x="76.8" y="199.2" width="86.4" height="7.2" rx="3.6"/>
+        <g transform="translate(40.8 49.44) scale(.264) translate(-330 -530)">
+          <mask id="fKnock" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1400"><rect width="1400" height="1400" fill="#fff"/><path class="knock" pathLength="1" d="M370 880 L840 665"/></mask>
+          <g mask="url(#fKnock)">
+            <path class="pl pl1" pathLength="1" d="M410 960 V640 A60 60 0 0 1 470 580"/>
+            <path class="pl pl2" pathLength="1" d="M531 960 V580"/>
+            <path class="pl pl3" pathLength="1" d="M652 960 V580"/>
+          </g>
+          <path class="pl pl4" pathLength="1" d="M774 580 V900 A60 60 0 0 0 834 960"/>
+          <path class="bar" pathLength="1" d="M370 880 L840 665"/>
+        </g>
       </svg>
-      <div class="f-brand" aria-hidden="true"><b><span>Rep</span>Toire</b><span class="f-slogan">Gym days deserve kudos too.</span><span class="f-price">Free to start · €4.99 once</span></div>
+      <div class="f-brand" aria-hidden="true"><img src="img/wordmark.svg" alt="" width="607" height="200"><span class="f-slogan">Gym days deserve kudos too.</span><span class="f-price">Free to start · €4.99 once</span></div>
       <p class="f-t" id="fText" aria-hidden="true"></p>
-      <figcaption class="vh">Animation: runs get kudos, so should your squats. On a Garmin watch RepToire shows your next workout, you tap Done, answer how it felt, get a gold cup for a new record, the watch says Locked in and Showed up, and the session appears in your friends' Strava feed with kudos. Then the RepToire logo builds up with five features: on your wrist with no phone needed, progressive overload built in, Reps left adapts to how it felt, records from 1RM to 10RM, and every session in your friends' feed. Gym days deserve kudos too. Free to start, €4.99 once.</figcaption>
+      <figcaption class="vh">Animation: runs get kudos, so should your squats. On a Garmin watch RepToire shows your next workout, you tap Done, answer how it felt, get a gold cup for a new record, the watch says Locked in and Showed up, and the session appears in your friends' Strava feed with kudos. Then the RepToire logo, a tally of four strokes struck through, builds up with five features: on your wrist with no phone needed, progressive overload built in, Reps left adapts to how it felt, records from 1RM to 10RM, and every session in your friends' feed. Gym days deserve kudos too. Free to start, €4.99 once.</figcaption>
       <button type="button" class="f-pause" id="fPause" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true"></span></button>
     </figure>
   </div>
@@ -349,7 +355,7 @@ Moved: 8,970 kg
 
 <footer>
   <div class="wrap">
-    <div class="fbrand"><img src="img/icon.svg" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
+    <div class="fbrand"><img src="img/icon.svg?v=5" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
     <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
     <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
   </div>
