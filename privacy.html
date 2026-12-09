@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="img/icon.svg?v=6" type="image/svg+xml">
 <link rel="icon" href="img/icon.png?v=6" type="image/png">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header class="top">
@@ -41,7 +41,7 @@
 <p><b>Short version:</b> RepToire keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder, for Strava if you choose to connect it, to check a purchase, and to move your data to a new watch if you ask it to. We only receive personal data when you buy an unlock code or email us, and we never sell it.</p>
 
 <h2>Who we are</h2>
-<p>RepToire is made by Proefconcept (Chamber of Commerce/KvK 42238052, the Netherlands), which is responsible for the processing described here. Contact: <a href="mailto:support@reptoire.app">support@reptoire.app</a>.</p>
+<p>RepToire is made by Proefconcept (Chamber of Commerce/KvK 42238052, VAT NL005609431B08, the Netherlands), which is responsible for the processing described here. Contact: <a href="mailto:support@reptoire.app">support@reptoire.app</a>.</p>
 
 <h2>Data stored on your watch</h2>
 <p>RepToire stores your workouts (names and exercises), your own custom exercise names, exercise settings (sets, reps, weight, rep range, weight step), your workout history and your rest timer and alarm settings in the app storage on your watch. This data is not sent to us or to anyone else by RepToire, except the workout summary that goes to Strava if you connect it, workouts you send from the builder, and your backup if you switch it on (see below). It is deleted when you uninstall the app.</p>
@@ -53,7 +53,8 @@
 <p>When you press START, your watch records a Strength Training activity using Garmin's standard activity recording. RepToire adds a few fields to that activity (exercise name, sets, reps, weight, done/DNF, total volume and number of exercises). Your watch syncs the activity to Garmin Connect like any other activity. That processing is done by Garmin under <a href="https://www.garmin.com/privacy/">Garmin's privacy policy</a>; we have no access to your Garmin Connect account.</p>
 
 <h2 id="strava">Strava (optional)</h2>
-<p>If you connect Strava on your watch (Settings → Strava), you log in on strava.com and allow RepToire to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name, your session number and the total weight you moved, and with Plus+ your exercises with sets, reps and weight, whether you finished them and your new records.</p>
+<p>The Strava connection is awaiting approval by Strava and may not be available yet.</p>
+<p>If you connect Strava on your watch (Settings → Strava), you log in on strava.com and allow RepToire to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name, your exercises with sets, reps and weight, whether you finished them, your new records, your session number and the total weight you moved (the same for Basic and Plus+).</p>
 <ul>
   <li>The Strava access tokens are stored only on your watch. Our service passes them on to Strava for each request and does not store or log them, nor any activity data.</li>
   <li>From Strava we only use the start time, name and description of activities close to your workout's start time, only to update that one activity. We do not keep, show or share any Strava data.</li>

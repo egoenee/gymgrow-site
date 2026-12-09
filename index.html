@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RepToire – Gym Tracker for Garmin</title>
-<meta name="description" content="Gym days deserve kudos too. RepToire is a gym tracker for Garmin watches: your workouts on your wrist, Done or DNF in one tap, progressive overload, and every session shared with your Strava network.">
+<meta name="description" content="Gym days deserve kudos too. RepToire is a gym tracker for Garmin watches: your workouts on your wrist, Done or DNF in one tap, progressive overload and a full logbook.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RepToire">
 <meta property="og:title" content="RepToire – Gym Tracker for Garmin">
-<meta property="og:description" content="Gym days deserve kudos too. Share every session with your Strava network. Sets, reps and weights, straight from your wrist.">
+<meta property="og:description" content="Gym days deserve kudos too. Sets, reps and weights, straight from your wrist.">
 <meta property="og:url" content="https://reptoire.app/">
 <meta property="og:image" content="https://reptoire.app/img/og-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://reptoire.app/">
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header class="top">
@@ -47,6 +47,7 @@
       <span class="eyebrow">Gym Tracker for Garmin</span>
       <h1>Gym days deserve kudos too.</h1>
       <p class="subline">Share every session with your Strava network. Sets, reps and weights, straight from your wrist.</p>
+      <p class="pending">Strava connection awaiting approval</p>
       <p class="lead">RepToire puts your workouts on your Garmin. Tap <b>Done</b> or <b>DNF</b> after each exercise and RepToire keeps the log, plans your next step and saves the session to Garmin Connect. Your phone can stay in your bag.</p>
       <div class="cta">
         <a class="btn primary" href="#download">Get RepToire</a>
@@ -103,15 +104,16 @@ Back squat 3×6 @ 40 kg ↑ +5 kg (progressive overload)
     <div>
       <span class="eyebrow">Share every session</span>
       <h2>Your lifts, in your friends' feed.</h2>
+      <p class="pending-note"><b>Awaiting Strava approval.</b> We've applied to Strava for approval of the RepToire connection. Until Strava approves it, connecting Strava isn't available yet. Everything else works without Strava.</p>
       <p class="sub">Runs and rides get kudos all day. Connect Strava once, and every gym session you save shows up there too: with your workout name, your exercises and your new records.</p>
       <ul class="checks">
-        <li>The title is your workout name. With Plus+, a new record adds 🏆.</li>
-        <li>With Plus+, every exercise with sets, reps and weight, and which ones went up.</li>
+        <li>The title is your workout name. A new record adds 🏆.</li>
+        <li>Every exercise with sets, reps and weight, and which ones went up.</li>
         <li>Your session count and the total weight you moved.</li>
         <li>It happens by itself, a few minutes after Garmin Connect sends the activity to Strava.</li>
       </ul>
-      <p class="note">Sharing is your choice: connect Strava on the watch, or don't. Wrote your own description on Strava? RepToire adds its lines below it and never overwrites yours.</p>
-      <p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
+      <p class="note">Sharing is your choice: connect Strava on the watch, or don't. Wrote your own description on Strava? RepToire adds its lines below it and never overwrites yours. The Strava connection is a free extra for everyone, not part of Plus+, and may change or stop.</p>
+      <p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"> <span class="pending">Awaiting Strava approval</span></p>
     </div>
     <div>
       <article class="act" aria-label="Example of a shared session">
@@ -130,7 +132,7 @@ Moved: 8,970 kg
 🔗 https://strava.com/clubs/reptoire</p>
         <div class="act-foot"><span>14 kudos</span><span>2 comments</span></div>
       </article>
-      <p class="note" style="text-align:center">Example with Plus+. Basic shares the workout name, your session count and the weight you moved.</p>
+      <p class="note" style="text-align:center">Example. Basic and Plus+ share exactly the same.</p>
     </div>
   </div>
 </section>
@@ -254,7 +256,6 @@ Moved: 8,970 kg
           <li>Records and the PR moment</li>
           <li>Logbook: the last 10 workouts</li>
           <li>Saved to Garmin Connect with your exercises</li>
-          <li>Strava: workout name, session count, weight moved</li>
           <li>The workout builder</li>
         </ul>
       </div>
@@ -268,12 +269,24 @@ Moved: 8,970 kg
           <li>Reps left? after every exercise</li>
           <li>Heart-rate alarm</li>
           <li>Progress charts and the full logbook</li>
-          <li>Strava: every exercise, your records and 🏆</li>
           <li>Everything in Basic</li>
         </ul>
         <div class="cta"><a class="btn primary" href="unlock.html">Get Plus+</a></div>
       </div>
+      <div class="tier soon" id="thrive">
+        <h3>Thrive</h3>
+        <div class="price">Coming soon</div>
+        <p class="when">An optional online service, separate from Plus+.</p>
+        <ul>
+          <li>Your plan adjusts week by week to what you actually did</li>
+          <li>Fixed, explainable rules. No AI</li>
+          <li>Suggestions you can follow or ignore</li>
+          <li>You switch it on yourself, on your watch</li>
+        </ul>
+        <div class="cta"><span class="btn ghost" aria-disabled="true">Coming soon</span></div>
+      </div>
     </div>
+    <p class="note">Strava connection: a free extra for everyone, not part of Basic or Plus+. It is awaiting Strava's approval and may change or stop. Thrive is not available yet; it will have its own terms.</p>
     <p class="note">Nothing is lost when the free weeks end: workouts and exercises beyond Basic stay on your watch, locked until you get Plus+, and your progression settings wait for you.</p>
   </div>
 </section>
@@ -311,7 +324,7 @@ Moved: 8,970 kg
       <li><b>Set up your workouts</b><span>on the watch (the list icon on the start screen), or in the <a href="builder.html">builder</a> on your phone: send them with the code from Menu → Load workouts.</span></li>
       <li><b>Pick a workout</b><span>on the start screen. It's ready on Train; press START, or tap your first Done and choose Yes, record.</span></li>
       <li><b>Enter your weights</b><span>the first time: tap ± or “set weight”. RepToire remembers them from then on.</span></li>
-      <li><b>Swipe left, tap Finish, Save</b><span>Your session goes to Garmin Connect (and Strava, if you connected it), and the next workout is ready.</span></li>
+      <li><b>Swipe left, tap Finish, Save</b><span>Your session goes to Garmin Connect (and Strava, once available and connected), and the next workout is ready.</span></li>
     </ol>
   </div>
 </section>
