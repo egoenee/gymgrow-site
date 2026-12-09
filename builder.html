@@ -136,9 +136,15 @@
   // weight as typed → number, "" (empty: keep the watch's weight) or null (not valid: left out of the code)
   const okW = v => { const t = String(v == null ? "" : v).replace(",", ".").trim(); if (!t) return ""; const n = +t; return isNaN(n) || n < 0 || n > 1100 ? null : n; };
 
+  // one exercise once per workout (as on the watch): its key is the list id, or the own name in lower case
+  // (an own exercise typed with a list name counts as that list exercise)
+  const exKey = e => { if (e.id) return e.id; const n = clean(e.cn, 24).toLowerCase(), c = CAT.ex.find(x => x.n.toLowerCase() === n); return c ? c.id : "~" + n; };
+  const once = x => { const seen = {}; return x.filter(e => { const k = exKey(e); if (seen[k]) return false; seen[k] = 1; return true; }); };
+  let addMsg = null;   // [workout index, text]: "Already in this workout" under that workout's Add row
+
   function encode() {
     return "GG1 " + st.unit + "|" + st.w.filter(w => w.x.length).map(w =>
-      (clean(w.n, 20) || "Workout") + ":" + w.x.map(e => {
+      (clean(w.n, 20) || "Workout") + ":" + once(w.x).map(e => {
         const po = e.po !== false, reps = !po || e.lo === e.hi ? e.lo : e.lo + "-" + e.hi;
         const wt = okW(e.w);
         return (e.id || "~" + clean(e.cn, 24)) + "/" + e.s + "/" + reps + "/" + (wt === null ? "" : wt) + "/" + (po ? 1 : 0);
@@ -148,7 +154,7 @@
   function decode(code) {
     const parts = code.trim().split("|"), head = parts.shift().split(" ");
     if (head[0] !== "GG1" || !parts.length) throw new Error("This is not a RepToire workouts code.");
-    const out = { unit: head[1] === "lb" ? "lb" : "kg", w: [] };
+    const out = { unit: head[1] === "lb" ? "lb" : "kg", w: [], dropped: [] };
     for (const p of parts) {
       const c = p.indexOf(":");
       if (c < 0) throw new Error("This code is incomplete.");
@@ -157,16 +163,19 @@
         const f = it.split("/"), r = (f[2] || "").split("-");
         const e = { s: num(f[1], 1, 10, 3), lo: num(r[0], 1, 50, 8), hi: num(r[1] || r[0], 1, 50, 8), w: f[3] || "", po: f[4] !== "0" };
         if (f[0][0] === "~") { e.id = null; e.cn = f[0].slice(1); } else if (BY[f[0]]) { e.id = f[0]; } else throw new Error("Unknown exercise code " + f[0] + ".");
-        w.x.push(e);
+        if (w.x.some(o => exKey(o) === exKey(e))) out.dropped.push((e.id ? BY[e.id].n : e.cn) + " (" + w.n + ")");   // twice in one workout: keep the first
+        else w.x.push(e);
       }
       out.w.push(w);
     }
     return out;
   }
 
-  function options() {
+  // the list for one workout: exercises already in it are greyed out, "(added)"
+  function options(w) {
+    const used = {}; w.x.forEach(e => used[exKey(e)] = 1);
     return '<option value="">+ Add exercise…</option>' + CAT.groups.map(g => '<optgroup label="' + g + '">' +
-      CAT.ex.filter(e => e.g === g).map(e => '<option value="' + e.id + '">' + e.n + '</option>').join("") + "</optgroup>").join("");
+      CAT.ex.filter(e => e.g === g).map(e => '<option value="' + e.id + '"' + (used[e.id] ? ' disabled>' + e.n + ' (added)' : '>' + e.n) + '</option>').join("") + "</optgroup>").join("");
   }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -190,8 +199,9 @@
           '<label>Weight <input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"> ' + u + KIND[k] + "</label>" +
           '<label title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
       }).join("") +
-      '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options() + '</select>' +
+      '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options(w) + '</select>' +
       '<input placeholder="or type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
+      (addMsg && addMsg[0] === wi ? '<p class="note err" role="status" style="margin:.4rem 0 0">' + esc(addMsg[1]) + '</p>' : '') +
       '<p class="note tip"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></section>').join("");
     $("addWk").disabled = st.w.length >= 10;
     out();
@@ -207,6 +217,8 @@
       if (seen[key] !== undefined && seen[key] !== set && !dup.includes(key)) dup.push(key);
       if (seen[key] === undefined) seen[key] = set;
     }
+    const twice = st.w.filter(w => once(w.x).length < w.x.length).map(w => w.n);
+    if (twice.length) msgs.push(twice.join(", ") + (twice.length > 1 ? " have" : " has") + " an exercise twice. The code keeps the first; remove the other.");
     if (bad) msgs.push("A weight is not a number from 0 to 1100: it is left out of the code (the watch keeps its own weight).");
     if (dup.length) msgs.push(dup.map(k => k[0] === "~" ? k.slice(1) : BY[k].n).join(", ") + (dup.length > 1 ? " are" : " is") +
       " in more than one workout with different settings. The watch keeps one level per exercise, so the last workout's settings count.");
@@ -232,13 +244,18 @@
   });
   $("wks").addEventListener("change", ev => {
     const t = ev.target;
-    if (t.dataset.a === "pick" && t.value) { const wi = +t.closest("[data-w]").dataset.w; st.w[wi].x.push(ex(t.value, 3, 8, 12)); render(); }
+    if (t.dataset.a === "pick" && t.value) {
+      const wi = +t.closest("[data-w]").dataset.w, n = ex(t.value, 3, 8, 12);
+      if (!st.w[wi].x.some(o => exKey(o) === exKey(n))) st.w[wi].x.push(n);
+      addMsg = null; render();
+    }
     else if (t.dataset.f === "lo" || t.dataset.f === "hi") render();
   });
   $("wks").addEventListener("click", ev => {
     const b = ev.target.closest("button[data-a]");
     if (!b) return;
     const wi = +b.closest("[data-w]").dataset.w, w = st.w[wi], row = b.closest("[data-x]"), xi = row ? +row.dataset.x : -1, a = b.dataset.a;
+    addMsg = null;
     if (a === "delwk") { if (confirm("Delete " + (w.n || "this workout") + "?")) st.w.splice(wi, 1); }
     else if (a === "del") w.x.splice(xi, 1);
     else if (a === "up" && xi > 0) [w.x[xi - 1], w.x[xi]] = [w.x[xi], w.x[xi - 1]];
@@ -246,7 +263,9 @@
     else if (a === "addown") {
       const inp = b.parentNode.querySelector("[data-a=own]"), n = clean(inp.value, 24);
       if (!n) return inp.focus();
-      w.x.push({ id: null, cn: n, s: 3, lo: 8, hi: 12, w: "", po: true });
+      const e = { id: null, cn: n, s: 3, lo: 8, hi: 12, w: "", po: true }, have = w.x.find(o => exKey(o) === exKey(e));
+      if (have) addMsg = [wi, (have.id ? BY[have.id].n : have.cn) + " is already in this workout. Each exercise can be in a workout once."];
+      else w.x.push(e);
     }
     render();
   });
@@ -281,7 +300,8 @@
     b.disabled = false;
   });
   $("loadBtn").addEventListener("click", () => {
-    try { st = decode($("load").value); $("loadErr").textContent = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    try { const d = decode($("load").value), dr = d.dropped; delete d.dropped; st = d; addMsg = null;
+      $("loadErr").textContent = dr.length ? "Loaded. Each exercise can be in a workout once, so this was left out: " + dr.join(", ") + "." : ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     catch (e) { $("loadErr").textContent = e.message; }
   });
   render();
