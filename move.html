@@ -42,27 +42,27 @@
       <a href="howto.html">How to</a>
       <a href="builder.html">Builder</a>
       <a href="support.html">Support</a>
-      <a class="get" href="unlock.html">Get Plus</a>
+      <a class="get" href="unlock.html">Get Plus+</a>
     </nav>
   </div>
 </header>
 <main class="prose">
 <h1>Move to a new watch</h1>
-<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. Part of Plus.</p>
+<p class="meta">Put your workouts, levels, PRs, logbook and settings on a new watch. Part of Plus+.</p>
 
 <h2>1. The code of your old watch</h2>
 <p>On your old watch, open <b>Settings → Move to new watch</b> and tap <b>Move to new watch</b>. After you agree, your watch sends your data and shows a move code. It stays in that menu for 14 days.</p>
 <p>The move code looks like <b>ABCD-EFGH-JKLM</b>.</p>
 
-<h2>2. The load code of your new watch</h2>
-<p>Install RepToire on the new watch and open <b>Menu → Load workouts</b>. It shows the load code, like <b>ABCD-EFGH</b>.</p>
+<h2>2. The pair code of your new watch</h2>
+<p>Install RepToire on the new watch and open <b>Menu → Load workouts</b>. It shows a pair code of 6 letters and digits, like <b>K7M2QX</b>. It is valid for 10 minutes.</p>
 
 <h2>3. Send</h2>
 <form class="unlock-form" id="f" data-api="https://api.reptoire.app" data-old="https://gymgrow-backup.gymgrow.workers.dev">
   <label for="c">Move code</label>
   <input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKLM" required>
-  <label for="k">Load code of the new watch</label>
-  <input id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="ABCD-EFGH" required>
+  <label for="k">Pair code of the new watch</label>
+  <input id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="K7M2QX" required>
   <p class="err" id="err" role="alert"></p>
   <p class="ok" id="ok" role="status"></p>
   <button class="btn primary" type="submit" id="go">Send to my watch</button>
@@ -70,12 +70,12 @@
 <p>Then, within 30 minutes, open RepToire on the new watch with your phone nearby. (Later? Just send it again.) It asks <b>Replace all data on this watch with the backup?</b> Tap the check mark. You can also type the code on the new watch, under <b>Settings → Move to new watch → Restore backup</b>. Keep the code safe until your new watch is set up.</p>
 <p class="note">Your data is stored encrypted and only the code opens it: without the code nobody can restore it, not even us. A move is deleted once it is on your new watch, and after 14 days at the latest. You can move twice in 30 days. Moving is a free extra, not a guarantee: data can get lost in a move. See the <a href="privacy.html#backup">privacy policy</a>.</p>
 <h2>Your unlock</h2>
-<p>The unlock belongs to the watch it was bought for and does not move with your data. Bought Plus and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
+<p>The unlock belongs to the watch it was bought for and does not move with your data. Bought Plus+ and changed watch? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with the watch code of your old and your new watch, the email address you bought with, and proof that the new watch is yours (for example its purchase receipt). We look at every request and get back to you.</p>
 </main>
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="img/icon.svg?v=6" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
-    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus+</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
     <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
   </div>
 </footer>
@@ -97,12 +97,13 @@
     var cc = norm(c.value), kk = norm(k.value);
     if (bad(c.value) || bad(k.value)) { err.textContent = 'Codes never contain 0, 1, I or O. Check them on your watch.'; return; }
     if (cc.length !== 12) { err.textContent = 'The code has 12 characters, like ABCD-EFGH-JKLM.'; return; }
-    if (kk.length !== 8) { err.textContent = 'A load code has 8 characters, like ABCD-EFGH.'; return; }
+    if (kk.length !== 6) { err.textContent = 'The pair code has 6 characters, like K7M2QX.'; return; }
     go.disabled = true;
-    post({ c: cc, k: kk }).then(function (r) { return r.json().then(function (b) { return [r.status, b]; }); }).then(function (x) {
+    post({ c: cc, p: kk }).then(function (r) { return r.json().then(function (b) { return [r.status, b]; }); }).then(function (x) {
       var b = x[1];
       if (b.s === 'ok') { ok.textContent = 'Sent: the backup of ' + new Date(b.t * 1000).toLocaleDateString() + ' (' + b.w + ' workouts). Now open RepToire on your new watch within 30 minutes.'; }
       else if (b.s === 'none') { err.textContent = 'Nothing found for this code. A move is kept for 14 days.'; }
+      else if (b.s === 'load') { err.textContent = 'That pair code is not right or has expired. Open Load workouts on your new watch for a new one.'; }
       else if (b.s === 'slow') { err.textContent = 'Too many tries. Wait a minute.'; }
       else { err.textContent = 'Check both codes and try again.'; }
     }).catch(function () { err.textContent = 'Could not reach the server. Try again later.'; })

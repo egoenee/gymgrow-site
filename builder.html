@@ -62,13 +62,13 @@
       <a href="howto.html">How to</a>
       <a href="builder.html" aria-current="page">Builder</a>
       <a href="support.html">Support</a>
-      <a class="get" href="unlock.html">Get Plus</a>
+      <a class="get" href="unlock.html">Get Plus+</a>
     </nav>
   </div>
 </header>
 <main class="prose">
 <h1>Workout builder</h1>
-<p>Put your workouts together here, then send them to your watch with its load code. Your draft stays in this browser; your workouts only leave it when you tap <b>Send to watch</b>.</p>
+<p>Put your workouts together here, then send them to your watch with its pair code. Your draft stays in this browser; your workouts only leave it when you tap <b>Send to watch</b>.</p>
 
 <div class="builder" id="app">
   <div class="bar">
@@ -81,11 +81,11 @@
   <div class="wk">
     <h2 style="margin-top:0">Send to your watch</h2>
     <ol>
-      <li>On your watch, open RepToire → <b>Menu</b> → <b>Load workouts</b>. It shows your <b>load code</b>.</li>
-      <li>Enter it here (once: this browser remembers it) and tap <b>Send to watch</b>.</li>
+      <li>On your watch, open RepToire → <b>Menu</b> → <b>Load workouts</b>. It shows a <b>pair code</b> of 6 letters and digits, valid for 10 minutes.</li>
+      <li>Enter it here and tap <b>Send to watch</b>.</li>
       <li>Open RepToire on your watch with your phone nearby and confirm: your watch asks before it replaces your workouts. Your watch doesn't need to be on when you send.</li>
     </ol>
-    <div class="bar"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="K7MP-29QX" aria-label="Load code"><button type="button" class="pill primary" id="send">Send to watch</button></div>
+    <div class="bar"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="K7M2QX" aria-label="Pair code"><button type="button" class="pill primary" id="send">Send to watch</button></div>
     <p class="note" id="sent" role="status"></p>
     <p class="err" id="warn" role="status"></p>
     <p class="note">The workouts wait on our server until your watch picks them up, and are then deleted (or after 7 days if it never does). Garmin Connect and Bluetooth on your phone are needed, like for Strava.</p>
@@ -192,7 +192,7 @@
       }).join("") +
       '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options() + '</select>' +
       '<input placeholder="or type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
-      '<p class="note tip"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history. Progressive overload works with Plus; in Basic the watch keeps your numbers as they are.</p></section>').join("");
+      '<p class="note tip"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></section>').join("");
     $("addWk").disabled = st.w.length >= 10;
     out();
   }
@@ -262,19 +262,19 @@
     try { await navigator.clipboard.writeText(c.value); } catch (e) { c.select(); document.execCommand("copy"); }
     $("copied").textContent = "Copied. Now paste it in the Connect IQ app.";
   });
-  const LC = "gymgrow-load", ABC = /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8}$/;
+  const ABC = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;   // pair code: no 0 O 1 I L
   const normLc = v => v.toUpperCase().replace(/[^0-9A-Z]/g, "");
-  try { $("lc").value = localStorage.getItem(LC) || ""; } catch (e) {}
+  try { localStorage.removeItem("gymgrow-load"); } catch (e) {}   // the old load code is no longer used
   $("send").addEventListener("click", async () => {
     const k = normLc($("lc").value), msg = $("sent"), b = $("send");
-    if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 8-character load code from your watch (Menu → Load workouts)."; return $("lc").focus(); }
+    if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 6-character pair code from your watch (Menu → Load workouts)."; return $("lc").focus(); }
     if (!st.w.some(w => w.x.length)) { msg.className = "err"; msg.textContent = "Add an exercise first."; return; }
-    $("lc").value = k.slice(0, 4) + "-" + k.slice(4);
-    try { localStorage.setItem(LC, $("lc").value); } catch (e) {}
+    $("lc").value = k;
     b.disabled = true; msg.className = "note"; msg.textContent = "Sending…";
     try {
-      const r = await fetch("https://gymgrow-plan.gymgrow.workers.dev/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, p: encode() }) });
+      const r = await fetch("https://gymgrow-plan.gymgrow.workers.dev/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: k, p: encode() }) });
       if (r.status === 429) { msg.className = "err"; msg.textContent = "Too many tries. Wait a minute and send again."; b.disabled = false; return; }
+      if (r.status === 400 && (await r.json().catch(() => ({}))).s === "code") { msg.className = "err"; msg.textContent = "That pair code is not right or has expired. Open Load workouts on your watch for a new one."; b.disabled = false; return; }
       if (!r.ok) throw new Error(r.status);
       msg.textContent = "Sent. Open RepToire on your watch (phone nearby) and your workouts load.";
     } catch (e) { msg.className = "err"; msg.textContent = "Could not send. Check your internet connection and try again, or paste the code yourself (below)."; }
@@ -291,7 +291,7 @@
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="img/icon.svg?v=6" alt="" width="28" height="28"><span>© 2026 Proefconcept · <a href="mailto:support@reptoire.app">support@reptoire.app</a></span></div>
-    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
+    <nav aria-label="Footer"><a href="howto.html">How to</a><a href="builder.html">Builder</a><a href="support.html">Support</a><a href="unlock.html">Get Plus+</a><a href="move.html">Move to a new watch</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a></nav>
     <p class="tm">Garmin, Connect IQ, Venu, vívoactive, Forerunner, fēnix, epix, MARQ, quatix, tactix and D2 are trademarks of Garmin Ltd. or its subsidiaries. RepToire is an independent app and is not affiliated with or endorsed by Garmin. Strava is a trademark of Strava, Inc.; RepToire is not developed or sponsored by Strava.</p>
   </div>
 </footer>
