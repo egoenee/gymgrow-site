@@ -1,5 +1,5 @@
-/* RepToire site, from the RepToire design system (brand guide of 8 Dec 2026, the r·t tally logo): chalk ground, ink text,
-   terracotta accent; the plate colours (moss, mustard, dove blue, clay) for the logo and celebration moments only, their
+/* RepToire site, from the RepToire design system (brand guide of 9 Dec 2026, the R-tick logo): chalk ground, ink text,
+   terracotta accent; the plate colours (moss, mustard, dove blue, clay) for the logo (the R-tick) and celebration moments only, their
    -deep variants for text. Always light (no dark mode). Type: Geist ExtraBold (display), DM Sans. */
 /* Self-hosted fonts (SIL Open Font License 1.1, see fonts/README.md): no requests to Google */
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/dmsans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -18,7 +18,7 @@
   --plate-blue: #3d5a8c;
   --plate-yellow: #b08424;
   --plate-green: #3e6b54;
-  --steel: #4a453f;           /* graphite: the strike through the tally; never text */
+  --steel: #4a453f;           /* graphite: the R and tick of the logo; never text */
   --word: #2f2b27;            /* the wordmark */
   /* the plate colours themselves: logo, fills, confetti (text on chalk uses the deep ones above) */
   --moss: #86ae7c;
@@ -291,19 +291,19 @@ footer .tm { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 .film[data-s="logo"] .f-t { top: 62cqw; font-size: 5.4cqw; background: none; border: 0; box-shadow: none; padding: 0; width: 88cqw; }
 .f-t i { display: inline-block; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; margin-right: 2cqw; vertical-align: .1em; }
 .f-t .d1 { background: var(--moss); } .f-t .d2 { background: var(--mustard); } .f-t .d3 { background: var(--dove); } .f-t .d4 { background: var(--clay); }
-.f-t .d5 { width: 5cqw; height: 1.4cqw; border-radius: 1cqw; background: var(--steel); transform: rotate(-25deg); }
+.f-t .d5 { width: 5cqw; height: 1.4cqw; border-radius: 1cqw; background: var(--steel); transform: rotate(-43deg); }
 
-/* the logo builds up: a tally stroke per feature (r, two sets, t), the strike-through last */
+/* the logo builds up: a set per feature (moss, mustard, dove blue, the clay t), the R with its tick last */
 .f-logo { left: 27cqw; top: 9cqw; width: 46cqw; height: 46cqw; overflow: visible; opacity: 0; transform: scale(.7); transition: transform .8s cubic-bezier(.2, .9, .25, 1.05), opacity .5s ease; }
 .film[data-s="logo"] .f-logo { opacity: 1; transform: none; }
 .film[data-s="brand"] .f-logo { opacity: 1; transform: translateY(-3cqw) scale(.72); }
 .f-logo .f-sq { fill: var(--surface); stroke: var(--line); stroke-width: 2; opacity: 0; transition: opacity .6s ease .2s; }
 .film[data-s="brand"] .f-logo .f-sq { opacity: 1; }
 .f-logo .f-sqbar { fill: #d8d3c9; stroke: none; }
-.f-logo .pl, .f-logo .bar, .f-logo .knock { fill: none; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5, 0, .2, 1); }
+.f-logo .pl, .f-logo .bar, .f-logo .knock { fill: none; stroke-width: 31; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5, 0, .2, 1); }
 .f-logo .pl1 { stroke: var(--moss); } .f-logo .pl2 { stroke: var(--mustard); } .f-logo .pl3 { stroke: var(--dove); } .f-logo .pl4 { stroke: var(--clay); }
 .f-logo .bar { stroke: var(--steel); transition-duration: .7s; }
-.f-logo .knock { stroke: #000; stroke-width: 72; transition-duration: .7s; }
+.f-logo .knock { stroke: #000; stroke-width: 47; transition-duration: .7s; }
 .f-logo.n1 .pl1, .f-logo.n2 .pl2, .f-logo.n3 .pl3, .f-logo.n4 .pl4, .f-logo.n5 .bar, .f-logo.n5 .knock { stroke-dashoffset: 0; }
 .f-brand { left: 0; right: 0; top: 55cqw; text-align: center; opacity: 0; transform: translateY(6cqw); transition: opacity .6s ease .35s, transform .8s cubic-bezier(.2, .9, .25, 1.05) .35s; }
 .film[data-s="brand"] .f-brand { opacity: 1; transform: none; }
