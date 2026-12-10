@@ -39,7 +39,7 @@
 <main class="prose">
 <h1>Privacy policy</h1>
 <p class="meta">Last updated: 10 December 2026</p>
-<p><b>Short version:</b> RepToire™ keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder, for Strava if you choose to connect it, to check a purchase, and to move your data to a new watch if you ask it to. We only receive personal data when you buy Plus+, sign up for news or email us, and we never sell it.</p>
+<p><b>Short version:</b> RepToire™ keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder, for Strava if you choose to connect it, to check a purchase, and to move your data to a new watch if you ask it to. We only receive personal data when you buy Plus+, sign up for news, email us, or connect Strava (short-lived notifications from Strava, see below), and we never sell it.</p>
 
 <h2>Who we are</h2>
 <p>RepToire is made by Proefconcept (Chamber of Commerce/KvK 42238052, VAT NL005609431B08, the Netherlands), which is responsible for the processing described here. Thrive, the online service that is coming soon (with an automatic backup after each workout), is not active yet; it will get its own privacy section here before it starts, and nothing is sent for it until you agree on your watch. Contact: <a href="mailto:support@reptoire.app">support@reptoire.app</a>.</p>
@@ -57,10 +57,12 @@
 <p>The Strava connection is awaiting approval by Strava and may not be available yet.</p>
 <p>If you connect Strava on your watch (Settings → Strava), you log in on strava.com and allow RepToire to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name, your exercises with sets, reps and weight, whether you finished them, your new records, your session number and the total weight you moved (the same for Basic and Plus+).</p>
 <ul>
-  <li>The Strava access tokens are stored only on your watch. Our service passes them on to Strava for each request and does not store or log them, nor any activity data.</li>
-  <li>From Strava we only use the start time, name and description of activities close to your workout's start time, only to update that one activity. We do not keep, show or share any Strava data.</li>
+  <li>The Strava access tokens are stored only on your watch. Our service passes them on to Strava for each request and does not store or log them.</li>
+  <li><b>Notifications from Strava.</b> While you are connected, Strava notifies our service when you have a new activity (any sport). A notification holds only your Strava athlete number, the activity number and a time. We keep it only while your watch is waiting for a RepToire workout to reach Strava, until that workout is done and for at most 24 hours; other notifications are deleted within 15 minutes. They are stored under a one-way code instead of your athlete number, never logged, and deleted when you disconnect (on the watch or on strava.com). This way your watch knows when your workout has arrived, and RepToire does not have to keep asking Strava.</li>
+  <li>Your watch keeps a one-way code made from your Strava athlete number, so only your watch can ask about your notifications.</li>
+  <li>From Strava we only use the sport, start time, name and description of the activity that matches your workout, only to update that one activity. We do not keep, show or share any Strava data.</li>
   <li>If you already wrote your own description on Strava, RepToire adds its lines below it and leaves your text as it is.</li>
-  <li>The legal basis is your consent, given on the watch when you connect Strava. You can withdraw it any time by disconnecting.</li>
+  <li>The legal basis is your consent, given on the watch when you connect Strava. You can withdraw it any time by disconnecting. (Since 10 December 2026: notifications from Strava, as described above.)</li>
   <li>Disconnect any time in Settings → Strava → Disconnect (this also revokes RepToire's access at Strava), or on strava.com under Settings → My Apps.</li>
 </ul>
 <p>Strava processes your data under the <a href="https://www.strava.com/legal/privacy">Strava Privacy Policy</a>.</p>
