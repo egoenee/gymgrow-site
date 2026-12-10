@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strava · RepToire</title>
-<meta name="description" content="Strava is connected to RepToire.">
+<title>RepToire · Strava connection</title>
+<meta name="description" content="RepToire is connected to Strava.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RepToire">
-<meta property="og:title" content="Strava · RepToire">
-<meta property="og:description" content="Strava is connected to RepToire.">
+<meta property="og:title" content="RepToire · Strava connection">
+<meta property="og:description" content="RepToire is connected to Strava.">
 <meta property="og:url" content="https://reptoire.app/strava/">
 <meta property="og:image" content="https://reptoire.app/img/og-card.jpg?v=7">
 <meta property="og:image:type" content="image/jpeg">
@@ -38,13 +38,20 @@
   </div>
 </header>
 <main class="prose">
-<h1>Strava</h1>
+<h1 id="hd">RepToire is connected</h1>
 <p id="msg">If you see this page after logging in, RepToire™ is connected to Strava. Go back to your watch: it shows <b>Strava connected</b>.</p>
-<p>From now on, after each workout you save, RepToire gives the Strava activity your workout name and adds a “🏋️ RepToire.app workout” description: your session number and the weight you moved, and with Plus+ every exercise and your new records. Your own text stays on top. This happens a few minutes after Garmin Connect has sent the activity to Strava.</p>
-<p>Disconnect any time on your watch in <b>Settings → Strava → Disconnect</b>, or on strava.com under <b>Settings → My Apps</b>. See the <a href="../privacy.html#strava">privacy policy</a> for what is sent where.</p>
+<p>From now on, after each workout you save, RepToire gives the Strava activity your workout name and adds a “🏋️ RepToire.app workout” description: your session number and the weight you moved, every exercise and your new records (the same for Basic and Plus+). Your own text stays on top. This happens a few minutes after Garmin Connect has sent the activity to Strava.</p>
+<p>Disconnect any time on your watch in <b>Settings → Strava → Disconnect</b>, or on strava.com under <b><a href="https://www.strava.com/settings/apps">Settings → My Apps</a></b>. See the <a href="../privacy.html#strava">privacy policy</a> for what is sent where.</p>
+<p>Can't log in with Google? Inside Garmin Connect, Google sign-in doesn't work. Log in with your email and password instead (no password yet? Set one on strava.com first).</p>
 <script>
-if (new URLSearchParams(location.search).get("error")) {
+var q = new URLSearchParams(location.search), sc = q.get("scope");
+function notYet() { document.getElementById("hd").textContent = "RepToire is not connected yet"; }
+if (q.get("error")) {
+  notYet();
   document.getElementById("msg").innerHTML = "Strava was not connected. Go back to your watch and try again via <b>Settings → Strava</b>.";
+} else if (sc !== null && !(/activity:read_all/.test(sc) && /activity:write/.test(sc))) {
+  notYet();
+  document.getElementById("msg").innerHTML = "Strava was not connected: RepToire needs both boxes on the Strava screen (to find your activity and to update it). Go back to your watch, try again via <b>Settings → Strava</b> and keep both boxes ticked.";
 }
 </script>
 <p class="compat"><img src="../img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
