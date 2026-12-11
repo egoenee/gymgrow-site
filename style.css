@@ -260,8 +260,11 @@ footer .tm { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; }
 .pillar p { margin: 0; color: var(--ink-muted); }
-.picon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--plate-red) 18%, var(--surface)); margin-bottom: 16px; }
-.picon svg { width: 24px; height: 24px; fill: var(--plate-red-deep); stroke: var(--plate-red-deep); }
+.picon { --pc: var(--plate-red); --pd: var(--plate-red-deep); --ph: var(--plate-yellow); display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--pc) 22%, var(--surface)); margin-bottom: 16px; }
+.picon.blue { --pc: var(--plate-blue); --pd: var(--plate-blue-deep); --ph: var(--plate-green); }
+.picon.green { --pc: var(--plate-green); --pd: var(--plate-green-deep); }
+.picon svg { width: 30px; height: 30px; fill: none; stroke: var(--pd); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.picon svg .hl { stroke: var(--ph); }
 .proof { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 0; padding: 0; }
 .proof li { font: var(--text-label); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 7px 14px; }
 @media (max-width: 860px) { .pgrid { grid-template-columns: 1fr; } .pillars { padding: 48px 0 44px; } }
