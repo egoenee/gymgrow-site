@@ -30,7 +30,11 @@
 .unlock-form input:focus { outline: none; border-color: #a9472f; }
 .unlock-form .btn { justify-self: start; border: 0; cursor: pointer; font-size: 17px; }
 .unlock-form .btn[disabled] { opacity: .5; cursor: not-allowed; }
-.price { font-size: 32px; font-weight: 800; margin: 6px 0 0; }
+.sub-lead { font-size: 18px; line-height: 1.5; color: var(--ink); margin: 8px 0 0; max-width: 36em; }
+.sub-lead b { font-weight: 700; }
+.price { font: 800 48px/1 var(--font-display); margin: 18px 0 0; color: var(--ink); }
+.price .once { font-size: 22px; margin-left: 6px; }
+.price .meta { display: block; font: 500 15px/1.4 var(--font-sans); color: var(--ink-muted); margin-top: 8px; }
 .err { color: #a9472f; font-weight: 600; min-height: 1.4em; margin: 0; }
 </style>
 </head>
@@ -49,29 +53,8 @@
 </header>
 <main class="prose">
 <h1>Get RepToire™ Plus+</h1>
-<p class="meta">Unlimited workouts and exercises, progressive overload, Reps left, progress charts, heart-rate alarm and the full logbook. One payment, no subscription. Works on the watch whose code you enter, also after reinstalling.</p>
-<p class="price">€4.99 <span class="meta" style="display:block;font-size:15px;font-weight:500">in the EU · $4.99 elsewhere · one time, tax included</span></p>
-
-<h3>What you get with Plus+</h3>
-<div class="cmp-wrap"><table class="cmp two">
-<thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Basic<span class="pr">Free</span></th><th scope="col" class="p">Plus+<span class="pr">€4.99 once</span><span class="sub">$4.99 outside the EU · try free for 3 weeks</span></th></tr></thead>
-<tbody>
-<tr class="grp"><th scope="rowgroup" colspan="3">Training on your wrist</th></tr>
-<tr><th scope="row">Log sets, no phone needed</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Rest timer and heart rate</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Swap, adjust or skip mid-workout</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Workouts</th><td>2</td><td class="p">Unlimited</td></tr>
-<tr><th scope="row">Exercises per workout</th><td>8</td><td class="p">Unlimited</td></tr>
-<tr class="grp"><th scope="rowgroup" colspan="3">Progress</th></tr>
-<tr><th scope="row">Records (1RM, 3RM, 5RM, 10RM) and New PR!</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Progressive overload with rep ranges</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row"><i>Reps left?</i> adapts your next session</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Progress charts per exercise</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Heart-rate alarm: ready for the next set</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-<tr class="grp"><th scope="rowgroup" colspan="3">Your data</th></tr>
-<tr><th scope="row">Logbook on the watch</th><td>Last 10</td><td class="p">Full</td></tr>
-<tr><th scope="row">Move to a new watch</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
-</tbody></table></div>
+<p class="sub-lead"><b>Unlimited workouts, progressive overload and progress charts.</b> One payment, no subscription. Works on the watch whose code you enter, also after reinstalling. <a href="#compare">Compare Basic and Plus+</a></p>
+<p class="price">€4.99<span class="once">once</span><span class="meta">in the EU · $4.99 elsewhere · tax included · yours to keep</span></p>
 
 <h2>1. Find your watch code</h2>
 <p>Open RepToire on your watch and go to <b>Menu → Get Plus+</b> (or swipe left on the Finish screen). It looks like <b>ABCD-EFGH</b>.</p>
@@ -94,6 +77,27 @@
 <h2>3. Tap Check purchase on your watch</h2>
 <p>After paying, open RepToire on your watch (Menu → Get Plus+), keep your phone with the Garmin Connect app nearby and tap <b>Check purchase</b>. Done. Right after paying it can take a minute before your watch finds the purchase. We also email you these steps. After a reset or reinstall, tap <b>Check purchase</b> again.</p>
 <p>Questions? Mail <a href="mailto:support@reptoire.app">support@reptoire.app</a> with your watch code.</p>
+
+<h2 id="compare" style="margin-top:48px">What you get with Plus+</h2>
+<div class="cmp-wrap"><table class="cmp two">
+<thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Basic<span class="pr">Free</span></th><th scope="col" class="p">Plus+<span class="pr">€4.99 once</span><span class="sub">$4.99 outside the EU · try free for 3 weeks</span></th></tr></thead>
+<tbody>
+<tr class="grp"><th scope="rowgroup" colspan="3">Training on your wrist</th></tr>
+<tr><th scope="row">Log sets, no phone needed</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Rest timer and heart rate</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Swap, adjust or skip mid-workout</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Workouts</th><td>2</td><td class="p">Unlimited</td></tr>
+<tr><th scope="row">Exercises per workout</th><td>8</td><td class="p">Unlimited</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="3">Progress</th></tr>
+<tr><th scope="row">Records (1RM, 3RM, 5RM, 10RM) and New PR!</th><td><span class="ck" aria-label="Included">✓</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Progressive overload with rep ranges</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row"><i>Reps left?</i> adapts your next session</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Progress charts per exercise</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr><th scope="row">Heart-rate alarm: ready for the next set</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="3">Your data</th></tr>
+<tr><th scope="row">Logbook on the watch</th><td>Last 10</td><td class="p">Full</td></tr>
+<tr><th scope="row">Move to a new watch</th><td><span class="no" aria-label="Not included">—</span></td><td class="p"><span class="ck" aria-label="Included">✓</span></td></tr>
+</tbody></table></div>
 </main>
 <footer>
   <div class="wrap">
