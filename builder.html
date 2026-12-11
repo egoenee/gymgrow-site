@@ -92,8 +92,17 @@
 .send { border: 2px solid var(--accent); border-radius: 18px; scroll-margin-top: 80px; }
 .send h2 { display: flex; align-items: center; gap: 12px; margin-top: 0; }
 .send h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; display: grid; place-items: center; flex: none; }
-.builder input.lc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 28px; letter-spacing: .55em; text-transform: uppercase; width: 11.2em; max-width: 100%; box-sizing: border-box; padding: 10px 4px 10px 16px; border: 2px solid var(--line); background: repeating-linear-gradient(90deg, var(--surface) 0 1.48em, var(--line) 1.48em calc(1.48em + 2px)); background-clip: padding-box; }
-.builder input.lc:focus { border-color: var(--accent); outline: none; }
+.lcwrap { position: relative; display: inline-block; }
+.lcb { display: flex; gap: 6px; }
+.lcb span { width: 42px; height: 56px; box-sizing: border-box; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); display: grid; place-items: center; font: 800 26px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+.lcb span.ph { color: color-mix(in srgb, var(--ink-muted) 45%, transparent); }
+.lcwrap:focus-within .lcb span.cur { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.lcwrap:focus-within .lcb span.ph { color: transparent; }
+.builder .lcwrap input.lc { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; opacity: 0; font-size: 16px; padding: 0; border: 0; cursor: text; }
+@media (max-width: 400px) { .lcb { gap: 4px; } .lcb span { width: 38px; height: 52px; font-size: 24px; } }
+.keep { display: flex; gap: 10px; align-items: flex-start; background: color-mix(in srgb, var(--plate-yellow) 18%, var(--surface)); border: 1px solid color-mix(in srgb, var(--plate-yellow) 60%, var(--line)); border-radius: 14px; padding: 12px 14px; margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; }
+.keep .ic { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--plate-yellow); color: var(--ink); font-weight: 800; display: grid; place-items: center; }
+.keep p { margin: 0; }
 .send .pill.primary { font-size: 17px; padding: 12px 22px; }
 .code { width: 100%; min-height: 96px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
 .err { color: #a9472f; font-size: 14px; min-height: 1.2em; margin: 6px 0 0; }
@@ -148,7 +157,8 @@ details.how summary { cursor: pointer; font-weight: 700; }
       <li>Enter it here and tap <b>Send to watch</b>.</li>
       <li>Open RepToire on your watch with your phone nearby and confirm: your watch asks before it replaces your workouts. Your watch doesn't need to be on when you send.</li>
     </ol>
-    <div class="bar"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="K7M2QX" aria-label="Pair code"><button type="button" class="pill primary" id="send">Send to watch</button></div>
+    <div class="bar"><span class="lcwrap"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7M2QX" aria-label="Pair code"><span class="lcb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span></span><button type="button" class="pill primary" id="send">Send to watch</button></div>
+    <div class="keep" role="note"><span class="ic" aria-hidden="true">!</span><p><b>This replaces all workouts on your watch.</b> What your watch knows per exercise stays: records (1RM to 10RM), progress and history. A weight you fill in here becomes the new weight; an empty weight keeps the current one. An exercise you typed yourself is matched by its name.</p></div>
     <p class="note" id="sent" role="status"></p>
     <p class="err" id="warn" role="status"></p>
     <p class="note">The workouts wait on our server until your watch picks them up, and are then deleted (or after 7 days if it never does). Garmin Connect and Bluetooth on your phone are needed, like for Strava.</p>
@@ -352,11 +362,17 @@ details.how summary { cursor: pointer; font-weight: 700; }
   const ABC = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;   // pair code: no 0 O 1 I L
   const normLc = v => v.toUpperCase().replace(/[^0-9A-Z]/g, "");
   try { localStorage.removeItem("gymgrow-load"); } catch (e) {}   // the old load code is no longer used
+  const paintLc = () => {
+    const v = normLc($("lc").value).slice(0, 6), ph = "K7M2QX";
+    if ($("lc").value !== v) $("lc").value = v;
+    document.querySelectorAll(".lcb span").forEach((sp, i) => { sp.textContent = v[i] || ph[i]; sp.className = (v[i] ? "" : "ph") + (i === Math.min(v.length, 5) ? " cur" : ""); });
+  };
+  $("lc").addEventListener("input", paintLc); paintLc();
   $("send").addEventListener("click", async () => {
     const k = normLc($("lc").value), msg = $("sent"), b = $("send");
     if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 6-character pair code from your watch (Menu → Load workouts)."; return $("lc").focus(); }
     if (!st.w.some(w => w.x.length)) { msg.className = "err"; msg.textContent = "Add an exercise first."; return; }
-    $("lc").value = k;
+    $("lc").value = k; paintLc();
     b.disabled = true; msg.className = "note"; msg.textContent = "Sending…";
     try {
       const r = await fetch("https://gymgrow-plan.gymgrow.workers.dev/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: k, p: encode() }) });
