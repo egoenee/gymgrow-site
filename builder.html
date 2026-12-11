@@ -24,34 +24,90 @@
 <link rel="stylesheet" href="style.css?v=20">
 <style>
 .builder { display: grid; gap: 18px; }
+.builder > * { min-width: 0; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+/* the three steps and the callout at the top */
+.bsteps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bsteps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 14px 60px; position: relative; font-size: 15px; line-height: 1.45; }
+.bsteps li::before { content: attr(data-n); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.bsteps li:last-child::before { background: var(--accent); }
+.bsteps a { font-weight: 700; }
+@media (max-width: 760px) { .bsteps { grid-template-columns: 1fr; } }
+.callout { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--plate-blue) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--plate-blue) 45%, var(--line)); border-radius: 16px; padding: 14px 16px; margin: 14px 0 18px; font-size: 15px; line-height: 1.5; }
+.callout .ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--plate-blue-deep); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+.callout p { margin: 0; }
+/* a workout: one plate colour per workout (--c light, --cd deep), see brand guide: Builder exception */
+#wks { gap: 34px; }
 .wk { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-.wk-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-.wk-head input { font-size: 18px; font-weight: 800; flex: 1; min-width: 0; }
-.row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.blk { background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-left: 8px solid var(--cd); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 2px 10px rgba(58,54,48,.07); }
+.wk-head { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
+.wk-head .nmf { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.badge { justify-self: start; background: var(--c); color: var(--ink); font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 3px 11px; }
+.cap { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.nmi { position: relative; }
+.nmi::after { content: "✎"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 17px; }
+.builder .wk-head input { width: 100%; box-sizing: border-box; font-size: 20px; font-weight: 800; background: var(--surface) !important; border: 2px solid color-mix(in srgb, var(--cd) 45%, var(--line)) !important; padding: 9px 38px 9px 12px !important; }
+.builder .wk-head input:focus { border-color: var(--cd) !important; outline: none; }
+.rows { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.row .no { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: var(--ink); font-weight: 800; display: grid; place-items: center; align-self: center; }
 .row .nm { font-weight: 700; align-self: center; overflow-wrap: anywhere; }
 .row .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
-.row .f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 14px; color: var(--muted); }
-.row .f label { display: inline-flex; gap: 6px; align-items: center; }
+.row .f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; font-size: 14px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+.row .f .fl { display: grid; gap: 4px; }
+.row .f .fl > span:first-child { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.row .f .rr { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.row .f .unit { color: var(--muted); margin-left: 6px; }
 .row .ctl { display: flex; gap: 4px; }
 .builder input, .builder select, .builder textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
 .builder input[type=number] { width: 4.2em; }
-.builder input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; padding: 0; }
 .builder input.w { width: 5.2em; }
 .builder input.bad { border-color: #a9472f; outline: 1px solid #a9472f; }
-.builder input.lc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; width: 9.5em; }
-.ib { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
+/* progressive overload as a switch (still a checkbox underneath) */
+.tg { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; color: var(--ink); font-weight: 600; padding-bottom: 6px; }
+.builder .tg input { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line); border: 0; padding: 0; position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.builder .tg input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .15s; }
+.builder .tg input:checked { background: var(--plate-green-deep); }
+.builder .tg input:checked::after { left: 19px; }
+.ib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
 .ib:disabled { opacity: .35; cursor: default; }
-.add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.note.tip { margin: 6px 0 0; font-size: 13px; }
-.add select, .add input { flex: 1 1 180px; min-width: 0; }
-.pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+/* + Add exercise */
+.add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 12px; border: 2px dashed color-mix(in srgb, var(--cd) 50%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.add select { flex: 1 1 200px; min-width: 0; font-weight: 700 !important; color: var(--cd) !important; background: var(--surface) !important; cursor: pointer; }
+.add input { flex: 1 1 180px; min-width: 0; background: var(--surface) !important; }
+.add .or { font-size: 13px; color: var(--muted); }
+.note.tip { margin: 10px 0 0; font-size: 13px; }
+.pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.addwk { width: 100%; border: 2px dashed var(--line); background: transparent; color: var(--ink); border-radius: 18px; padding: 22px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.addwk:hover { border-color: var(--ink-muted); background: var(--surface); }
+.addwk:disabled { opacity: .4; cursor: default; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.textlink { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.textlink:hover { color: var(--accent); }
+/* step 3: send */
+.send { border: 2px solid var(--accent); border-radius: 18px; scroll-margin-top: 80px; }
+.send h2 { display: flex; align-items: center; gap: 12px; margin-top: 0; }
+.send h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; display: grid; place-items: center; flex: none; }
+.builder input.lc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 28px; letter-spacing: .55em; text-transform: uppercase; width: 11.2em; max-width: 100%; box-sizing: border-box; padding: 10px 4px 10px 16px; border: 2px solid var(--line); background: repeating-linear-gradient(90deg, var(--surface) 0 1.48em, var(--line) 1.48em calc(1.48em + 2px)); background-clip: padding-box; }
+.builder input.lc:focus { border-color: var(--accent); outline: none; }
+.send .pill.primary { font-size: 17px; padding: 12px 22px; }
 .code { width: 100%; min-height: 96px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
 .err { color: #a9472f; font-size: 14px; min-height: 1.2em; margin: 6px 0 0; }
+details.how { margin-top: 14px; font-size: 14.5px; }
+details.how summary { cursor: pointer; font-weight: 700; }
+/* phone: a bar to jump to step 3 */
+.gosend { display: none; }
+@media (max-width: 700px) {
+  .gosend { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; text-align: center; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; padding: 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .gosend[hidden] { display: none; }
+  .row .ctl .ib { width: 32px; height: 32px; }
+  .blk { padding: 14px 12px 12px; border-left-width: 6px; }
+  .add select, .add input { flex-basis: 100%; }
+}
 </style>
 </head>
 <body>
@@ -69,20 +125,26 @@
 </header>
 <main class="prose">
 <h1>Workout builder</h1>
-<p>Put your workouts together here, then send them to your watch with its pair code. Your draft stays in this browser; your workouts only leave it when you tap <b>Send to watch</b>.</p>
-
+<p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
+<ol class="bsteps">
+  <li data-n="1"><b>Build your workouts</b> on this page. Your draft stays in this browser.</li>
+  <li data-n="2">On your watch: RepToire™ → <b>Menu</b> → <b>Load workouts</b>. Note the 6-character <b>pair code</b>.</li>
+  <li data-n="3"><a href="#sendbox">Enter the code below</a> and tap <b>Send to watch</b>.</li>
+</ol>
+<div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> The builder replaces all workouts on your watch, so use it for big changes. Small tweaks, like a weight or a rep, are quicker on your watch. Your levels, records and history always stay.</p></div>
 <div class="builder" id="app">
   <div class="bar">
     <span>Weights in</span>
     <div class="seg" role="group" aria-label="Unit"><button type="button" data-unit="kg">kg</button><button type="button" data-unit="lb">lbs</button></div>
   </div>
   <div id="wks" class="builder"></div>
-  <div class="bar"><button type="button" class="pill" id="addWk">+ Add workout</button><button type="button" class="pill" id="reset">Start over</button></div>
+  <button type="button" class="addwk" id="addWk">+ Add workout</button>
+  <div class="foot"><span></span><button type="button" class="textlink" id="reset">Start over</button></div>
 
-  <div class="wk">
-    <h2 style="margin-top:0">Send to your watch</h2>
+  <div class="wk send" id="sendbox">
+    <h2><span class="n" aria-hidden="true">3</span>Send to your watch</h2>
     <ol>
-      <li>On your watch, open RepToire™ → <b>Menu</b> → <b>Load workouts</b>. It shows a <b>pair code</b> of 6 letters and digits, valid for 10 minutes.</li>
+      <li>On your watch, open RepToire → <b>Menu</b> → <b>Load workouts</b>. It shows a <b>pair code</b> of 6 letters and digits, valid for 10 minutes.</li>
       <li>Enter it here and tap <b>Send to watch</b>.</li>
       <li>Open RepToire on your watch with your phone nearby and confirm: your watch asks before it replaces your workouts. Your watch doesn't need to be on when you send.</li>
     </ol>
@@ -100,7 +162,8 @@
         <li>Paste the code in <b>Workouts code</b> and save.</li>
       </ol>
     </details>
-    <p class="note"><b>Progressive overload</b> on: RepToire adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time.</p>
+    <details class="how"><summary>How progression works</summary>
+    <p class="note"><b>Progressive overload</b> on: RepToire adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></details>
     <p class="note">New workouts replace the ones on your watch. Your levels, weights and history stay; an empty weight keeps the weight the watch already has. If a workout is in progress, RepToire loads them after you finish it. Works with RepToire from the Connect IQ Store.</p>
   </div>
 
@@ -112,6 +175,7 @@
     <p class="err" id="loadErr"></p>
   </details>
 </div>
+<a class="gosend" id="gosend" href="#sendbox" hidden>Send to watch ↓</a>
 
 <script src="builder-catalog.js?v=1"></script>
 <script>
@@ -183,27 +247,30 @@
   function render() {
     document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.unit === st.unit)));
     const u = st.unit === "lb" ? "lbs" : "kg";
-    $("wks").innerHTML = st.w.map((w, wi) => '<section class="wk" data-w="' + wi + '">' +
-      '<div class="wk-head"><input maxlength="20" value="' + esc(w.n) + '" data-f="n" aria-label="Workout name">' +
+    const COL = ["green", "blue", "yellow", "red"];
+    $("wks").innerHTML = st.w.map((w, wi) => '<section class="wk blk" data-w="' + wi + '" style="--c:var(--plate-' + COL[wi % 4] + ');--cd:var(--plate-' + COL[wi % 4] + '-deep)">' +
+      '<div class="wk-head"><label class="nmf"><span class="badge">Workout ' + (wi + 1) + '</span><span class="cap">Workout name (shown on your watch, max 20 characters)</span>' +
+      '<span class="nmi"><input maxlength="20" value="' + esc(w.n) + '" data-f="n"></span></label>' +
       '<button type="button" class="ib" data-a="delwk" title="Delete workout" aria-label="Delete workout">✕</button></div>' +
       (w.x.length ? "" : '<p class="note" style="margin:0">No exercises yet.</p>') +
-      w.x.map((e, xi) => {
+      '<div class="rows">' + w.x.map((e, xi) => {
         const c = e.id ? BY[e.id] : null, k = c ? c.k : 0;
-        return '<div class="row" data-x="' + xi + '"><div class="nm">' + esc(c ? c.n : e.cn) + "<small>" + (c ? c.g : "Own exercise") + "</small></div>" +
+        return '<div class="row" data-x="' + xi + '"><span class="no" aria-hidden="true">' + (xi + 1) + '</span><div class="nm">' + esc(c ? c.n : e.cn) + "<small>" + (c ? "Category: " + c.g : "Own exercise (no category)") + "</small></div>" +
           '<div class="ctl"><button type="button" class="ib" data-a="up" aria-label="Move up"' + (xi ? "" : " disabled") + '>↑</button>' +
           '<button type="button" class="ib" data-a="down" aria-label="Move down"' + (xi < w.x.length - 1 ? "" : " disabled") + '>↓</button>' +
           '<button type="button" class="ib" data-a="del" aria-label="Remove">✕</button></div>' +
-          '<div class="f"><label>Sets <input type="number" min="1" max="10" value="' + e.s + '" data-f="s"></label>' +
+          '<div class="f"><label class="fl"><span>Sets</span><input type="number" min="1" max="10" value="' + e.s + '" data-f="s"></label>' +
           (e.po !== false
-            ? '<label>Reps <input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"> to <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi"></label>'
-            : '<label>Reps <input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></label>') +
-          '<label>Weight <input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"> ' + u + KIND[k] + "</label>" +
-          '<label title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
-      }).join("") +
-      '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options(w) + '</select>' +
-      '<input placeholder="or type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
+            ? '<label class="fl"><span>Reps from–to</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo" aria-label="Reps from"> – <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi" aria-label="Reps to"></span></label>'
+            : '<label class="fl"><span>Reps</span><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></label>') +
+          '<label class="fl" title="Empty = keep the weight on your watch"><span>Weight</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"><span class="unit">' + u + KIND[k] + "</span></span></label>" +
+          '<label class="tg" title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" role="switch" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
+      }).join("") + '</div>' +
+      '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options(w) + '</select><span class="or">or</span>' +
+      '<input placeholder="type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
       (addMsg && addMsg[0] === wi ? '<p class="note err" role="status" style="margin:.4rem 0 0">' + esc(addMsg[1]) + '</p>' : '') +
-      '<p class="note tip"><b>Tip:</b> selecting exercises from the standard list ensures consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></section>').join("");
+      '<p class="note tip"><b>Weight empty</b> (keep) = the watch keeps its own weight. <b>Tip:</b> pick exercises from the list for consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p></section>').join("");
+    $("gosend").hidden = !st.w.some(w => w.x.length) || sendSeen;
     $("addWk").disabled = st.w.length >= 10;
     out();
   }
@@ -276,7 +343,7 @@
     let n = "Workout"; for (const l of L) if (!used.includes("Workout " + l)) { n = "Workout " + l; break; }
     st.w.push({ n, x: [] }); render();
   });
-  $("reset").addEventListener("click", () => { if (confirm("Start over with the two starter workouts?")) { st = starter(); render(); } });
+  $("reset").addEventListener("click", () => { if (confirm("Start over with the starter workouts?")) { st = starter(); render(); } });
   $("copy").addEventListener("click", async () => {
     const c = $("code");
     try { await navigator.clipboard.writeText(c.value); } catch (e) { c.select(); document.execCommand("copy"); }
@@ -305,6 +372,8 @@
       $("loadErr").textContent = dr.length ? "Loaded. Each exercise can be in a workout once, so this was left out: " + dr.join(", ") + "." : ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     catch (e) { $("loadErr").textContent = e.message; }
   });
+  let sendSeen = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { sendSeen = es[0].isIntersecting; $("gosend").hidden = sendSeen || !st.w.some(w => w.x.length); }).observe($("sendbox"));
   render();
 })();
 </script>
