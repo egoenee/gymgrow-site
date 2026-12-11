@@ -137,7 +137,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 <p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
 <ol class="bsteps">
   <li data-n="1"><b>Build your workouts</b> on this page. Your draft stays in this browser.</li>
-  <li data-n="2">On your watch: RepToire™ → <b>Menu</b> → <b>Load workouts</b>. Note the 6-character <b>pair code</b>.</li>
+  <li data-n="2">On your watch: RepToire™ → <b>Menu</b> → <b>Workouts</b> → <b>Load workouts</b>. Note the 6-character <b>pair code</b>.</li>
   <li data-n="3"><a href="#sendbox">Enter the code below</a> and tap <b>Send to watch</b>.</li>
 </ol>
 <div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> The builder replaces all workouts on your watch, so use it for big changes. Small tweaks, like a weight or a rep, are quicker on your watch. Your levels, records and history always stay.</p></div>
@@ -153,7 +153,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
   <div class="wk send" id="sendbox">
     <h2><span class="n" aria-hidden="true">3</span>Send to your watch</h2>
     <ol>
-      <li>On your watch, open RepToire → <b>Menu</b> → <b>Load workouts</b>. It shows a <b>pair code</b> of 6 letters and digits, valid for 10 minutes.</li>
+      <li>On your watch, open RepToire → <b>Menu</b> → <b>Workouts</b> → <b>Load workouts</b>. It shows a <b>pair code</b> of 6 letters and digits, valid for 10 minutes.</li>
       <li>Enter it here and tap <b>Send to watch</b>.</li>
       <li>Open RepToire on your watch with your phone nearby and confirm: your watch asks before it replaces your workouts. Your watch doesn't need to be on when you send.</li>
     </ol>
@@ -370,7 +370,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
   $("lc").addEventListener("input", paintLc); paintLc();
   $("send").addEventListener("click", async () => {
     const k = normLc($("lc").value), msg = $("sent"), b = $("send");
-    if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 6-character pair code from your watch (Menu → Load workouts)."; return $("lc").focus(); }
+    if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 6-character pair code from your watch (Menu → Workouts → Load workouts)."; return $("lc").focus(); }
     if (!st.w.some(w => w.x.length)) { msg.className = "err"; msg.textContent = "Add an exercise first."; return; }
     $("lc").value = k; paintLc();
     b.disabled = true; msg.className = "note"; msg.textContent = "Sending…";
