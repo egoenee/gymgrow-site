@@ -316,8 +316,8 @@ details.how summary { cursor: pointer; font-weight: 700; }
     const e = st.w[wi].x[+row.dataset.x];
     if (f === "po") { e.po = t.checked; return render(); }
     if (f === "w") { e.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
-    if (f === "lo" && e.hi < e.lo) e.hi = e.lo;
-    if (f === "hi" && e.hi < e.lo) e.lo = e.hi;
+    /* while typing ("1" on the way to "10") don't touch the other field; fix the order on change */
+    if ((f === "lo" || f === "hi") && e.hi < e.lo) return;
     out();
   });
   $("wks").addEventListener("change", ev => {
@@ -327,7 +327,11 @@ details.how summary { cursor: pointer; font-weight: 700; }
       if (!st.w[wi].x.some(o => exKey(o) === exKey(n))) st.w[wi].x.push(n);
       addMsg = null; render();
     }
-    else if (t.dataset.f === "lo" || t.dataset.f === "hi") render();
+    else if (t.dataset.f === "lo" || t.dataset.f === "hi") {
+      const e = st.w[+t.closest("[data-w]").dataset.w].x[+t.closest("[data-x]").dataset.x];
+      if (e.hi < e.lo) { if (t.dataset.f === "lo") e.hi = e.lo; else e.lo = e.hi; }
+      render();
+    }
   });
   $("wks").addEventListener("click", ev => {
     const b = ev.target.closest("button[data-a]");
