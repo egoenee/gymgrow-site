@@ -51,27 +51,44 @@
 .nmi::after { content: "✎"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 17px; }
 .builder .wk-head input { width: 100%; box-sizing: border-box; font-size: 20px; font-weight: 800; background: var(--surface) !important; border: 2px solid color-mix(in srgb, var(--cd) 45%, var(--line)) !important; padding: 9px 38px 9px 12px !important; }
 .builder .wk-head input:focus { border-color: var(--cd) !important; outline: none; }
-.rows { display: grid; gap: 10px; }
-.row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
-.row .no { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: var(--ink); font-weight: 800; display: grid; place-items: center; align-self: center; }
-.row .nm { font-weight: 700; align-self: center; overflow-wrap: anywhere; }
-.row .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
-.row .f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; font-size: 14px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
-.row .f .fl { display: grid; gap: 4px; }
-.row .f .fl > span:first-child { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.row .f .rr { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-.row .f .unit { color: var(--muted); margin-left: 6px; }
-.row .ctl { display: flex; gap: 4px; }
+.rows { display: grid; gap: 8px; }
+/* one line per exercise; tap it to open the fields (one open at a time) */
+.row { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.row .rh { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px; background: none; border: 0; border-radius: 14px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.row .rh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: var(--ink); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.row .nm { flex: 1; min-width: 0; }
+.row .nm .t { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .nm .sum { display: block; font-size: 14px; color: var(--muted); }
+.row .poi { flex: none; display: grid; color: var(--plate-green-deep); }
+.row .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--line) 60%, var(--surface)); color: var(--ink); display: grid; place-items: center; }
+.row .chev svg { transition: transform .15s; }
+.row.open .chev svg { transform: rotate(180deg); }
+.row .ed { margin: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.row .ed .cat { margin: 0; font-size: 13px; color: var(--muted); }
+.row .eg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.row .fl { display: grid; gap: 4px; align-content: start; font-size: 14px; color: var(--muted); }
+.row .fl > span:first-child { font-size: 12.5px; font-weight: 700; }
+.row .rr { display: inline-flex; align-items: center; gap: 6px; }
+.builder .row .rr input { width: 3.4em; text-align: center; }
+.row .stp { display: flex; gap: 4px; }
+.builder .row .stp input { width: 3em; text-align: center; padding-left: 2px; padding-right: 2px; }
+.builder .row input.w { width: 4.6em; }
+.row .unit { margin-left: 6px; }
+.row .tgw { display: flex; align-items: center; height: 38px; }
+.row .acts { display: flex; gap: 8px; align-items: center; }
+.row .acts .rm { margin-left: auto; border: 0; background: none; color: var(--plate-red-deep); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 4px; cursor: pointer; }
+@media (max-width: 560px) { .blk { padding: 12px; } }
 .builder input, .builder select, .builder textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
 .builder input[type=number] { width: 4.2em; }
 .builder input.w { width: 5.2em; }
 .builder input.bad { border-color: #a9472f; outline: 1px solid #a9472f; }
 /* progressive overload as a switch (still a checkbox underneath) */
 .tg { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; color: var(--ink); font-weight: 600; padding-bottom: 6px; }
-.builder .tg input { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line); border: 0; padding: 0; position: relative; cursor: pointer; transition: background .15s; flex: none; }
-.builder .tg input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .15s; }
-.builder .tg input:checked { background: var(--plate-green-deep); }
-.builder .tg input:checked::after { left: 19px; }
+.builder .tg input, .builder input.sw { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line); border: 0; padding: 0; position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.builder .tg input::after, .builder input.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .15s; }
+.builder .tg input:checked, .builder input.sw:checked { background: var(--plate-green-deep); }
+.builder .tg input:checked::after, .builder input.sw:checked::after { left: 19px; }
 .ib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
 .ib:disabled { opacity: .35; cursor: default; }
 /* + Add exercise */
@@ -215,7 +232,14 @@ details.how summary { cursor: pointer; font-weight: 700; }
   // (an own exercise typed with a list name counts as that list exercise)
   const exKey = e => { if (e.id) return e.id; const n = clean(e.cn, 24).toLowerCase(), c = CAT.ex.find(x => x.n.toLowerCase() === n); return c ? c.id : "~" + n; };
   const once = x => { const seen = {}; return x.filter(e => { const k = exKey(e); if (seen[k]) return false; seen[k] = 1; return true; }); };
-  let addMsg = null;   // [workout index, text]: "Already in this workout" under that workout's Add row
+  let addMsg = null;
+  let openE = null;    // the exercise whose fields are open (one at a time; follows it when it moves)
+  const UNIT = () => st.unit === "lb" ? "lbs" : "kg";
+  const kindOf = e => (e.id && BY[e.id] ? BY[e.id].k : 0) || 0;
+  const sumText = e => { const po = e.po !== false, wt = okW(e.w);
+    return e.s + " × " + (po && e.lo !== e.hi ? e.lo + "–" + e.hi : e.lo) + " · " + (wt === "" ? "keep weight" : wt === null ? "check the weight" : wt + " " + UNIT() + KIND[kindOf(e)]); };
+  const SVG_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
+  const SVG_CHEV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';   // [workout index, text]: "Already in this workout" under that workout's Add row
 
   function encode() {
     return "GG1 " + st.unit + "|" + st.w.filter(w => w.x.length).map(w =>
@@ -264,17 +288,23 @@ details.how summary { cursor: pointer; font-weight: 700; }
       '<button type="button" class="ib" data-a="delwk" title="Delete workout" aria-label="Delete workout">✕</button></div>' +
       (w.x.length ? "" : '<p class="note" style="margin:0">No exercises yet.</p>') +
       '<div class="rows">' + w.x.map((e, xi) => {
-        const c = e.id ? BY[e.id] : null, k = c ? c.k : 0;
-        return '<div class="row" data-x="' + xi + '"><span class="no" aria-hidden="true">' + (xi + 1) + '</span><div class="nm">' + esc(c ? c.n : e.cn) + "<small>" + (c ? "Category: " + c.g : "Own exercise (no category)") + "</small></div>" +
-          '<div class="ctl"><button type="button" class="ib" data-a="up" aria-label="Move up"' + (xi ? "" : " disabled") + '>↑</button>' +
-          '<button type="button" class="ib" data-a="down" aria-label="Move down"' + (xi < w.x.length - 1 ? "" : " disabled") + '>↓</button>' +
-          '<button type="button" class="ib" data-a="del" aria-label="Remove">✕</button></div>' +
-          '<div class="f"><label class="fl"><span>Sets</span><input type="number" min="1" max="10" value="' + e.s + '" data-f="s"></label>' +
-          (e.po !== false
-            ? '<label class="fl"><span>Reps from–to</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo" aria-label="Reps from"> – <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi" aria-label="Reps to"></span></label>'
-            : '<label class="fl"><span>Reps</span><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></label>') +
-          '<label class="fl" title="Empty = keep the weight on your watch"><span>Weight</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"><span class="unit">' + u + KIND[k] + "</span></span></label>" +
-          '<label class="tg" title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><input type="checkbox" role="switch" data-f="po"' + (e.po !== false ? " checked" : "") + '> Progressive overload</label></div></div>';
+        const c = e.id ? BY[e.id] : null, k = c ? c.k : 0, open = e === openE, po = e.po !== false;
+        return '<div class="row' + (open ? " open" : "") + '" data-x="' + xi + '">' +
+          '<button type="button" class="rh" data-a="tog" aria-expanded="' + open + '"><span class="no" aria-hidden="true">' + (xi + 1) + '</span>' +
+          '<span class="nm"><span class="t">' + esc(c ? c.n : e.cn) + '</span><span class="sum">' + esc(sumText(e)) + '</span></span>' +
+          (po ? '<span class="poi" role="img" aria-label="Progressive overload on">' + SVG_UP + '</span>' : '') +
+          '<span class="chev">' + SVG_CHEV + '</span></button>' +
+          (open ? '<div class="ed"><p class="cat">' + (c ? "Category: " + c.g : "Own exercise (no category)") + '</p><div class="eg">' +
+            '<label class="fl"><span>Sets</span><span class="stp"><button type="button" class="ib" data-a="sdec" aria-label="Fewer sets">−</button><input type="number" min="1" max="10" value="' + e.s + '" data-f="s"><button type="button" class="ib" data-a="sinc" aria-label="More sets">+</button></span></label>' +
+            (po
+              ? '<label class="fl"><span>Reps from–to</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo" aria-label="Reps from"> – <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi" aria-label="Reps to"></span></label>'
+              : '<label class="fl"><span>Reps</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></span></label>') +
+            '<label class="fl" title="Empty = keep the weight on your watch"><span>Weight</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"><span class="unit">' + u + KIND[k] + '</span></span></label>' +
+            '<label class="fl" title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><span>Progressive overload</span><span class="tgw"><input type="checkbox" role="switch" class="sw" data-f="po"' + (po ? " checked" : "") + ' aria-label="Progressive overload"></span></label></div>' +
+            '<div class="acts"><button type="button" class="ib" data-a="up" aria-label="Move up"' + (xi ? "" : " disabled") + '>↑</button>' +
+            '<button type="button" class="ib" data-a="down" aria-label="Move down"' + (xi < w.x.length - 1 ? "" : " disabled") + '>↓</button>' +
+            '<button type="button" class="rm" data-a="del">Remove</button><button type="button" class="pill" data-a="tog">Done</button></div></div>' : '') +
+          '</div>';
       }).join("") + '</div>' +
       '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options(w) + '</select><span class="or">or</span>' +
       '<input placeholder="type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
@@ -318,13 +348,14 @@ details.how summary { cursor: pointer; font-weight: 700; }
     if (f === "w") { e.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
     /* while typing ("1" on the way to "10") don't touch the other field; fix the order on change */
     if ((f === "lo" || f === "hi") && e.hi < e.lo) return;
+    const sm = row.querySelector(".sum"); if (sm) sm.textContent = sumText(e);
     out();
   });
   $("wks").addEventListener("change", ev => {
     const t = ev.target;
     if (t.dataset.a === "pick" && t.value) {
       const wi = +t.closest("[data-w]").dataset.w, n = ex(t.value, 3, 8, 12);
-      if (!st.w[wi].x.some(o => exKey(o) === exKey(n))) st.w[wi].x.push(n);
+      if (!st.w[wi].x.some(o => exKey(o) === exKey(n))) { st.w[wi].x.push(n); openE = n; }
       addMsg = null; render();
     }
     else if (t.dataset.f === "lo" || t.dataset.f === "hi") {
@@ -347,8 +378,11 @@ details.how summary { cursor: pointer; font-weight: 700; }
       if (!n) return inp.focus();
       const e = { id: null, cn: n, s: 3, lo: 8, hi: 12, w: "", po: true }, have = w.x.find(o => exKey(o) === exKey(e));
       if (have) addMsg = [wi, (have.id ? BY[have.id].n : have.cn) + " is already in this workout. Each exercise can be in a workout once."];
-      else w.x.push(e);
+      else { w.x.push(e); openE = e; }
     }
+    else if (a === "tog") { const e = w.x[xi]; openE = openE === e ? null : e; render();
+      const nb = document.querySelector('[data-w="' + wi + '"] [data-x="' + xi + '"] .rh'); if (nb) nb.focus(); return; }
+    else if (a === "sdec" || a === "sinc") { const e = w.x[xi]; e.s = Math.min(10, Math.max(1, e.s + (a === "sinc" ? 1 : -1))); }
     render();
   });
   document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { st.unit = b.dataset.unit; render(); }));
