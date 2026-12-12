@@ -61,6 +61,8 @@ header.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 64
 nav.links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; font: var(--text-label); }
 nav.links a { color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
 nav.links a:hover, nav.links a[aria-current] { color: var(--ink); }
+nav.links a.plates { font-weight: 700; }
+nav.links a.plates .g { color: var(--plate-green-deep); } nav.links a.plates .y { color: var(--plate-yellow-deep); } nav.links a.plates .b { color: var(--plate-blue-deep); } nav.links a.plates .r { color: var(--plate-red-deep); }
 nav.links a.get { color: #fff; background: var(--action); padding: 8px 16px; border-radius: var(--radius-lg); }
 nav.links a.get:hover { background: var(--action-hover); color: #fff; }
 @media (max-width: 640px) {
