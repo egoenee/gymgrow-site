@@ -21,7 +21,7 @@
 <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="img/favicon-512.png?v=7" type="image/png">
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=7">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <style>
 .builder { display: grid; gap: 18px; }
 .builder > * { min-width: 0; }
@@ -30,14 +30,15 @@
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 /* the three steps and the callout at the top */
-.bsteps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.bsteps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 14px 60px; position: relative; font-size: 15px; line-height: 1.45; }
-.bsteps li::before { content: attr(data-n); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.bsteps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bsteps li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; font-size: 15px; line-height: 1.35; }
+.bsteps li::before { content: attr(data-n); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; margin-bottom: 2px; }
 .bsteps li:last-child::before { background: var(--accent); }
-.bsteps a { font-weight: 700; }
-@media (max-width: 760px) { .bsteps { grid-template-columns: 1fr; } }
-.callout { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--plate-blue) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--plate-blue) 45%, var(--line)); border-radius: 16px; padding: 14px 16px; margin: 14px 0 18px; font-size: 15px; line-height: 1.5; }
-.callout .ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--plate-blue-deep); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+.bsteps .t { display: block; font-weight: 700; }
+.bsteps .d { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 760px) { .bsteps { gap: 6px; margin-top: 14px; } .bsteps li { padding: 10px; font-size: 13.5px; line-height: 1.3; } .bsteps li::before { width: 20px; height: 20px; font-size: 11.5px; } .bsteps .d { font-size: 12px; line-height: 1.3; } .callout { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; } }
+.callout { display: flex; gap: 10px; align-items: flex-start; max-width: 720px; background: color-mix(in srgb, var(--plate-blue) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--plate-blue) 45%, var(--line)); border-radius: 12px; padding: 9px 12px; margin: 10px 0 14px; font-size: 13.5px; line-height: 1.45; }
+.callout .ic { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--plate-blue-deep); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 12px; margin-top: 1px; }
 .callout p { margin: 0; }
 /* a workout: one plate colour per workout (--c light, --cd deep), see brand guide: Builder exception */
 #wks { gap: 34px; }
@@ -153,9 +154,9 @@ details.how summary { cursor: pointer; font-weight: 700; }
 <h1>Workout builder</h1>
 <p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
 <ol class="bsteps">
-  <li data-n="1"><b>Build your workouts</b> on this page. Your draft stays in this browser.</li>
-  <li data-n="2">On your watch: RepToire™ → <b>Menu</b> → <b>Workouts</b> → <b>Load workouts</b>. Note the 6-character <b>pair code</b>.</li>
-  <li data-n="3"><a href="#sendbox">Enter the code below</a> and tap <b>Send to watch</b>.</li>
+  <li data-n="1"><b class="t">Build your workouts</b><span class="d">On this page. Your draft stays in this browser.</span></li>
+  <li data-n="2"><b class="t">Get a pair code on your watch</b><span class="d">RepToire™ → Menu → Workouts → Load workouts.</span></li>
+  <li data-n="3"><a class="t" href="#sendbox">Send to watch</a><span class="d">Enter the code below and tap Send to watch.</span></li>
 </ol>
 <div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> The builder replaces all workouts on your watch, so use it for big changes. Small tweaks, like a weight or a rep, are quicker on your watch. Your levels, records and history always stay.</p></div>
 <div class="builder" id="app">
