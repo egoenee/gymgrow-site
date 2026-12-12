@@ -52,15 +52,16 @@
 .nmi::after { content: "✎"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 17px; }
 .builder .wk-head input { width: 100%; box-sizing: border-box; font-size: 20px; font-weight: 800; background: var(--surface) !important; border: 2px solid color-mix(in srgb, var(--cd) 45%, var(--line)) !important; padding: 9px 38px 9px 12px !important; }
 .builder .wk-head input:focus { border-color: var(--cd) !important; outline: none; }
-.rows { display: grid; gap: 8px; }
+.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 /* one line per exercise; tap it to open the fields (one open at a time) */
-.row { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.row .rh { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px; background: none; border: 0; border-radius: 14px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.row .rh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.row .rh { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; cursor: pointer; }
+.builder .row select.t { display: block; width: 100%; max-width: 100%; field-sizing: content; appearance: none; -webkit-appearance: none; border: 0; border-radius: 6px; margin: 0; padding: 1px 20px 1px 0; font-size: 16px; font-weight: 700; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b655d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 3px center; }
+.row .sum { display: block; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-align: left; cursor: pointer; }
+.row button.chev { border: 0; padding: 0; cursor: pointer; }
+.row .rh select:focus-visible, .row .rh button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .row .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: var(--ink); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
 .row .nm { flex: 1; min-width: 0; }
-.row .nm .t { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .nm .sum { display: block; font-size: 14px; color: var(--muted); }
 .row .poi { flex: none; display: grid; color: var(--plate-green-deep); }
 .row .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--line) 60%, var(--surface)); color: var(--ink); display: grid; place-items: center; }
 .row .chev svg { transition: transform .15s; }
@@ -93,10 +94,11 @@
 .ib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font: inherit; cursor: pointer; }
 .ib:disabled { opacity: .35; cursor: default; }
 /* + Add exercise */
-.add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 12px; border: 2px dashed color-mix(in srgb, var(--cd) 50%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
-.add select { flex: 1 1 200px; min-width: 0; font-weight: 700 !important; color: var(--cd) !important; background: var(--surface) !important; cursor: pointer; }
-.add input { flex: 1 1 180px; min-width: 0; background: var(--surface) !important; }
-.add .or { font-size: 13px; color: var(--muted); }
+.add { display: flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 8px; padding: 6px 12px; border: 2px dashed color-mix(in srgb, var(--cd) 50%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.add .plus { flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--cd); color: var(--cd); font-weight: 800; display: grid; place-items: center; }
+.builder .add select { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 0; font-size: 16px; font-weight: 700; color: var(--cd); cursor: pointer; }
+.builder .add input { flex: 1; min-width: 0; background: var(--surface); }
+.add .own { flex: none; border: 0; background: none; padding: 8px 2px; font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
 .note.tip { margin: 10px 0 0; font-size: 13px; }
 .pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -133,7 +135,6 @@ details.how summary { cursor: pointer; font-weight: 700; }
   .gosend[hidden] { display: none; }
   .row .ctl .ib { width: 32px; height: 32px; }
   .blk { padding: 14px 12px 12px; border-left-width: 6px; }
-  .add select, .add input { flex-basis: 100%; }
 }
 </style>
 </head>
@@ -234,7 +235,8 @@ details.how summary { cursor: pointer; font-weight: 700; }
   const exKey = e => { if (e.id) return e.id; const n = clean(e.cn, 24).toLowerCase(), c = CAT.ex.find(x => x.n.toLowerCase() === n); return c ? c.id : "~" + n; };
   const once = x => { const seen = {}; return x.filter(e => { const k = exKey(e); if (seen[k]) return false; seen[k] = 1; return true; }); };
   let addMsg = null;
-  let openE = null;    // the exercise whose fields are open (one at a time; follows it when it moves)
+  let openE = null;
+  let ownW = -1;      // the workout whose Add line shows the own-exercise field    // the exercise whose fields are open (one at a time; follows it when it moves)
   const UNIT = () => st.unit === "lb" ? "lbs" : "kg";
   const kindOf = e => (e.id && BY[e.id] ? BY[e.id].k : 0) || 0;
   const sumText = e => { const po = e.po !== false, wt = okW(e.w);
@@ -274,8 +276,14 @@ details.how summary { cursor: pointer; font-weight: 700; }
   // the list for one workout: exercises already in it are greyed out, "(added)"
   function options(w) {
     const used = {}; w.x.forEach(e => used[exKey(e)] = 1);
-    return '<option value="">+ Add exercise…</option>' + CAT.groups.map(g => '<optgroup label="' + g + '">' +
+    return '<option value="">Add exercise…</option>' + CAT.groups.map(g => '<optgroup label="' + g + '">' +
       CAT.ex.filter(e => e.g === g).map(e => '<option value="' + e.id + '"' + (used[e.id] ? ' disabled>' + e.n + ' (added)' : '>' + e.n) + '</option>').join("") + "</optgroup>").join("");
+  }
+  // the title of an exercise is a list: pick another exercise in its place
+  function swapOptions(w, e) {
+    const used = {}; w.x.forEach(o => { if (o !== e) used[exKey(o)] = 1; });
+    return (e.id ? "" : '<option value="" selected>' + esc(e.cn) + ' (own)</option>') + CAT.groups.map(g => '<optgroup label="' + g + '">' +
+      CAT.ex.filter(x => x.g === g).map(x => '<option value="' + x.id + '"' + (x.id === e.id ? " selected" : "") + (used[x.id] ? " disabled" : "") + '>' + x.n + (used[x.id] ? " (added)" : "") + "</option>").join("") + "</optgroup>").join("");
   }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -291,10 +299,11 @@ details.how summary { cursor: pointer; font-weight: 700; }
       '<div class="rows">' + w.x.map((e, xi) => {
         const c = e.id ? BY[e.id] : null, k = c ? c.k : 0, open = e === openE, po = e.po !== false;
         return '<div class="row' + (open ? " open" : "") + '" data-x="' + xi + '">' +
-          '<button type="button" class="rh" data-a="tog" aria-expanded="' + open + '"><span class="no" aria-hidden="true">' + (xi + 1) + '</span>' +
-          '<span class="nm"><span class="t">' + esc(c ? c.n : e.cn) + '</span><span class="sum">' + esc(sumText(e)) + '</span></span>' +
+          '<div class="rh"><span class="no" aria-hidden="true">' + (xi + 1) + '</span>' +
+          '<span class="nm"><select class="t" data-a="swap" aria-label="Exercise ' + (xi + 1) + ' (choose another)">' + swapOptions(w, e) + '</select>' +
+          '<button type="button" class="sum" data-a="tog" aria-expanded="' + open + '">' + esc(sumText(e)) + '</button></span>' +
           (po ? '<span class="poi" role="img" aria-label="Progressive overload on">' + SVG_UP + '</span>' : '') +
-          '<span class="chev">' + SVG_CHEV + '</span></button>' +
+          '<button type="button" class="chev" data-a="tog" aria-expanded="' + open + '" aria-label="' + (open ? "Close" : "Edit sets, reps and weight") + '">' + SVG_CHEV + '</button></div>' +
           (open ? '<div class="ed"><p class="cat">' + (c ? "Category: " + c.g : "Own exercise (no category)") + '</p><div class="eg">' +
             '<label class="fl"><span>Sets</span><span class="stp"><button type="button" class="ib" data-a="sdec" aria-label="Fewer sets">−</button><input type="number" min="1" max="10" value="' + e.s + '" data-f="s"><button type="button" class="ib" data-a="sinc" aria-label="More sets">+</button></span></label>' +
             (po
@@ -307,8 +316,9 @@ details.how summary { cursor: pointer; font-weight: 700; }
             '<button type="button" class="rm" data-a="del">Remove</button><button type="button" class="pill" data-a="tog">Done</button></div></div>' : '') +
           '</div>';
       }).join("") + '</div>' +
-      '<div class="add"><select data-a="pick" aria-label="Add exercise">' + options(w) + '</select><span class="or">or</span>' +
-      '<input placeholder="type your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button></div>' +
+      '<div class="add"><span class="plus" aria-hidden="true">+</span>' + (ownW === wi
+        ? '<input placeholder="Your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button><button type="button" class="ib" data-a="owncancel" aria-label="Cancel">✕</button>'
+        : '<select data-a="pick" aria-label="Add exercise">' + options(w) + '</select><button type="button" class="own" data-a="ownopen">Own exercise</button>') + '</div>' +
       (addMsg && addMsg[0] === wi ? '<p class="note err" role="status" style="margin:.4rem 0 0">' + esc(addMsg[1]) + '</p>' : '') +
       '<p class="note tip"><b>Weight empty</b> (keep) = the watch keeps its own weight. <b>Tip:</b> pick exercises from the list for consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p></section>').join("");
     $("gosend").hidden = !st.w.some(w => w.x.length) || sendSeen;
@@ -354,6 +364,11 @@ details.how summary { cursor: pointer; font-weight: 700; }
   });
   $("wks").addEventListener("change", ev => {
     const t = ev.target;
+    if (t.dataset.a === "swap") {
+      const e = st.w[+t.closest("[data-w]").dataset.w].x[+t.closest("[data-x]").dataset.x];
+      if (t.value && t.value !== e.id) { e.id = t.value; delete e.cn; e.w = ""; }   // weight empty: the watch uses its own for that exercise
+      return render();
+    }
     if (t.dataset.a === "pick" && t.value) {
       const wi = +t.closest("[data-w]").dataset.w, n = ex(t.value, 3, 8, 12);
       if (!st.w[wi].x.some(o => exKey(o) === exKey(n))) { st.w[wi].x.push(n); openE = n; }
@@ -365,9 +380,12 @@ details.how summary { cursor: pointer; font-weight: 700; }
       render();
     }
   });
+  $("wks").addEventListener("keydown", ev => {
+    if (ev.key === "Enter" && ev.target.dataset.a === "own") { ev.preventDefault(); ev.target.parentNode.querySelector("[data-a=addown]").click(); }
+  });
   $("wks").addEventListener("click", ev => {
-    const b = ev.target.closest("button[data-a]");
-    if (!b) return;
+    let b = ev.target.closest("button[data-a]");
+    if (!b) { const rh = ev.target.closest(".rh"); if (!rh || ev.target.closest("select")) return; b = rh.querySelector(".chev"); }
     const wi = +b.closest("[data-w]").dataset.w, w = st.w[wi], row = b.closest("[data-x]"), xi = row ? +row.dataset.x : -1, a = b.dataset.a;
     addMsg = null;
     if (a === "delwk") { if (confirm("Delete " + (w.n || "this workout") + "?")) st.w.splice(wi, 1); }
@@ -379,10 +397,12 @@ details.how summary { cursor: pointer; font-weight: 700; }
       if (!n) return inp.focus();
       const e = { id: null, cn: n, s: 3, lo: 8, hi: 12, w: "", po: true }, have = w.x.find(o => exKey(o) === exKey(e));
       if (have) addMsg = [wi, (have.id ? BY[have.id].n : have.cn) + " is already in this workout. Each exercise can be in a workout once."];
-      else { w.x.push(e); openE = e; }
+      else { w.x.push(e); openE = e; ownW = -1; }
     }
     else if (a === "tog") { const e = w.x[xi]; openE = openE === e ? null : e; render();
-      const nb = document.querySelector('[data-w="' + wi + '"] [data-x="' + xi + '"] .rh'); if (nb) nb.focus(); return; }
+      const nb = document.querySelector('[data-w="' + wi + '"] [data-x="' + xi + '"] .chev'); if (nb) nb.focus(); return; }
+    else if (a === "ownopen" || a === "owncancel") { ownW = a === "ownopen" ? wi : -1; render();
+      const f = document.querySelector('[data-w="' + wi + '"] .add ' + (ownW === wi ? "input" : "select")); if (f) f.focus(); return; }
     else if (a === "sdec" || a === "sinc") { const e = w.x[xi]; e.s = Math.min(10, Math.max(1, e.s + (a === "sinc" ? 1 : -1))); }
     render();
   });
